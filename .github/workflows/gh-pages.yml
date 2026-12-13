@@ -40,9 +40,9 @@ jobs:
           from pathlib import Path
           html = Path("out/index.html").read_text(encoding="utf-8")
           assert "MyLibreLab User Documentation and Tutorials" in html
-          assert "MyLibreLab-3.12.2.0-windows-x64.exe" in html
-          assert "MyLibreLab-3.12.2.0-linux-x86_64" in html
-          assert "MyLibreLab-3.12.2.0-macos-arm64" in html
+          assert "MyLibreLab-3.12.2.1-windows-x64.exe" in html
+          assert "MyLibreLab-3.12.2.1-linux-x86_64" in html
+          assert "MyLibreLab-3.12.2.1-macos-arm64" in html
           imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
           assert len(imgs) >= 17, f"Expected >= 17 tutorial images, found {len(imgs)}"
           missing = [src for src in imgs if not src.startswith(("http://", "https://")) and not (Path("out") / src).is_file()]

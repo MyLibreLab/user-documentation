@@ -6,7 +6,7 @@ Foad Sojoodi Farimani <f.s.farimani@gmail.com>
 :sectlinks:
 :icons: font
 :experimental:
-:mylibrelab-version: 3.12.2.0
+:mylibrelab-version: 3.12.2.1
 :releases-url: https://github.com/MyLibreLab/MyLibreLab/releases
 
 == Overview
