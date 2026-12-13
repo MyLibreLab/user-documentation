@@ -1,0 +1,91 @@
+=== Example 2: Industrial HMI with PyVSM Hardware-in-the-Loop (CHC-102WR)
+
+This tutorial builds a pixel-faithful industrial Human-Machine Interface modeled on the Comfile CHC-102WR 10.2" panel (`COMFILE MAIN Control System V1.0`) in MyLibreLab and couples it live to a real ATmega328P microcontroller + SPICE analog thermal/I/O plant running in https://github.com/Foadsf/pyvsm[PyVSM] / https://github.com/Foadsf/pyvsm-workbench[pyvsm-workbench].
+
+Unlike mocked demos, every temperature reading, thermostat decision, and indicator state flows through actual hardware simulation:
+
+* **MyLibreLab Front Panel (`CHC102_HMI`):** Renders the industrial bezel, green power LED, `SYSTEM` mode buttons (`Manual`, `Run`, `Reset`, `Timer`), two `P 3` digital slide switches, `OUT 34` / `OUT 35` rotary dials, `Setup Temp.` and `Current Temp.` readouts with `▲`/`▼` steppers, live status lamp, and a second **Setup** diagnostics page.
+* **MyLibreLab Circuit Panel (`PyVSM_HIL`):** Bridges the 10 HMI control outputs and 4 telemetry feedback inputs to PyVSM over localhost TCP JSON-lines (`127.0.0.1:19102`).
+* **PyVSM Continuous HIL Server (`--hil-server`):** Executes real compiled `avr-gcc` ATmega328P firmware (`chc102_controller.elf`) inside `libsimavr` coupled to a real `libngspice` analog thermal and indicator circuit (`chc102_hmi_plant.json`).
+
+==== Hardware & Circuit Architecture
+
+[cols="1,2,3",options="header"]
+|===
+| ATmega328P Pin | Circuit Net / Load | HMI Function
+
+| `PC0 / ADC0`
+| `TEMP_V` (`V2 = 2.125 V` ambient via `R2 = 10 kΩ`, heated from `PB0` via `D1` + `R1 = 4.7 kΩ`, thermal capacitance `C1 = 100 µF`)
+| Analog temperature sensor (`0..5 V` maps linearly to `32.0..132.0 °F`; `2.125 V` = `74.5 °F` ambient)
+
+| `PB0`
+| `HEATER` (`D1` + `R1` into `TEMP_V`)
+| Bang-bang thermostat output (±0.5 °F hysteresis in `Run`/`Timer` modes; controlled by `P3.0` in `Manual` mode)
+
+| `PB1` / `PB2`
+| `OUT34` / `OUT35` (`LED1`/`LED2` + `330 Ω` to `GND`)
+| Status/actuator outputs driven by `OUT 34` / `OUT 35` dials and `P 3` switches
+
+| `PD2` / `PD3`
+| `10 kΩ` pull-downs driven by HMI `P3.0` / `P3.1`
+| Digital operator inputs (`P 3` toggle switches)
+
+| `PD0 / PD1` (`UART0`)
+| 38400 baud 8N1 ASCII command/telemetry link
+| Receives mode, setpoint, offset, and dial updates (`M`/`R`/`T`/`X`/`S`/`O`/`A`/`B`/`Q`) and streams live telemetry (`T=...,S=...,H=...,M=...,P=...,A=...,B=...,D=...,C=...,E=...`)
+|===
+
+The full ATmega328P + ngspice plant schematic is bundled in PyVSM under **Demos > CHC-102WR HMI Thermal Controller (ATmega328P)** (`pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plant.json`):
+
+image::pics/pyvsm_chc102_schematic.png[PyVSM CHC-102WR ATmega328P thermal plant schematic, align="center", width=85%]
+
+==== Step 1: Start the PyVSM Continuous HIL Server
+
+Install or clone https://github.com/Foadsf/pyvsm[PyVSM] (with native `ngspice` and `simavr` backends configured via `scripts/setup-backends.ps1` on Windows or system packages on Linux/macOS), then start the continuous HIL server:
+
+[source,powershell]
+----
+# From the pyvsm repository:
+python -m pyvsm pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plant.json --hil-server --port 19102 --http-port 19103
+
+# Or via the companion pyvsm-workbench launcher:
+python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plant.json --hil-server --port 19102 --http-port 19103
+----
+
+You can verify the live hardware telemetry immediately at `http://127.0.0.1:19103/api/state` (returns real `libsimavr + libngspice` voltages, ADC code, CPU cycles, and UART telemetry).
+
+==== Step 2: Open the CHC-102WR Project in MyLibreLab
+
+Download and launch MyLibreLab v{mylibrelab-version} (or later), then open the ready-to-run project included in this repository:
+
+* `Tutorials/ex002_chc102_hmi/CHC102_HMI/Main.vlogic`
+
+Switch to the **Circuit Panel** to inspect the wiring between the `CHC102_HMI` front-panel block (left) and the `PyVSM_HIL` TCP bridge block (right):
+
+image::pics/chc102_circuit_panel.png[MyLibreLab Circuit Panel wiring CHC102_HMI to PyVSM_HIL, align="center", width=70%]
+
+* The 10 forward wires (top/middle) carry `Manual`, `Run`, `Reset`, `Timer`, `P3.0`, `P3.1`, `OUT 34`, `OUT 35`, `Setup Temp`, and `Temp Offset` from `CHC102_HMI` to `PyVSM_HIL`.
+* The 4 feedback wires (routed around the bottom) return live `Current Temp`, `Heater On`, `Status Text`, and `Connected` from PyVSM back to the HMI panel.
+
+==== Step 3: Run Live Closed-Loop Control
+
+Before starting the VM (or while idle), the Front Panel displays the initial ambient state (`Setup Temp. 78.0 °F`, `Current Temp. 74.5 °F`, status `Now Loading...`):
+
+image::pics/chc102_hmi_idle.png[CHC-102WR HMI idle front panel, align="center", width=75%]
+
+Press **Run** in the MyLibreLab toolbar to connect to `127.0.0.1:19102` and start the live VM:
+
+. Click **Run** inside the `SYSTEM` card to engage closed-loop ATmega328P thermostat regulation.
+. Click the **Setup Temp. ▲** triangle twice to raise the setpoint from `78.0 °F` to `79.0 °F`.
+. Toggle the lower **P 3** (`P3.1`) slide switch ON to drive `PD3` HIGH and energize `OUT 35` (`LED2`, `4.26 V` in ngspice).
+. Watch the real `libsimavr` ATmega328P drive `PB0` (`HEATER`) HIGH, charge the ngspice RC thermal plant (`TEMP_V` rising from `2.12 V` past `2.36 V`), heat `Current Temp.` past `79.0 °F`, and cut the heater automatically via thermostat hysteresis (`Running - At Target` with illuminated green status lamp):
+
+image::pics/chc102_hmi_running_heating.png[CHC-102WR HMI live closed-loop regulation with PyVSM, align="center", width=75%]
+
+==== Step 4: Inspect Live Hardware Diagnostics
+
+Click the **Setup** button (or the top-right `◀` / `▶` page chevrons) to switch to Page 2, which reports the live HIL link status, active firmware mode, setpoint/measured temperature, ATmega328P heater pin (`PB0`), `OUT 34`/`OUT 35` levels (`PB1`/`PB2`), and `P3.0`/`P3.1` input states (`PD2`/`PD3`):
+
+image::pics/chc102_hmi_setup_page.png[CHC-102WR HMI Setup and PyVSM diagnostics page, align="center", width=75%]
+
+Click **Back** (or `◀`) to return to the main control screen, **Reset** to restore factory defaults (`78.0 °F`, `Manual` mode), or **Timer** to run timed closed-loop regulation.
