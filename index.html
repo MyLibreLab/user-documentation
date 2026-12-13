@@ -480,6 +480,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_step_4_inspect_live_hardware_diagnostics">Step 4: Inspect Live Hardware Diagnostics</a></li>
 </ul>
 </li>
+<li><a href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a>
+<ul class="sectlevel3">
+<li><a href="#_hardware_circuit_architecture_2">Hardware &amp; Circuit Architecture</a></li>
+<li><a href="#_step_1_start_the_pyvsm_continuous_hil_server_2">Step 1: Start the PyVSM Continuous HIL Server</a></li>
+<li><a href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></li>
+<li><a href="#_step_3_run_live_closed_loop_inspection_io_control">Step 3: Run Live Closed-Loop Inspection &amp; I/O Control</a></li>
+<li><a href="#_step_4_inspect_external_devices_live_hil_telemetry">Step 4: Inspect External Devices &amp; Live HIL Telemetry</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -548,58 +557,58 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <th class="tableblock halign-left valign-top">Operating System</th>
 <th class="tableblock halign-left valign-top">Architecture</th>
-<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v3.12.2.2)</th>
+<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v3.12.2.3)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (<code>amd64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-windows-x64.exe"><code>MyLibreLab-3.12.2.2-windows-x64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-windows-x64.exe"><code>MyLibreLab-3.12.2.3-windows-x64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-windows-arm64.exe"><code>MyLibreLab-3.12.2.2-windows-arm64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-windows-arm64.exe"><code>MyLibreLab-3.12.2.3-windows-arm64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x86_64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-linux-x86_64"><code>MyLibreLab-3.12.2.2-linux-x86_64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-linux-x86_64"><code>MyLibreLab-3.12.2.3-linux-x86_64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>aarch64</code> (<code>arm64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-linux-aarch64"><code>MyLibreLab-3.12.2.2-linux-aarch64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-linux-aarch64"><code>MyLibreLab-3.12.2.3-linux-aarch64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code> (Apple Silicon)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-macos-arm64"><code>MyLibreLab-3.12.2.2-macos-arm64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-macos-arm64"><code>MyLibreLab-3.12.2.3-macos-arm64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (Intel)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/MyLibreLab-3.12.2.2-macos-x64"><code>MyLibreLab-3.12.2.2-macos-x64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-macos-x64"><code>MyLibreLab-3.12.2.3-macos-x64</code></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
 </div>
 <div class="sect2">
 <h3 id="_running_on_windows"><a class="anchor" href="#_running_on_windows"></a><a class="link" href="#_running_on_windows">Running on Windows</a></h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Download <code>MyLibreLab-3.12.2.2-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
+<p>Download <code>MyLibreLab-3.12.2.3-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
 </li>
 <li>
 <p>Optionally verify the checksum and embedded bundle integrity in PowerShell:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-3.12.2.2-windows-x64.exe -Algorithm SHA256
-.\MyLibreLab-3.12.2.2-windows-x64.exe --verify</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-3.12.2.3-windows-x64.exe -Algorithm SHA256
+.\MyLibreLab-3.12.2.3-windows-x64.exe --verify</code></pre>
 </div>
 </div>
 </li>
@@ -613,30 +622,30 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h3 id="_running_on_linux"><a class="anchor" href="#_running_on_linux"></a><a class="link" href="#_running_on_linux">Running on Linux</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.2-linux-x86_64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.3-linux-x86_64
 sha256sum -c SHA256SUMS.txt --ignore-missing
-./MyLibreLab-3.12.2.2-linux-x86_64 --verify
-./MyLibreLab-3.12.2.2-linux-x86_64</code></pre>
+./MyLibreLab-3.12.2.3-linux-x86_64 --verify
+./MyLibreLab-3.12.2.3-linux-x86_64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-3.12.2.2-linux-aarch64</code>.</p>
+<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-3.12.2.3-linux-aarch64</code>.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_running_on_macos"><a class="anchor" href="#_running_on_macos"></a><a class="link" href="#_running_on_macos">Running on macOS</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.2-macos-arm64
-shasum -a 256 MyLibreLab-3.12.2.2-macos-arm64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.3-macos-arm64
+shasum -a 256 MyLibreLab-3.12.2.3-macos-arm64
 # If downloaded via a web browser, clear the macOS Gatekeeper quarantine flag:
-xattr -d com.apple.quarantine MyLibreLab-3.12.2.2-macos-arm64
-./MyLibreLab-3.12.2.2-macos-arm64 --verify
-./MyLibreLab-3.12.2.2-macos-arm64</code></pre>
+xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
+./MyLibreLab-3.12.2.3-macos-arm64 --verify
+./MyLibreLab-3.12.2.3-macos-arm64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On Intel Macs, use <code>MyLibreLab-3.12.2.2-macos-x64</code>.</p>
+<p>On Intel Macs, use <code>MyLibreLab-3.12.2.3-macos-x64</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1048,7 +1057,7 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 <div class="sect3">
 <h4 id="_step_2_open_the_chc_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></h4>
 <div class="paragraph">
-<p>Download and launch MyLibreLab v3.12.2.2 (or later), then open the ready-to-run project included in this repository:</p>
+<p>Download and launch MyLibreLab v3.12.2.3 (or later), then open the ready-to-run project included in this repository:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1127,12 +1136,176 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </div>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"><a class="anchor" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"></a><a class="link" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a></h3>
+<div class="paragraph">
+<p>This tutorial recreates the Comfile CHA-102WR 10.2" Water-Resistant HMI <strong>Status Screen</strong> in MyLibreLab and couples it live to a real ATmega328P microcontroller + SPICE analog/LED plant running in <a href="https://github.com/Foadsf/pyvsm">PyVSM</a> / <a href="https://github.com/Foadsf/pyvsm-workbench">pyvsm-workbench</a>.</p>
+</div>
+<div class="paragraph">
+<p>Every input ring LED, output ring LED, OK/NG/TOTAL counter increment, process percentage, and High Limit alarm flows through real hardware simulation:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>MyLibreLab Front Panel (<code>CHA102_HMI</code>):</strong> Renders the silver-grey bezel, green chassis power LED, glossy blue <code>Status Screen</code> header, <code>Mode Select Switch</code> card (High/Low 3D pilot domes + metallic rotary selector), <code>Controller Inputs</code> (7 red ring LEDs), <code>Controller Outputs</code> (7 blue ring LEDs), <code>OK</code> / <code>NG</code> / <code>TOTAL</code> counters, <code>Time Limit [%]</code> and <code>High Limit [%]</code> black LCD boxes with red/blue triangle steppers, <code>Start</code>/<code>Stop</code> buttons, and 4 interactive sub-pages (<code>Product Description</code>, <code>Preferences</code>, <code>Alarm</code>, <code>External Devices</code>).</p>
+</li>
+<li>
+<p><strong>MyLibreLab Circuit Panel (<code>PyVSM_CHA102_HIL</code>):</strong> Bridges the 6 HMI control outputs and 8 hardware feedback inputs over localhost TCP JSON-lines (<code>127.0.0.1:19104</code>).</p>
+</li>
+<li>
+<p><strong>PyVSM Continuous HIL Server (<code>--hil-server</code>):</strong> Executes real compiled <code>avr-gcc</code> ATmega328P firmware (<code>cha102_controller.elf</code>) inside <code>libsimavr</code> coupled to a real <code>libngspice</code> analog load and LED circuit (<code>cha102_hmi_plant.json</code>).</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_hardware_circuit_architecture_2"><a class="anchor" href="#_hardware_circuit_architecture_2"></a><a class="link" href="#_hardware_circuit_architecture_2">Hardware &amp; Circuit Architecture</a></h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ATmega328P Pin</th>
+<th class="tableblock halign-left valign-top">Circuit Net / Load</th>
+<th class="tableblock halign-left valign-top">HMI Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PC0 / ADC0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PROC_V</code> (<code>V2 = 0.50 V</code> baseline via <code>R2 = 10 kΩ</code>, driven from <code>PB0</code> via <code>D1</code> + <code>R1 = 3.3 kΩ</code>, load capacitance <code>C1 = 100 µF</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analog process feedback (<code>0..5 V</code> maps linearly to <code>0.0..20.0 %</code>; <code>0.50 V</code> = <code>2.0 %</code> idle)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PB0</code> (<code>OUT 1</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OUT1_ACT</code> (<code>D1</code> + <code>R1</code> into <code>PROC_V</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main cycle actuator drive regulated against <code>Time Limit [%]</code> (<code>High</code> mode) or <code>High Limit [%]</code> (<code>Low</code> mode)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PB1</code> / <code>PB2</code> / <code>PB3</code> (<code>OUT 2..4</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OUT2_OK</code>, <code>OUT3_NG</code>, <code>OUT4_ALM</code> (<code>LED1..3</code> + <code>330 Ω</code> to <code>GND</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OK pass, NG reject, and High Limit alarm indicator outputs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PB4</code> / <code>PB5</code> / <code>PC1</code> (<code>OUT 5..7</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Digital controller outputs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-mode status (<code>OUT 5</code>), cycle running (<code>OUT 6</code>), and external device mirror of <code>IN 1</code> (<code>OUT 7</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PD2..PD7</code>, <code>PC2</code> (<code>IN 1..7</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PD2</code>/<code>PD3</code> <code>10 kΩ</code> pull-downs + UART0 test-input mask</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Controller Inputs <code>1..7</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PD0 / PD1</code> (<code>UART0</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38400 baud 8N1 ASCII link</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands (<code>G</code>/<code>P</code>/<code>H</code>/<code>L</code>/<code>T</code>/<code>K</code>/<code>I</code>/<code>Z</code>/<code>A</code>/<code>Q</code>) and live telemetry (<code>R=&#8230;&#8203;,M=&#8230;&#8203;,IN=&#8230;&#8203;,OUT=&#8230;&#8203;,OK=&#8230;&#8203;,NG=&#8230;&#8203;,TOT=&#8230;&#8203;,TL=&#8230;&#8203;,HL=&#8230;&#8203;,PV=&#8230;&#8203;,AL=&#8230;&#8203;,E=&#8230;&#8203;</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The full ATmega328P + ngspice schematic is bundled in PyVSM v0.1.1+ under <strong>Demos &gt; CHA-102WR Status &amp; I/O Controller (ATmega328P)</strong> (<code>pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json</code>):</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex003_cha102_hmi/pics/pyvsm_cha102_schematic.png" alt="PyVSM CHA-102WR ATmega328P plant schematic" width="85%">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_step_1_start_the_pyvsm_continuous_hil_server_2"><a class="anchor" href="#_step_1_start_the_pyvsm_continuous_hil_server_2"></a><a class="link" href="#_step_1_start_the_pyvsm_continuous_hil_server_2">Step 1: Start the PyVSM Continuous HIL Server</a></h4>
+<div class="paragraph">
+<p>Start PyVSM (or <code>pyvsm-workbench</code> v0.1.1+) pointing at the CHA-102WR schematic on TCP port <code>19104</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-powershell" data-lang="powershell"># From the pyvsm repository (or single-file monolithic binary):
+python -m pyvsm pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json --hil-server --port 19104 --http-port 19105
+
+# Or via the companion pyvsm-workbench launcher:
+python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json --hil-server --port 19104 --http-port 19105</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Verify live telemetry at <code><a href="http://127.0.0.1:19105/api/state" class="bare">http://127.0.0.1:19105/api/state</a></code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_step_2_open_the_cha_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></h4>
+<div class="paragraph">
+<p>Download and launch MyLibreLab v3.12.2.3 (or later) and open:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Tutorials/ex003_cha102_hmi/CHA102_HMI/Main.vlogic</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Inspect the <strong>Circuit Panel</strong> showing the 6 forward control wires (<code>Running</code>, <code>Mode High</code>, <code>Time Limit</code>, <code>High Limit</code>, <code>Inputs Mask</code>, <code>Reset/Ack</code>) and 8 feedback telemetry wires (<code>Inputs FB</code>, <code>Outputs Mask</code>, <code>OK</code>, <code>NG</code>, <code>Total</code>, <code>Process %</code>, <code>Alarm</code>, <code>Connected</code>) between <code>CHA102_HMI</code> and <code>PyVSM_CHA102_HIL</code>:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex003_cha102_hmi/pics/cha102_circuit_panel.png" alt="MyLibreLab Circuit Panel wiring CHA102_HMI to PyVSM_CHA102_HIL" width="70%">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_step_3_run_live_closed_loop_inspection_io_control"><a class="anchor" href="#_step_3_run_live_closed_loop_inspection_io_control"></a><a class="link" href="#_step_3_run_live_closed_loop_inspection_io_control">Step 3: Run Live Closed-Loop Inspection &amp; I/O Control</a></h4>
+<div class="paragraph">
+<p>At idle, the Front Panel displays the initial <code>Status Screen</code> (<code>High</code> mode selected, <code>OK U:4000</code>, <code>NG U:4000</code>, <code>TOTAL 3645</code>, <code>Time Limit 8.0 %</code>, <code>High Limit 5.1 %</code>):</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex003_cha102_hmi/pics/cha102_hmi_idle.png" alt="CHA-102WR Status Screen idle front panel" width="75%">
+</div>
+</div>
+<div class="paragraph">
+<p>Press <strong>Run</strong> in the MyLibreLab toolbar to connect to <code>127.0.0.1:19104</code>, then interact with the HMI:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>Controller Inputs</strong> <code>1</code> and <code>4</code> to energize <code>IN 1</code> (<code>PD2 = 5.0 V</code> in ngspice) and <code>IN 4</code>.</p>
+</li>
+<li>
+<p>Click the <strong>Time Limit [%] ▲</strong> red triangle once (<code>8.0 %</code> &#8594; <code>8.5 %</code>).</p>
+</li>
+<li>
+<p>Click the red <strong>Start</strong> button to begin live ATmega328P inspection cycles.</p>
+</li>
+<li>
+<p>Observe the real <code>libsimavr</code> ATmega328P drive <code>PB0</code> (<code>OUT 1</code>), charge <code>PROC_V</code> (<code>PC0/ADC0</code>) past <code>High Limit</code> (<code>5.1 %</code>), energize <code>Controller Outputs</code> <code>3..7</code> (including <code>OUT 3</code> NG LED and <code>OUT 4</code> Alarm LED at <code>4.26 V</code> in ngspice, plus <code>OUT 7</code> mirroring <code>IN 1</code>), increment <code>NG</code> and <code>TOTAL</code> counters live, and highlight the <strong>Alarm</strong> button:</p>
+</li>
+</ol>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex003_cha102_hmi/pics/cha102_hmi_running.png" alt="CHA-102WR Status Screen live co-simulation with PyVSM" width="75%">
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_step_4_inspect_external_devices_live_hil_telemetry"><a class="anchor" href="#_step_4_inspect_external_devices_live_hil_telemetry"></a><a class="link" href="#_step_4_inspect_external_devices_live_hil_telemetry">Step 4: Inspect External Devices &amp; Live HIL Telemetry</a></h4>
+<div class="paragraph">
+<p>Click <strong>External Devices</strong> to view the real-time PyVSM HIL telemetry screen (connection state, live <code>ADC0</code> process percentage, 7-bit hardware <code>IN</code>/<code>OUT</code> bitmasks, counters, and alarm latch), or click <strong>Product Description</strong>, <strong>Preferences</strong>, or <strong>Alarm</strong> to inspect hardware specs, reset counters, or acknowledge the alarm latch:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex003_cha102_hmi/pics/cha102_hmi_external_devices.png" alt="CHA-102WR External Devices live PyVSM HIL telemetry page" width="75%">
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-13 15:25:58 UTC
+Last updated 2026-12-13 17:37:58 UTC
 </div>
 </div>
 </body>
