@@ -2,90 +2,87 @@
 
 :experimental:
 :commandkey: &#8984;
-:macalt: Alt⌥ 
+:macalt: Alt⌥
 
-
-[.text-justify]
-This example is inspired by https://hackaday.com/2018/09/21/myopenlab-talks-to-arduino-pi-and-more/[the post] "easy GUI front ends for Arduino Raspberry pi, and more with MyOpenLab" by Al Williams (https://twitter.com/awce_com?lang=en[Twitter], https://www.linkedin.com/in/alwilliams77573/[LinkedIn]) published on hackaday.com. In this example you will build a bench tool by creating a "VirtualMachine (VM)" (i.e., virtual interfaces in MyLibreLab/MyOpenLab lingo). The VM will use your computer as a control panel and readout, and the electronic hardware as the physical interface. The MyLibreLab VM consists of two parts, like LabVIEW programs, a front end panel GUI and a block diagram program. some components of the block diagram will be also on the front panel such as switches, LEDs. While, some components only live on the block diagram side of the VM. On the block diagram panel you can connect components together to implement a computational algorithm or represent signal flow to physical systems such as Arduino and Raspberry Pi I/O.
-
+This example is inspired by https://hackaday.com/2018/09/21/myopenlab-talks-to-arduino-pi-and-more/[the post] "Easy GUI Front Ends for Arduino, Raspberry Pi, and More with MyOpenLab" by Al Williams published on Hackaday. In this example you will build a bench tool by creating a "VirtualMachine (VM)" (virtual instrument in MyLibreLab lingo). The VM uses your computer as a control panel and readout, and the electronic hardware as the physical interface. A MyLibreLab VM consists of two parts: a **Front Panel** GUI and a **Circuit Panel** (block diagram). Some components appear on both panels (such as switches and LEDs), while others live only on the Circuit Panel to implement computation or signal flow to hardware such as Arduino and Raspberry Pi I/O.
 
 image::pics/ex001_pic001.png[align="center", width=70%]
 
-[.text-justify]
-To follow along this tutorial you need the hardware mentioned in https://www.arduino.cc/en/tutorial/blink[this arduino.cc tutorial] and a USB connection to the computer. Alternatively If you don't have access to the actual hardware you may use software Like SimulIDE and KTechLab to emulate the hardware and have virtual serial ports. (https://github.com/MyLibreLab/user-documentation/issues[#todo])
+To follow along with this tutorial you need an Arduino board wired as in the https://docs.arduino.cc/built-in-examples/basics/Blink/[Arduino Blink tutorial] and a USB cable. If you do not have physical hardware on hand, you can use a circuit simulator such as SimulIDE with virtual serial ports.
 
-==== Installing Firmata:
+==== Installing Firmata
 
-[.text-justify]
-https://www.arduino.cc/en/reference/firmata[Firmata library] provides a standard protocol for serial communication and control of an Arduino expansion board. Connect the Arduino Uno board to the computer via USB cable, and open the Arduino IDE. Make sure you have the right port and board selected from the `Menu bar > Tools`:
+The https://docs.arduino.cc/libraries/firmata/[Firmata library] provides a standard protocol for serial communication and control of an Arduino board. Connect the Arduino Uno to your computer via USB, open the Arduino IDE, and make sure the right port and board are selected from `Tools`:
 
 image::pics/ex001_pic003.png[align="center", width=70%]
 
-Select the `standardFirmata` sketch from `Menu bar > File > Examples > Firmata > StandardFirmata`
+Select the `StandardFirmata` sketch from `File > Examples > Firmata > StandardFirmata`:
 
 image::pics/ex001_pic004.png[align="center", width=70%]
 
-and add the line below as the first line of the `setup` function:
+Add the following line as the first line of the `setup()` function:
 
-    analogReference(INTERNAL);
+[source,cpp]
+----
+analogReference(INTERNAL);
+----
 
-
-or alternatively upload the `standardFirmata/StandardFirmata.ino` sketch in this tutorial to the Arduino board. 
+Or upload the ready-to-use `Tutorials/ex001/StandardFirmata/StandardFirmata.ino` sketch included in this repository to your Arduino board:
 
 image::pics/ex001_pic005.png[align="center", width=70%]
 
-To test that everything is working properly, open the `Menu bar > Tools > Serial Monitor`
+To verify that Firmata is running, open `Tools > Serial Monitor`:
 
 image::pics/ex001_pic006.png[align="center", width=70%]
 
-and make sure the Baud rate of `57600` is selected at the bottom right corner
+Make sure the baud rate is set to `57600` in the bottom-right corner:
 
 image::pics/ex001_pic007.png[align="center", width=70%]
 
-you should see the above message in the terminal.
+You should see the Firmata banner in the serial monitor. Close the Serial Monitor before connecting from MyLibreLab so the serial port is free.
 
-==== Creating the MyLibreLab project:
+==== Creating the MyLibreLab Project
 
-Open the MyLibreLab software and create a new project from the toolbar or the menu bar (kbd:[{macalt} + a]). 
+Launch MyLibreLab and create a new project from the toolbar or menu bar (kbd:[{macalt} + a]):
 
 image::pics/ex001_pic002.png[align="center", width=70%]
 
-by specifying the `Project Name`, `Project Location`, and name of the `Main VM` and select `OK`:
+Specify the `Project Name`, `Project Location`, and name of the `Main VM`, then click `OK`:
 
 image::pics/ex001_pic008.png[align="center", width=70%]
 
-then from the menu bar select the `Interfaces`:
+In the Circuit Panel palette, select `Interfaces`:
 
 image::pics/ex001_pic009.png[align="center", width=70%]
 
-and consequently select the `Arduino Standard Firmata Interface ...`
+Select `Arduino Standard Firmata Interface ...`:
 
 image::pics/ex001_pic010.png[align="center", width=70%]
 
-and place it on the `Circuit Panel`:
+Place it on the `Circuit Panel`:
 
 image::pics/ex001_pic011.png[align="center", width=70%]
 
-while the Firmata block is selected, on the `Property-Editor` panel, choose the right `COM Port`:
+With the Firmata block selected, open the `Property-Editor` panel and choose the right serial / `COM Port`:
 
 image::pics/ex001_pic012.png[align="center", width=70%]
 
-and then select the `...` on the `Config Pins` row.
+Click `...` on the `Config Pins` row:
 
 image::pics/ex001_pic013.png[align="center", width=70%]
 
-activate `Pin 2` as `DIGITAL_INPUT` and `Pin 13` as `DIGITAL_OUTPUT`. Go to the `Front panel` and then select the `Boolean`:
+Activate `Pin 2` as `DIGITAL_INPUT` and `Pin 13` as `DIGITAL_OUTPUT`. Switch to the `Front Panel` and select `Boolean`:
 
 image::pics/ex001_pic014.png[align="center", width=70%]
 
-put an `Tilt button` and `LED red` on the `Front Panel`:
+Place a `Tilt button` and `LED red` on the `Front Panel`:
 
 image::pics/ex001_pic015.png[align="center", width=70%]
 
-now go back to the `Circuit panel` and connect the switch to `Pin 2` and the `Pin 13` to the LED
+Switch back to the `Circuit Panel`, wire the switch to `Pin 2` and `Pin 13` to the LED:
 
 image::pics/ex001_pic016.png[align="center", width=70%]
 
-and then run:
+Then run the VM:
 
 image::pics/ex001_pic017.gif[align="center", width=70%]

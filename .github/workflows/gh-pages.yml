@@ -1,29 +1,58 @@
+name: Build and Deploy GitHub Pages
+
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  adoc_build:
-    runs-on: ubuntu-18.04
-    name: asciidoctor
+  build-and-deploy:
+    name: Build AsciiDoc & Deploy GitHub Pages
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Run asciidoctor
-        uses: avattathil/asciidoctor-action@master
-        with:
-          program: "asciidoctor -o index.html README.adoc"
-      - name: Copy images and prepare for gh-pages publishing
-        shell: bash
+        uses: actions/checkout@v5
+
+      - name: Install Asciidoctor
         run: |
-          mkdir /tmp/out
-          find . -name "pics" -exec cp -r {} /tmp/out \;
-          mv /tmp/out .
-          mv index.html out
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends asciidoctor
+
+      - name: Build HTML documentation
+        run: |
+          mkdir -p out/Tutorials/ex001
+          asciidoctor --failure-level=WARN -o out/index.html README.adoc
+          cp -r Tutorials/ex001/pics out/Tutorials/ex001/pics
+          touch out/.nojekyll
+
+      - name: Verify built HTML and all referenced local images
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("out/index.html").read_text(encoding="utf-8")
+          assert "MyLibreLab User Documentation and Tutorials" in html
+          assert "MyLibreLab-3.12.2.0-windows-x64.exe" in html
+          assert "MyLibreLab-3.12.2.0-linux-x86_64" in html
+          assert "MyLibreLab-3.12.2.0-macos-arm64" in html
+          imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
+          assert len(imgs) >= 17, f"Expected >= 17 tutorial images, found {len(imgs)}"
+          missing = [src for src in imgs if not src.startswith(("http://", "https://")) and not (Path("out") / src).is_file()]
+          assert not missing, f"Missing images in out/: {missing}"
+          print(f"VERIFIED out/index.html ({len(html)} bytes, {len(imgs)} images, 0 missing)")
+          PY
+
       - name: Deploy docs to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          PUBLISH_BRANCH: gh-pages
-          PUBLISH_DIR: out
+          publish_branch: gh-pages
+          publish_dir: out

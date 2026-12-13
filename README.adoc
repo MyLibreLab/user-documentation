@@ -1,46 +1,180 @@
-[.text-center]
-== MyLibreLab User Documentation and Tutorials
-:author: Foad Sojoodi Farimani
-:email: f.s.farimani@gmail.com
+= MyLibreLab User Documentation and Tutorials
+Foad Sojoodi Farimani <f.s.farimani@gmail.com>
+:toc: left
+:toclevels: 3
+:sectanchors:
+:sectlinks:
+:icons: font
+:experimental:
+:mylibrelab-version: 3.12.2.0
+:releases-url: https://github.com/MyLibreLab/MyLibreLab/releases
 
+== Overview
 
+MyLibreLab is a hardware/vendor-agnostic, cross-platform, pure-English Free, Libre, and Open Source Software (FLOSS) visual programming environment for electronics, control systems, and microcontroller/microprocessor communication. Using visual blocks connected on a block diagram and paired with an interactive front panel, users can design GUIs and control physical or simulated hardware over serial UART and dedicated hardware interfaces.
 
-== Abstract:
+MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia in 2006, and later maintained by Robinson Javier Velásquez from 2017). Its goal is to keep the platform alive as a clean, modern, self-contained, cross-architecture FLOSS tool while preserving compatibility with legacy MyOpenLab projects and hardware drivers.
 
-[.text-justify]
-MyLibreLab software is a visual programming environment, especially to control and communicate with microcontrollers (MCU) and microprocessors. Using blocks, which carry specific functionality and connections, the user can implement an algorithm. The software includes elements to communicate with the commonly used MCU development/expansion boards and single-board computers, such as Arduino&#174;, Raspberry Pi&#174;, and Android&#8482; devices. MyLibreLab can be considered as a Free, Libre, And Open Source Software (FLOSS) alternative to National Instrument&#8482;'s LabVIEW&#8482;. The user can design graphical user interfaces (GUI) to control electronic hardware through serial communication (USB UART).
+* **Source code license:** https://github.com/MyLibreLab/MyLibreLab/blob/dev/LICENSE[GNU General Public License v3.0 (GPL-3.0)]
+* **Documentation license:** https://github.com/MyLibreLab/user-documentation/blob/master/LICENSE[Creative Commons BY-NC-SA]
+* **Main repository:** https://github.com/MyLibreLab/MyLibreLab
 
-MyLibreLab is a hard fork of the parent project MyOpenLab with the specific goals of reviving the international community, as well as using modern development practices and tools. The MyOpenLab project was initiated by Carmelo Daniel Salafia, a German developer, in 2006. In 2017, the development was handed over to Robinson Javier Velásquez, a Spanish developer.
+If you are new to MyLibreLab, download the monolithic executable for your platform below, read the <<FAQ>>, and follow the <<Tutorials>>.
 
-The MyLibreLab code base has a licence of The GNU General Public License v3.0 and this documentation is licenced as Creative Commons BY-NC-SA.
+== Download & Quick Start
 
-If you have just started learning the software please read the FAQ section first and then follow the Tutorials.
+Every release on {releases-url}[GitHub Releases] ships **single-file monolithic portable executable binaries** for all major desktop operating systems and CPU architectures.
 
-=== Community:
-There are several ways you can get in touch with the community. If you have questions you are encouraged to ask them via https://github.com/MyLibreLab/MyLibreLab/issues[GitHub issues] using the tag `[Question]` at the beginning of the title and post the link to the https://discord.gg/dbD8AR7[Discord group]. If you want to stay in touch with the community https://discordapp.com/download[install the Discord app] on your computer or mobile phone. Alternatively, you may use the `##MyOpenLab` or `#MyOpenLab` IRC channels on Freenode, post questions on https://myopenlab.org/inicio/comunidad/[MyOpenLab Forum] or https://sourceforge.net/p/myopenlab3/tickets/[its SourceForge issues].
+Each executable embeds its own Java 17 runtime, all application libraries, pre-compiled elements, and legacy hardware drivers:
 
-Before asking new questions please consult the internet using search engines (e.g., Google) to be sure that it hasn't been asked before. Duplicate questions are not appreciated.
+* **No installer** required
+* **No archive extraction** required
+* **No external Java installation** required
+* **No FUSE dependency** on Linux
 
-=== Installation:
+[cols="1,1,2",options="header"]
+|===
+| Operating System | Architecture | Single-File Monolithic Executable (v{mylibrelab-version})
 
-MyLibreLab is a Java program so basically, you should be able to download the latest version and run it on all Operating Systems (OS) such as GNU/Linux, macOS, and Windows. But we highly recommend that you use a package manager.
+| **Windows**
+| `x64` (`amd64`)
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-windows-x64.exe[`MyLibreLab-{mylibrelab-version}-windows-x64.exe`]
 
-* **Windows:** On Windows OS please use Chocolatey package manager:
+| **Windows**
+| `arm64`
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-windows-arm64.exe[`MyLibreLab-{mylibrelab-version}-windows-arm64.exe`]
 
-    choco install mylibrelab
+| **Linux**
+| `x86_64`
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-linux-x86_64[`MyLibreLab-{mylibrelab-version}-linux-x86_64`]
 
-* **macOS:** On macOS please use HomeBrew Cask package:
+| **Linux**
+| `aarch64` (`arm64`)
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-linux-aarch64[`MyLibreLab-{mylibrelab-version}-linux-aarch64`]
 
-    brew cask install mylibrelab
+| **macOS**
+| `arm64` (Apple Silicon)
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-macos-arm64[`MyLibreLab-{mylibrelab-version}-macos-arm64`]
 
-* **GNU/Linux:** using AppImage...?
+| **macOS**
+| `x64` (Intel)
+| {releases-url}/download/v{mylibrelab-version}/MyLibreLab-{mylibrelab-version}-macos-x64[`MyLibreLab-{mylibrelab-version}-macos-x64`]
+|===
 
-=== FAQ:
+All release binaries are accompanied by {releases-url}/download/v{mylibrelab-version}/SHA256SUMS.txt[`SHA256SUMS.txt`].
 
-* **Who is this software for?** MyLibreLab is a software for students, educators, and makers who want to do visual programming and hardware communication (i.e., serial UART).
-* **Is it a complete LabVIEW alternative?** Not at all. LabVIEW is an expensive proprietary software designed and maintained by a big group of developers at National Instrument for the last couple of decades. MyLibreLab is a community-driven project maintained by volunteers. You can not open LabVIEW files in MyLibreLab or vice versa.
+=== Running on Windows
 
+. Download `MyLibreLab-{mylibrelab-version}-windows-x64.exe` (or `windows-arm64.exe` on Windows ARM64).
+. Optionally verify the checksum and embedded bundle integrity in PowerShell:
++
+[source,powershell,subs="attributes+"]
+----
+Get-FileHash .\MyLibreLab-{mylibrelab-version}-windows-x64.exe -Algorithm SHA256
+.\MyLibreLab-{mylibrelab-version}-windows-x64.exe --verify
+----
+. Double-click the `.exe` to launch MyLibreLab directly (no console window opens).
 
+=== Running on Linux
 
-== Tutorials:
+[source,bash,subs="attributes+"]
+----
+chmod +x MyLibreLab-{mylibrelab-version}-linux-x86_64
+sha256sum -c SHA256SUMS.txt --ignore-missing
+./MyLibreLab-{mylibrelab-version}-linux-x86_64 --verify
+./MyLibreLab-{mylibrelab-version}-linux-x86_64
+----
+
+On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use `MyLibreLab-{mylibrelab-version}-linux-aarch64`.
+
+=== Running on macOS
+
+[source,bash,subs="attributes+"]
+----
+chmod +x MyLibreLab-{mylibrelab-version}-macos-arm64
+shasum -a 256 MyLibreLab-{mylibrelab-version}-macos-arm64
+# If downloaded via a web browser, clear the macOS Gatekeeper quarantine flag:
+xattr -d com.apple.quarantine MyLibreLab-{mylibrelab-version}-macos-arm64
+./MyLibreLab-{mylibrelab-version}-macos-arm64 --verify
+./MyLibreLab-{mylibrelab-version}-macos-arm64
+----
+
+On Intel Macs, use `MyLibreLab-{mylibrelab-version}-macos-x64`.
+
+=== Portable Cache & CLI Options
+
+On first launch, the monolithic binary unpacks its embedded runtime and elements once into a content-hashed cache directory, verifies the SHA-256 payload digest, and launches immediately on all subsequent runs:
+
+* **Windows default cache:** `%LOCALAPPDATA%\MyLibreLab\bundle\<hash>`
+* **Linux default cache:** `~/.cache/mylibrelab/bundle/<hash>`
+* **macOS default cache:** `~/Library/Caches/MyLibreLab/bundle/<hash>`
+
+To run in **strict USB / side-by-side portable mode**, place an empty `.portable` file next to the binary (the cache is then created in `.mylibrelab-cache/` beside the executable), or set the `MYLIBRELAB_CACHE_DIR` environment variable.
+
+Built-in CLI flags:
+
+* `--version` -- Print version, OS/architecture, and embedded payload SHA-256.
+* `--verify` -- Verify the embedded payload SHA-256 and required runtime/JAR/element/driver entries without starting the GUI.
+* `--extract-only` -- Extract the embedded bundle to the cache directory and print its path.
+
+== Hardware & Legacy Driver Support
+
+MyLibreLab is hardware- and vendor-agnostic:
+
+* **Cross-platform Serial I/O:** Uses `io.github.java-native:jssc` (v2.10.0) with bundled native libraries across Windows (`x86`, `x64`, `arm64`), Linux (`x86`, `x64`, `arm`, `arm64`, `ppc`, `riscv`), and macOS (`x64`, `arm64`).
+* **Microcontrollers & Single-Board Computers:** Supports Arduino (including Standard Firmata), generic serial UART devices, and Raspberry Pi GPIO elements.
+* **Preserved Legacy Drivers:** Pre-compiled legacy drivers ship inside every binary, including `MyOpenLab.RS232`, `MyOpenLab.RS232_JSSC`, `Velleman.K8047`, `Velleman.K8055_v1.1`, and `modusbus.CompuLab`.
+
+== Building from Source
+
+=== Prerequisites
+
+* **JDK 17** (Eclipse Temurin or Microsoft Build of OpenJDK 17)
+* **Go 1.21+** (required for `createMonolith` single-file binary packaging)
+* **Git**
+
+=== Build Commands
+
+[source,bash]
+----
+git clone https://github.com/MyLibreLab/MyLibreLab.git
+cd MyLibreLab
+
+# Run unit tests, Autostyle formatting checks, and SonarLint
+./gradlew check
+
+# Build and self-verify the single-file monolithic executable for the host OS/arch
+./gradlew :mylibrelab-application:createMonolith
+
+# Run directly from source
+./gradlew :mylibrelab-application:run
+----
+
+On Windows, use `gradlew.bat` instead of `./gradlew`.
+
+== Community & Support
+
+* **Bug reports & feature requests:** https://github.com/MyLibreLab/MyLibreLab/issues[MyLibreLab GitHub Issues]
+* **Documentation issues & tutorial contributions:** https://github.com/MyLibreLab/user-documentation/issues[User Documentation Issues]
+* **Community chat:** https://discord.gg/dbD8AR7[MyLibreLab Discord]
+
+Before opening a new issue, please search existing issues to avoid duplicates.
+
+== FAQ
+
+* **Who is MyLibreLab for?**
+  Students, educators, engineers, and makers who want a free, open-source visual programming environment for block-diagram logic, instrumentation GUIs, and hardware communication (such as USB/serial UART and microcontrollers).
+* **Is it a drop-in replacement for National Instruments LabVIEW?**
+  No. LabVIEW is a large proprietary platform; MyLibreLab is a community-maintained FLOSS project. You cannot open LabVIEW `.vi` files in MyLibreLab or vice versa.
+* **Do I need to install Java to run MyLibreLab?**
+  No. Every monolithic release binary embeds its own trimmed Java 17 runtime.
+* **Why is MyLibreLab English-only?**
+  Starting with v3.12.2.0, MyLibreLab standardized on pure English across the UI, resource bundles, and documentation to eliminate broken/incomplete legacy translations and keep the binaries lean and maintainable.
+* **Are legacy MyOpenLab projects and hardware boards still supported?**
+  Yes. Existing `.vlogic` / `.myopenlab` projects and legacy hardware drivers (`Velleman.K8047`, `Velleman.K8055_v1.1`, `modusbus.CompuLab`, `MyOpenLab.RS232`, `MyOpenLab.RS232_JSSC`, and Raspberry Pi GPIO) remain supported.
+
+== Tutorials
+
+:imagesdir: Tutorials/ex001
 include::Tutorials/ex001/README.adoc[]
+:imagesdir:
