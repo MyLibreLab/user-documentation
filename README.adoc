@@ -6,7 +6,7 @@ Foad Sojoodi Farimani <f.s.farimani@gmail.com>
 :sectlinks:
 :icons: font
 :experimental:
-:mylibrelab-version: 3.12.2.2
+:mylibrelab-version: 3.12.2.3
 :releases-url: https://github.com/MyLibreLab/MyLibreLab/releases
 
 == Overview
@@ -181,4 +181,8 @@ include::Tutorials/ex001/README.adoc[]
 
 :imagesdir: Tutorials/ex002_chc102_hmi
 include::Tutorials/ex002_chc102_hmi/README.adoc[]
+:imagesdir:
+
+:imagesdir: Tutorials/ex003_cha102_hmi
+include::Tutorials/ex003_cha102_hmi/README.adoc[]
 :imagesdir:

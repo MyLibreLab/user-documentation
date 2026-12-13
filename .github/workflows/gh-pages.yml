@@ -28,10 +28,11 @@ jobs:
 
       - name: Build HTML documentation
         run: |
-          mkdir -p out/Tutorials/ex001 out/Tutorials/ex002_chc102_hmi
+          mkdir -p out/Tutorials/ex001 out/Tutorials/ex002_chc102_hmi out/Tutorials/ex003_cha102_hmi
           asciidoctor --failure-level=WARN -o out/index.html README.adoc
           cp -r Tutorials/ex001/pics out/Tutorials/ex001/pics
           cp -r Tutorials/ex002_chc102_hmi/pics out/Tutorials/ex002_chc102_hmi/pics
+          cp -r Tutorials/ex003_cha102_hmi/pics out/Tutorials/ex003_cha102_hmi/pics
           touch out/.nojekyll
 
       - name: Verify built HTML and all referenced local images
@@ -41,12 +42,12 @@ jobs:
           from pathlib import Path
           html = Path("out/index.html").read_text(encoding="utf-8")
           assert "MyLibreLab User Documentation and Tutorials" in html
-          assert "MyLibreLab-3.12.2.2-windows-x64.exe" in html
-          assert "MyLibreLab-3.12.2.2-linux-x86_64" in html
-          assert "MyLibreLab-3.12.2.2-macos-arm64" in html
-          assert "CHC-102WR" in html and "PyVSM" in html
+          assert "MyLibreLab-3.12.2.3-windows-x64.exe" in html
+          assert "MyLibreLab-3.12.2.3-linux-x86_64" in html
+          assert "MyLibreLab-3.12.2.3-macos-arm64" in html
+          assert "CHC-102WR" in html and "CHA-102WR" in html and "PyVSM" in html
           imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
-          assert len(imgs) >= 22, f"Expected >= 22 tutorial images, found {len(imgs)}"
+          assert len(imgs) >= 27, f"Expected >= 27 tutorial images, found {len(imgs)}"
           missing = [src for src in imgs if not src.startswith(("http://", "https://")) and not (Path("out") / src).is_file()]
           assert not missing, f"Missing images in out/: {missing}"
           print(f"VERIFIED out/index.html ({len(html)} bytes, {len(imgs)} images, 0 missing)")

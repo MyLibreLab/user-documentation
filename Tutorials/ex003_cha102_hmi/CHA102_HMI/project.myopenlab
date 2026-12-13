@@ -1,0 +1,3 @@
+MAINVM=Main.vlogic
+PROJECTTYPE=0
+CAPTION=CHA-102WR Status Screen (PyVSM HIL)

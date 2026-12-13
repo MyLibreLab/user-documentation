@@ -1,0 +1,90 @@
+=== Example 3: Status Screen & I/O Controller HMI with PyVSM HIL (CHA-102WR)
+
+This tutorial recreates the Comfile CHA-102WR 10.2" Water-Resistant HMI **Status Screen** in MyLibreLab and couples it live to a real ATmega328P microcontroller + SPICE analog/LED plant running in https://github.com/Foadsf/pyvsm[PyVSM] / https://github.com/Foadsf/pyvsm-workbench[pyvsm-workbench].
+
+Every input ring LED, output ring LED, OK/NG/TOTAL counter increment, process percentage, and High Limit alarm flows through real hardware simulation:
+
+* **MyLibreLab Front Panel (`CHA102_HMI`):** Renders the silver-grey bezel, green chassis power LED, glossy blue `Status Screen` header, `Mode Select Switch` card (High/Low 3D pilot domes + metallic rotary selector), `Controller Inputs` (7 red ring LEDs), `Controller Outputs` (7 blue ring LEDs), `OK` / `NG` / `TOTAL` counters, `Time Limit [%]` and `High Limit [%]` black LCD boxes with red/blue triangle steppers, `Start`/`Stop` buttons, and 4 interactive sub-pages (`Product Description`, `Preferences`, `Alarm`, `External Devices`).
+* **MyLibreLab Circuit Panel (`PyVSM_CHA102_HIL`):** Bridges the 6 HMI control outputs and 8 hardware feedback inputs over localhost TCP JSON-lines (`127.0.0.1:19104`).
+* **PyVSM Continuous HIL Server (`--hil-server`):** Executes real compiled `avr-gcc` ATmega328P firmware (`cha102_controller.elf`) inside `libsimavr` coupled to a real `libngspice` analog load and LED circuit (`cha102_hmi_plant.json`).
+
+==== Hardware & Circuit Architecture
+
+[cols="1,2,3",options="header"]
+|===
+| ATmega328P Pin | Circuit Net / Load | HMI Function
+
+| `PC0 / ADC0`
+| `PROC_V` (`V2 = 0.50 V` baseline via `R2 = 10 kΩ`, driven from `PB0` via `D1` + `R1 = 3.3 kΩ`, load capacitance `C1 = 100 µF`)
+| Analog process feedback (`0..5 V` maps linearly to `0.0..20.0 %`; `0.50 V` = `2.0 %` idle)
+
+| `PB0` (`OUT 1`)
+| `OUT1_ACT` (`D1` + `R1` into `PROC_V`)
+| Main cycle actuator drive regulated against `Time Limit [%]` (`High` mode) or `High Limit [%]` (`Low` mode)
+
+| `PB1` / `PB2` / `PB3` (`OUT 2..4`)
+| `OUT2_OK`, `OUT3_NG`, `OUT4_ALM` (`LED1..3` + `330 Ω` to `GND`)
+| OK pass, NG reject, and High Limit alarm indicator outputs
+
+| `PB4` / `PB5` / `PC1` (`OUT 5..7`)
+| Digital controller outputs
+| High-mode status (`OUT 5`), cycle running (`OUT 6`), and external device mirror of `IN 1` (`OUT 7`)
+
+| `PD2..PD7`, `PC2` (`IN 1..7`)
+| `PD2`/`PD3` `10 kΩ` pull-downs + UART0 test-input mask
+| Controller Inputs `1..7`
+
+| `PD0 / PD1` (`UART0`)
+| 38400 baud 8N1 ASCII link
+| Commands (`G`/`P`/`H`/`L`/`T`/`K`/`I`/`Z`/`A`/`Q`) and live telemetry (`R=...,M=...,IN=...,OUT=...,OK=...,NG=...,TOT=...,TL=...,HL=...,PV=...,AL=...,E=...`)
+|===
+
+The full ATmega328P + ngspice schematic is bundled in PyVSM v0.1.1+ under **Demos > CHA-102WR Status & I/O Controller (ATmega328P)** (`pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json`):
+
+image::pics/pyvsm_cha102_schematic.png[PyVSM CHA-102WR ATmega328P plant schematic, align="center", width=85%]
+
+==== Step 1: Start the PyVSM Continuous HIL Server
+
+Start PyVSM (or `pyvsm-workbench` v0.1.1+) pointing at the CHA-102WR schematic on TCP port `19104`:
+
+[source,powershell]
+----
+# From the pyvsm repository (or single-file monolithic binary):
+python -m pyvsm pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json --hil-server --port 19104 --http-port 19105
+
+# Or via the companion pyvsm-workbench launcher:
+python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plant.json --hil-server --port 19104 --http-port 19105
+----
+
+Verify live telemetry at `http://127.0.0.1:19105/api/state`.
+
+==== Step 2: Open the CHA-102WR Project in MyLibreLab
+
+Download and launch MyLibreLab v{mylibrelab-version} (or later) and open:
+
+* `Tutorials/ex003_cha102_hmi/CHA102_HMI/Main.vlogic`
+
+Inspect the **Circuit Panel** showing the 6 forward control wires (`Running`, `Mode High`, `Time Limit`, `High Limit`, `Inputs Mask`, `Reset/Ack`) and 8 feedback telemetry wires (`Inputs FB`, `Outputs Mask`, `OK`, `NG`, `Total`, `Process %`, `Alarm`, `Connected`) between `CHA102_HMI` and `PyVSM_CHA102_HIL`:
+
+image::pics/cha102_circuit_panel.png[MyLibreLab Circuit Panel wiring CHA102_HMI to PyVSM_CHA102_HIL, align="center", width=70%]
+
+==== Step 3: Run Live Closed-Loop Inspection & I/O Control
+
+At idle, the Front Panel displays the initial `Status Screen` (`High` mode selected, `OK U:4000`, `NG U:4000`, `TOTAL 3645`, `Time Limit 8.0 %`, `High Limit 5.1 %`):
+
+image::pics/cha102_hmi_idle.png[CHA-102WR Status Screen idle front panel, align="center", width=75%]
+
+Press **Run** in the MyLibreLab toolbar to connect to `127.0.0.1:19104`, then interact with the HMI:
+
+. Click **Controller Inputs** `1` and `4` to energize `IN 1` (`PD2 = 5.0 V` in ngspice) and `IN 4`.
+. Click the **Time Limit [%] ▲** red triangle once (`8.0 %` -> `8.5 %`).
+. Click the red **Start** button to begin live ATmega328P inspection cycles.
+. Observe the real `libsimavr` ATmega328P drive `PB0` (`OUT 1`), charge `PROC_V` (`PC0/ADC0`) past `High Limit` (`5.1 %`), energize `Controller Outputs` `3..7` (including `OUT 3` NG LED and `OUT 4` Alarm LED at `4.26 V` in ngspice, plus `OUT 7` mirroring `IN 1`), increment `NG` and `TOTAL` counters live, and highlight the **Alarm** button:
+
+image::pics/cha102_hmi_running.png[CHA-102WR Status Screen live co-simulation with PyVSM, align="center", width=75%]
+
+==== Step 4: Inspect External Devices & Live HIL Telemetry
+
+Click **External Devices** to view the real-time PyVSM HIL telemetry screen (connection state, live `ADC0` process percentage, 7-bit hardware `IN`/`OUT` bitmasks, counters, and alarm latch), or click **Product Description**, **Preferences**, or **Alarm** to inspect hardware specs, reset counters, or acknowledge the alarm latch:
+
+image::pics/cha102_hmi_external_devices.png[CHA-102WR External Devices live PyVSM HIL telemetry page, align="center", width=75%]
