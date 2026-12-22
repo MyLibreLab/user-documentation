@@ -130,7 +130,7 @@ At the end of the circuit palette there are also a splitter, a node and a test p
 [#ElementsRelease]
 === Elements Missing in {mylibrelab-version}
 
-Some elements do not work in version {mylibrelab-version}, because they were not compiled when the program was built. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>.
+Some elements do not work in version {mylibrelab-version}, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>.
 
 [cols="1,2,2",options="header"]
 |===
@@ -138,11 +138,19 @@ Some elements do not work in version {mylibrelab-version}, because they were not
 
 | Front, Boolean
 | `Tilt button`, `push-button`, `on/off switch`
-| `Button`, `on/off switch 2`
+| The first `Button`, `on/off switch 2`
+
+| Front, Boolean
+| The second `Button`, `ToggleButton`
+| The first `Button`
 
 | Front, Boolean
 | `LED Red`, `LED Rectangle`
 | `Led_JV`
+
+| Front, Numeric
+| The second `Control`, the second `Numeric Control` and both `Gauge` elements
+| The first `Control` and `Numeric Control`, `Gauge JV`
 
 | Front, Numeric and Extras
 | `RGB LED`, `7-Segment-Display`, `7-Segment-Display + Decoder`
@@ -151,6 +159,10 @@ Some elements do not work in version {mylibrelab-version}, because they were not
 | Front, other groups
 | `LED_Ind_JV`, `Square_LED_Ind_JV`, `SVG Image`, `Path`, both `Robot Canvas` elements
 |
+
+| Circuit, Flowcharts
+| `Next`, so a `For / Next Loop` can not be closed. `Get` in the group Robot FlowCharts
+| `While Loop` and `Wend`, or a loop with a decision as in <<FlowChartTutorial>>
 
 | Circuit, Extras
 | `Sub-VM Element`
@@ -161,12 +173,20 @@ Some elements do not work in version {mylibrelab-version}, because they were not
 | `1D Matrix (Double)`, `1D-String Const`
 
 | Circuit, Interfaces
-| `InitSerialCOM_JV`, `K8047/PSC10`, `K8055 V 1.0`, `K8055_1.1`, `CompuLAB USB`, `Raspberry PI GPIO`
+| `InitSerialCOM_JV`, `K8047/PSC10`, `K8055 V 1.0`, `K8055_1.1`, `CompuLAB USB`, `Raspberry PI GPIO`, `MSE-PCIO-4E4S Control Board`
 |
 
 | Circuit, other groups
-| `JPEG Codec`, `JPEG Codec 2`, `JPEG Decoder`, `SVG Image`, one of the `OR-Gate` elements
+| `JPEG Codec`, `JPEG Codec 2`, `JPEG Decoder`, `SVG Image`, `Calculator ext.`, `BCD Counter`, one of the `OR-Gate` elements
 | The other `OR-Gate` elements
+
+| Circuit, Physik
+| `GedaempfteSchwingungAAA` (damped oscillation), `Perpendicular throw`, `MUA`
+| Build the equation from basic elements, as in <<TankTutorial>>
+
+| Front, jmr-fe-package01 and user-defined elements
+| Most elements which are VMs themselves, such as `Motor`, `ASCENSOR`, `Cilindro_Neumatico`, `Contador_decimal`, `ClockDemo` and `PLC_V1`. They contain other elements of this table.
+|
 
 | Circuit, JMR-CE-01
 | The pulse generator (`generador impulsos`)
@@ -185,4 +205,4 @@ Some elements do not work in version {mylibrelab-version}, because they were not
 |
 |===
 
-The same elements are also missing where they appear a second time in the groups `Input` and `Output`. A VM that uses one of them does not open completely.
+The same elements are also missing where they appear a second time in the groups `Input` and `Output`. A VM that uses one of them does not open. The window "Errors and Warnings" then names the missing class.

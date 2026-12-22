@@ -177,7 +177,26 @@ include::chapters/elements.adoc[]
 
 None of these tutorials needs hardware. The finished projects are in the `Tutorials` directory of the https://github.com/MyLibreLab/user-documentation[documentation repository].
 
-@@GENERAL@@
+:leveloffset: +1
+
+:imagesdir: Tutorials/ex004_first_vm
+include::Tutorials/ex004_first_vm/README.adoc[]
+:imagesdir:
+
+:imagesdir: Tutorials/ex005_signal_fft
+include::Tutorials/ex005_signal_fft/README.adoc[]
+:imagesdir:
+
+:imagesdir: Tutorials/ex006_tank_level
+include::Tutorials/ex006_tank_level/README.adoc[]
+:imagesdir:
+
+:imagesdir: Tutorials/ex007_flow_chart
+include::Tutorials/ex007_flow_chart/README.adoc[]
+:imagesdir:
+
+:leveloffset: -1
+
 [#HardwareTutorials]
 === Hardware Tutorials
 

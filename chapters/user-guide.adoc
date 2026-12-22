@@ -18,6 +18,9 @@ The window of the program has these parts:
 * On the left the *project tree* with the open projects and their files. Below it is the *property editor*, which shows the properties of the selected element.
 * In the middle the panels of the open VM. Switch between *Circuit Panel* and *Front Panel*.
 * Above the panel the *palette* with the elements of the active panel. Groups open with a click, and the path shows where you are.
+* On the right the *information area*, which names the pins of the selected element.
+
+image::chapters/pics/window.png[The main window of MyLibreLab with the first tutorial open. Project tree and property editor on the left, palette and circuit panel in the middle, information area on the right,800]
 
 === Projects and Files
 
@@ -74,7 +77,9 @@ Click an empty place of the Front Panel to see the properties of the panel: size
 [#Wires]
 === Wires and Data Types
 
-Start a wire with a click on an output pin and finish it with a click on an input pin. A right-click cancels.
+Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. A right-click cancels.
+
+Arrange the elements before you draw the wires. A wire keeps its corners when you move an element afterwards.
 
 Both pins need the same type. The only exception is the type variant, which fits every other type. Nothing is converted automatically: use a conversion element, for example from integer to double, from the groups Numerics and String. A VM whose wires do not match does not start.
 
@@ -113,7 +118,8 @@ Some rules help to understand what a VM does:
 
 * An element runs whenever one of its inputs gets a value.
 * Values are processed one after the other in the order in which they were sent.
-* Something has to send the first value: a constant sends its value at the start, a knob when it is moved, a timer or clock at intervals.
+* Something has to send the first value: constants and most controls send theirs at the start, a control sends again when it is changed, and a timer or clock sends at intervals.
+* A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element `Delay` from the group Counter and Time Fuctions into every loop, as in the <<TankTutorial,tank tutorial>>.
 * The program is not a real-time system. The time between two values depends on the computer and on the size of the circuit.
 
 === Finding Errors
@@ -164,14 +170,16 @@ For a calculation in several steps, wires which only carry data are often hard t
 * `Start` begins the flow chart when its boolean input becomes true.
 * The evaluator calculates an expression in Javascript and stores the result in a variable.
 * The decision has two exits, one for true and one for false.
-* `For` and `Next`, `While` and `Wend` enclose a loop. The condition of a While loop is checked at `Wend`, so the loop always runs at least once.
-* Getter and setter connect variables with the rest of the circuit.
+* `For / Next Loop` and `Next` enclose a loop, and so do `While Loop` and `Wend`. The condition of a While loop is checked at `Wend`, so the loop always runs at least once. `Next` can not be placed in version {mylibrelab-version}, so use `While Loop` and `Wend` there.
+* Getter and setter connect variables with the rest of the circuit. In version {mylibrelab-version}, use the flow chart element `Setter` and not `SetterJV`, which keeps sending the same value to itself.
 
 Define the variables first with menu:VM[Define variables]. The types are double, integer, string and boolean, as single value or as one- or two-dimensional array.
 
+The tutorial <<FlowChartTutorial>> builds a complete flow chart with a loop.
+
 === Javascript and Java
 
-The element `Javascript` in the group Extras has eight inputs and eight outputs and runs a script when an input changes. Use it for formulas which would need many elements.
+The element `Javascript` in the group Extras has eight inputs and eight outputs and runs a script whenever an input gets a value. Use it for formulas which would need many elements. The property `Javascript` opens the script in an external text editor. Set the path of this editor before in menu:Extras[Options].
 
 If this is not enough, write an element in Java: menu:Extras[Create Java Component] creates a template in the folder for user-defined elements. The built-in code editor compiles it, no other tools are needed. The source code of all existing elements is available as an example.
 

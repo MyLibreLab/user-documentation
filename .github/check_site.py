@@ -8,7 +8,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import unquote
 
-MIN_IMAGES = 27
+MIN_IMAGES = 40
 
 REQUIRED = [
     "MyLibreLab User Documentation and Tutorials",

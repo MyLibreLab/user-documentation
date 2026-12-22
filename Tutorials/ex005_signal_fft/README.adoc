@@ -1,0 +1,113 @@
+[#SignalTutorial]
+=== Signal and Spectrum: Generator, Graphs and FFT
+
+:experimental:
+
+This VM generates a sine signal, shows it over the time and calculates its spectrum with a fast Fourier transformation (FFT). Two knobs set the frequency and the amplitude. You learn how to work with whole signals instead of single values, and how to set up a graph.
+
+image::pics/ex005_run_20hz.png[A sine with 20 Hz and an amplitude of 80 in the upper graph and one bar at 20 Hz in the lower graph,align="center",width=70%]
+
+The finished project is in `Tutorials/ex005_signal_fft`. If you have not used MyLibreLab before, start with <<FirstVM>>.
+
+==== Build the Front Panel
+
+. Create a project and open its main VM. Set the `Width` of the Front Panel to `760`, the `Height` to `560` and the `Title` to `Signal and spectrum`.
+. Place these elements:
++
+[cols="1,2,4",options="header"]
+|===
+| Group | Element | Properties
+
+| Numeric
+| `Numeric Control`, the first with this name
+| `Caption`: `Frequency`, `Show Caption`: on, `Init-Value`: `5`
+
+| Numeric
+| `Control`, the first with this name
+| `Caption`: `Amplitude`, `Show Caption`: on, `Init-Value`: `50`
+
+| Graphs
+| `Oscilloscope 3.0` for the signal
+| `Width`: `540`, `Height`: `260`, `X-Axis Min`: `0`, `X-Axis Max`: `1`, `X-Axis Text`: `Time [s]`, `Y-Axis Min`: `-100`, `Y-Axis Max`: `100`, `Y-Axis Text`: `Value`
+
+| Graphs
+| `Oscilloscope 3.0` for the spectrum
+| `Width`: `540`, `Height`: `260`, `X-Axis Min`: `0`, `X-Axis Max`: `128`, `X-Axis Text`: `Frequency [Hz]`, `Y-Axis Min`: `0`, `Y-Axis Max`: `100`, `Y-Axis Text`: `Amplitude`
+|===
+. In both graphs switch `X-Axis Autozoom` and `Y-Axis Autozoom` off.
+. In both graphs set `Grid Background Color` to black, `Grid Line Color` to a medium gray and `Grid Subline Color` to a dark gray.
+
+IMPORTANT: Without a color on its pin `Colors`, `Oscilloscope 3.0` draws its curve in white. On the white background of a new graph you would see nothing.
+
+==== Build the Circuit
+
+. Place these elements on the Circuit Panel:
++
+[cols="1,2,3",options="header"]
+|===
+| Group | Element | Purpose
+
+| Analog Elements
+| `FrequencyGenerator_JV`
+| Generates the signal
+
+| Numerics
+| `Constant (int)`, three times
+| `256`: number of samples. `1`: draw a line. `9`: draw bars.
+
+| Extras
+| `Splitter`
+| Sends the signal to the graph and to the FFT
+
+| Analog Elements
+| `FFT (Fast Fourier Transformation)`
+| Calculates the spectrum
+
+| Group-Element
+| `Gruppierer`, four times
+| Puts values into a group
+|===
+. Arrange the blocks as in the picture and connect them:
++
+[cols="1,1",options="header"]
+|===
+| From | To
+
+| `256` | Generator, `Samples X`
+| Frequency knob | Generator, `Freq (Hz)`
+| Amplitude knob | Generator, `Amplitude Y`
+| Generator | `Splitter`
+| `Splitter`, first output | First `Gruppierer`, then `Values (X,Y)` of the upper graph
+| `Splitter`, second output | `FFT`, then the second `Gruppierer`, then `Values (X,Y)` of the lower graph
+| `1` | Third `Gruppierer`, then `Rendertype` of the upper graph
+| `9` | Fourth `Gruppierer`, then `Rendertype` of the lower graph
+|===
+
+image::pics/ex005_circuit.png[The finished circuit,align="center",width=85%]
+
+To find a pin, select the element. The area on the right side of the window shows it with the names of its pins.
+
+==== Why the Groups?
+
+The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what `Gruppierer` (German for "grouper") is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.
+
+The same is true for `Rendertype`: a group with one number for each curve. `0` draws points, `1` to `4` lines and `8` to `10` bars, each from thin to thick.
+
+==== Start the VM
+
+After the start you see five periods of the sine in the upper graph and one bar at 5 Hz with a height of 50 in the lower graph:
+
+image::pics/ex005_run_5hz.png[A sine with 5 Hz and one bar at 5 Hz,align="center",width=70%]
+
+Turn the knobs. The bar moves with the frequency and has the height of the amplitude.
+
+==== What You See
+
+* The generator always calculates one second of the signal. The distance between two lines of the spectrum is therefore 1 Hz.
+* 256 samples per second can show frequencies up to 128 Hz. This is the Nyquist limit.
+* The number of samples should be a power of two: 128, 256, 512 and so on. The `FFT` element fills other lengths with zeros. The distance between the lines is then no longer 1 Hz, and the bar gets wider.
+
+Things to try:
+
+* Change `256` to `64` and turn the frequency above 32 Hz. The bar now runs backwards. This is aliasing: the signal has too few samples.
+* Connect a `Constant (dbl)` with the value `20` to `Offset Y` of the generator. A second bar appears at 0 Hz.

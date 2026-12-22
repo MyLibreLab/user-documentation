@@ -1,0 +1,91 @@
+[#FirstVM]
+=== Your First VM: Celsius to Fahrenheit
+
+:experimental:
+
+In this tutorial you build a small VM with a control, a calculation and two indicators. A knob sets a temperature in degrees Celsius, a display shows it in degrees Fahrenheit, and a lamp lights up from 30 °C on. You learn how to create a project, place elements, change properties, draw wires and start a VM.
+
+image::pics/ex004_run.png[The finished VM with a knob at about 40 degrees Celsius, a display with 103.73 and a lit lamp,align="center",width=45%]
+
+The finished project is in `Tutorials/ex004_first_vm`.
+
+==== Create the Project
+
+. Choose menu:File[New Project], enter the name `first_vm` and select a location. Keep the main VM selected and confirm with btn:[OK].
+. Open the new project in the project tree on the left and double-click `Main.vlogic`.
+
+==== Build the Front Panel
+
+. Switch to *Front Panel* and click an empty place of the panel. In the property editor set `Width` to `400`, `Height` to `260` and `Title` to `First VM`. Confirm each value with kbd:[Enter].
+. Place these elements. To place an element, open its group in the palette, click the element and then click the position in the panel.
++
+[cols="1,2,3",options="header"]
+|===
+| Group | Element | Properties
+
+| Numeric
+| `Control`, the first of the two elements with this name
+| `Caption`: `Celsius`, `Show Caption`: on
+
+| Numeric
+| `Display JV (INT-DBL)`
+| `Caption`: `Fahrenheit`, `Show Caption`: on
+
+| Boolean
+| `Led_JV`
+| `Caption`: `Warm`, `Show Caption`: on, `Width` and `Height`: `40`
+|===
+. Drag the elements to the places you want.
+
+image::pics/ex004_front.png[The Front Panel in the editor,align="center",width=45%]
+
+==== Build the Circuit
+
+The formula is °F = °C · 1.8 + 32.
+
+. Switch to *Circuit Panel*. Each of the three front elements already has a block there, in the top left corner.
+. Place these elements:
++
+[cols="1,2,3",options="header"]
+|===
+| Group | Element | Properties
+
+| Extras
+| `Splitter`
+| It sends the temperature to two places.
+
+| Numerics
+| `multiply`, `Addition`
+|
+
+| Numerics
+| `Constant (dbl)`, three times
+| `Value`: `1.8`, `32` and `30`
+
+| Queries
+| `isBiggerOrEqual`
+|
+|===
+. Arrange all blocks as in the picture *before* you draw the wires. A wire keeps its corners when you move a block afterwards.
+. Draw the wires. Click the output pin, then the input pin:
+* from the knob to the `Splitter`,
+* from the first output of the `Splitter` and from `1.8` to `multiply`,
+* from `multiply` and from `32` to `Addition`, and from there to the display,
+* from the second output of the `Splitter` to the upper input of `isBiggerOrEqual`, from `30` to its lower input, and from its output to the upper input of the lamp.
+
+image::pics/ex004_circuit.png[The finished circuit,align="center",width=65%]
+
+The colors show the data types: the numbers are doubles and light orange, the result of the comparison is boolean and green.
+
+==== Start the VM
+
+. Save the VM with the disk button of the toolbar.
+. Choose menu:VM[Start VM]. The Front Panel opens in a window of its own.
+. Turn the knob with the mouse. At 0 °C the display shows 32.00. The lamp is off below 30 °C and lights up above.
+. Stop the VM with menu:VM[Stop VM] or close its window.
+
+==== Watch the Values
+
+Start the VM again with the debug button of the toolbar, next to the start button, and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field `Debug Delay [ms]` at the top right sets how long each step takes.
+
+This is the most important rule of MyLibreLab: *an element runs whenever one of its inputs gets a value.* There is no loop in this circuit, and it needs none. The knob sends a value, and everything behind it is calculated again.

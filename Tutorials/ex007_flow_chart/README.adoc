@@ -1,0 +1,96 @@
+[#FlowChartTutorial]
+=== Flow Chart: Sum from 1 to n
+
+:experimental:
+
+The other tutorials describe how data flows from element to element. Some tasks are easier to describe as a sequence: do this first, then that, and repeat it until a condition is met. MyLibreLab has flow charts for this, and they can be used together with the other elements in the same circuit. This VM adds all whole numbers from 1 to n. You learn how to use variables, a decision and a loop.
+
+image::pics/ex007_run.png[A knob at 10, the button Calculate and the result 55,align="center",width=45%]
+
+The finished project is in `Tutorials/ex007_flow_chart`. If you have not used MyLibreLab before, start with <<FirstVM>>.
+
+==== Define the Variables
+
+Create a project and open its main VM. Then choose menu:VM[Define variables] and add three variables:
+
+* `n` and `i` with the type `Integer`,
+* `sum` with the type `Double`.
+
+image::pics/ex007_variables.png[The dialog with the three variables,align="center",width=30%]
+
+==== Build the Front Panel
+
+. Set the `Width` of the Front Panel to `420`, the `Height` to `220` and the `Title` to `Sum from 1 to n`.
+. Place these elements:
++
+[cols="1,2,4",options="header"]
+|===
+| Group | Element | Properties
+
+| Numeric
+| `Numeric Control`, the first with this name
+| `Caption`: `n`, `Show Caption`: on, `Init-Value`: `10`
+
+| Boolean
+| `Button`, the first with this name
+| `Width`: `120`, `Height`: `40`. The button has two properties with the name `Caption`. Set the second one, below `Font`, to `Calculate`.
+
+| Numeric
+| `Display JV (INT-DBL)`
+| `Caption`: `Sum`, `Show Caption`: on
+|===
+
+==== Draw the Flow Chart
+
+image::pics/ex007_circuit.png[The flow chart,align="center",width=75%]
+
+. Place these elements from the group Flowcharts below each other on the Circuit Panel. To enter the text of an element, double-click it, type the text and press kbd:[Enter].
++
+[cols="1,1,3",options="header"]
+|===
+| Element | Text | Purpose
+
+| `Start`
+|
+| Starts the flow chart when its input becomes true
+
+| `Setter`, the first with this name
+| `n`
+| Reads the value of the knob into the variable `n`
+
+| `Setter Evaluator`
+| `sum = 0; i = 1`
+| Sets the start values
+
+| `Node`
+|
+| Joins the way from above and the way back
+
+| `Decision`
+| `pass:c[i <= n]`
+| Goes on at `Y` if the condition is true, otherwise at `N`
+
+| `Setter Evaluator`
+| `sum = sum + i; i = i + 1`
+| Adds the number and goes to the next one
+|===
+. Place the element `GetterJV` from Flowcharts, Variables and give it the text `sum`. It sends the value of the variable each time it changes.
+. Connect the elements of the flow chart from top to bottom. The output `Y` of the `Decision` goes to the last `Setter Evaluator`, and its output goes back to the left input of the `Node`. Click empty places on the way to set the corners.
+. Connect the button to `Start`, the knob to the left input of the `Setter`, and `GetterJV` to the display.
+
+The output `N` of the `Decision` stays free. The flow chart ends there.
+
+==== Start the VM
+
+Start the VM and click btn:[Calculate]. The display shows 55. Turn the knob to 100 and click again: the result is 5050. With 0 the result is 0, because the condition is already false at the first check.
+
+==== What You See
+
+* A dashed light green wire carries no value. It says which element is next.
+* The conditions and calculations are written in JavaScript. `pass:c[<=]`, `==`, `&&` and `Math.sqrt(i)` work as usual, and a semicolon separates several statements.
+* The variables belong to the VM. Flow charts, `GetterJV` and other elements use the same ones, so they connect both kinds of programming.
+* The knob only takes effect after a click on the button, because the `Setter` reads its value when the flow chart reaches it.
+
+If you start the VM with the debug button, you can watch the loop at work.
+
+NOTE: There is also an element `SetterJV`, which writes a variable without a flow chart. Do not use it in version {mylibrelab-version}: after the first value it sends this value to itself without end, which slows down the VM and makes it miss mouse clicks. This is fixed in newer versions.

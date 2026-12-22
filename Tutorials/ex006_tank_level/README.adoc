@@ -1,0 +1,141 @@
+[#TankTutorial]
+=== Tank Level Control: Simulation with a PID Regulator
+
+:experimental:
+
+A pump fills a tank, and water leaves it through a drain. A regulator controls the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID regulator behaves.
+
+image::pics/ex006_run_pi.png[The level rises to 55 percent and settles at the setpoint of 50 percent,align="center",width=80%]
+
+The finished project is in `Tutorials/ex006_tank_level`. If you have not used MyLibreLab before, start with <<FirstVM>>.
+
+==== The Model
+
+The simulation runs in steps, and one step stands for 0.1 s. In each step the level changes by
+
+ 0.01 · (pump − drain)
+
+Pump and drain are in percent, and so is the level. The model is simple on purpose: the pump has no limits and can also run backwards.
+
+==== Build the Front Panel
+
+. Create a project and open its main VM. Set the `Width` of the Front Panel to `860`, the `Height` to `430` and the `Title` to `Tank level control`.
+. Place these elements:
++
+[cols="1,2,4",options="header"]
+|===
+| Group | Element | Properties
+
+| Numeric
+| `Control`, the first with this name
+| `Caption`: `Setpoint`, `Show Caption`: on, `Init-Value`: `50`
+
+| Numeric
+| `Control`, the first with this name
+| `Caption`: `Drain`, `Show Caption`: on, `Init-Value`: `30`
+
+| Automation JV, Tanks JV
+| `Tank_JV`
+| `Caption`: `Level`, `Show Caption`: on, `Height`: `320`, `Init Value`: `0`
+
+| Graphs
+| `Time Graph X JV`
+| `Width`: `440`, `Height`: `370`, `X-Axis Text`: `Samples`, `Y-Axis Autozoom`: off, `Y-Axis Min`: `0`, `Y-Axis Max`: `100`, `Y-Axis Text`: `Level [%]`
+|===
+
+==== Build the Circuit
+
+image::pics/ex006_circuit.png[The finished circuit,align="center",width=95%]
+
+. Place these elements on the Circuit Panel and arrange them as in the picture:
++
+[cols="1,2,3",options="header"]
+|===
+| Group | Element | Purpose
+
+| Numerics
+| `subtract`
+| Setpoint − level: the error
+
+| Automation
+| `PID Regulator`
+| Calculates the pump from the error
+
+| Numerics
+| `Constant (dbl)`, three times
+| `0.1`: time of one step (pin `Ta`), `2`: gain (pin `Kp`), `0`: integral part (pin `Ki`)
+
+| Numerics
+| `subtract`, `multiply`, `Constant (dbl)` with the value `0.01`, `Addition`
+| The model of the tank
+
+| Counter and Time Fuctions
+| `Delay`
+| Holds the level until the next step. Set `Delay [Ticks]` to `50`.
+
+| Extras
+| `Splitter`
+| Set `Output-Pins` to `4`.
+
+| Boolean
+| `Boolean Constant`
+| Set `Value` to on. It starts the recording of the graph.
+|===
+. Select the block of the graph on the Circuit Panel. Set `Delay` to `50`, which means one sample every 50 ms, and `Pointtype` to `LINE_T3`.
+. Connect the elements:
++
+[cols="1,1",options="header"]
+|===
+| From | To
+
+| Setpoint knob | First `subtract`, upper input
+| First `subtract` | `PID Regulator`, `e`
+| `0.1`, `2`, `0` | `PID Regulator`, `Ta`, `Kp`, `Ki`
+| `PID Regulator` | Second `subtract`, upper input
+| Drain knob | Second `subtract`, lower input
+| Second `subtract` and `0.01` | `multiply`
+| `multiply` | `Addition`, upper input
+| `Addition` | `Delay`
+| `Delay` | `Splitter`
+| `Splitter`, first output | Tank, `Value In`
+| `Splitter`, second output | Graph, `Y-Value`
+| `Splitter`, third output | First `subtract`, lower input
+| `Splitter`, fourth output | `Addition`, lower input
+| `Boolean Constant` | Graph, `Start`
+|===
+
+TIP: To lead a wire around other blocks, click an empty place on the way. Each click sets a corner.
+
+==== Why the Delay?
+
+The new level is the old level plus a change. The circuit has to remember the old level, and it does this with a loop: the output of `Addition` goes back to its input. An element runs whenever one of its inputs gets a value, so without a `Delay` the values would run in a circle as fast as the computer can.
+
+`Delay` keeps the last value it got and sends it once after the given number of ticks. This makes one step of the simulation out of each round. *Every feedback loop needs an element like this.*
+
+NOTE: A tick is one pass of the program through its internal loop, not a fixed time. On the computer used for this tutorial a step with 50 ticks took about 0.1 s, so the simulation ran about in real time. If it is too fast or too slow on your computer, change the number. The result stays the same.
+
+==== First Run: Only the Proportional Part
+
+Start the VM. The level rises quickly at first, then slower, and stays at 35 %, although the setpoint is 50 %:
+
+image::pics/ex006_run_p.png[The level approaches 35 percent,align="center",width=80%]
+
+This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional regulator only delivers something if there is an error: pump = `Kp` · error. With `Kp` = 2 the error has to be 15 %. In general the error which remains is drain / `Kp`.
+
+Turn the `Drain` knob to 0. The error disappears.
+
+==== Second Run: Add the Integral Part
+
+. Stop the VM. Set the constant at `Ki` to `0.2`.
+. Set the property `Buffer` of the graph to `1000`, so it shows about 50 s.
+. Start the VM again.
+
+The level now rises above the setpoint, up to 55 %, comes back and stays at 50 %. You see this run in the first picture of this tutorial. The integral part adds up the error of all steps. It only stops growing when the error is zero, and then it delivers exactly what the drain takes.
+
+Things to try:
+
+* Turn `Drain` while the VM is running, and see how the regulator reacts.
+* Set `Ki` to `1`. The level swings several times before it settles.
+* Set `Kp` to `5` and `Ki` to `0`. The error which remains gets smaller, but does not disappear.
+
+NOTE: Real pumps and valves have limits. The element `PID Regulator` does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
