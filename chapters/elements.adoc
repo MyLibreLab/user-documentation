@@ -1,0 +1,180 @@
+[#ElementLibrary]
+== Element Library
+
+Elements are the building blocks of a VM. The palette above the editor shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its captions, so you can find an element by its name.
+
+Three things to know before you search the palette:
+
+* Point at a button to see its caption. The button left of the path in the palette switches the captions on permanently.
+* The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations. Elements whose names end in `JV` are newer than the ones without it.
+* The program is in English, but the captions of some elements are not. A few are German or Spanish, and some elements in the user-defined groups have no caption at all.
+
+=== Circuit Elements
+
+[cols="1,3",options="header"]
+|===
+| Group | Elements
+
+| Boolean
+| Gates (AND, NAND, OR, NOR, XOR, NXOR, NOT), flip-flops (RS, D, JK, clocked and master-slave), counters, multiplexer and demultiplexer, binary and BCD decoders, half and full adder, impulse, constant
+
+| Bit-Operations
+| AND, OR, XOR, shift left, shift right
+
+| Numerics
+| Add, subtract, multiply, divide, +1, -1, modulus, square root, absolute value, logarithm, trigonometry, degree/radian conversion, constants, conversion between byte, integer and double, random numbers, memory cell, date and time, math parser
+
+| Queries
+| `Compare`, `isBigger`, `isSmaller` and their "or equal" variants. `Query` selects one of two inputs depending on a boolean.
+
+| String
+| Constant, concatenate, substring, length, format, string functions, conversion between numbers and strings, control character constants, message, console output
+
+| Vectors and Matrix
+| One- and two-dimensional arrays of byte, integer, double and string: constants, getter and setter for single values, conversions, matrix addition and multiplication, element-wise operator, noise and graph generator, reading and writing CSV files
+
+| Analog Elements
+| Signal generators, fast Fourier transform (FFT), discrete cosine transform and its inverse, trigger, data logger, sound generator, audio input
+
+| Automation
+| `PID Regulator` and `Fuzzy Control`, a controller whose rules are written in the Fuzzy Control Language (FCL)
+
+| Counter and Time Functions
+| Timers, delays, counters, number generator, sleep
+
+| Flowcharts
+| Start, decision, evaluator, setter and getter for variables, for and while loop, increase, decrease, delay, procedure, return, print, beep, and commands for the 2D robot. See <<FlowCharts>>.
+
+| Extras
+| Sub-VM, Javascript, splitter, universal multiplexer, property setter, mouse events, font constant
+
+| Process Management
+| `Process` and `STOP`
+
+| File-IO
+| File open and save dialog, list of files, CSV reader
+
+| Image
+| Webcam, load image, brightness, grayscale, threshold, median filter, smoothing, convolution, Canny edge detection, JPEG encoder and decoder
+
+| Canvas
+| Draw lines, points, rectangles, ellipses, text and images on a canvas
+
+| Color, Sound, Decoration
+| Color constants and conversion, playing sounds, labels and shapes
+
+| Physics (`Physik`)
+| Damped oscillation, uniformly accelerated motion, vertical and oblique throw
+
+| Group-Element
+| Combine several values into one wire and split it again
+
+| Pins
+| `Input-pin` and `Output-Pin`, the connectors of a sub-VM
+
+| Sockets
+| Client and server which exchange values between two MyLibreLab VMs. They do not talk to other programs.
+
+| Interfaces
+| Arduino (Firmata and a serial interface), serial port, Modbus RTU commands, Raspberry Pi, the interface boards K8047, K8055, CompuLAB-USB and MSE-PCIO, byte and CRC conversion, bridges to the PyVSM simulator
+
+| AVR
+| Blocks for AVR microcontroller programs. They are inherited from MyOpenLab and were not checked for this documentation.
+
+| System_Control
+| Run a command of the operating system, close the application
+|===
+
+At the end of the circuit palette there are also a splitter, a node and a test point, which are not in a group.
+
+=== Front Elements
+
+[cols="1,3",options="header"]
+|===
+| Group | Elements
+
+| Numeric
+| Knobs, sliders, spinners, combo boxes and multi-position switches as controls. Gauges, thermometer, level displays, bar graphs, battery and numeric displays as indicators.
+
+| Boolean
+| Buttons and switches as controls. LEDs, lamps, traffic lights and relay as indicators.
+
+| String
+| Text input and output, HTML output
+
+| Vectors/Matrix
+| List and tables
+
+| Graphs
+| Oscilloscope for X/Y data, X/Y graph for two arrays, time graph for values that arrive one after the other, data logger
+
+| Automation JV
+| Industrial buttons, tanks, pipes, valves, motor, conveyor belt, pneumatic cylinder, sensors, and the two HMI panels which are used in the <<HMITutorials,HMI tutorials>>
+
+| Robotics
+| Two-dimensional robot simulation, a robot arm and driving robots in 3D
+
+| Extras
+| Canvas, image display, 7-segment display, keypad, keyboard, clock, date
+
+| Decoration
+| Lines, rectangles, ellipses, triangles, labels, pictures, SVG images
+
+| Input, Output, Version 2.0
+| Older versions of the elements above, kept so that old projects open. `Version 2.0` also contains the `Embedded VM Component`.
+
+| User defined Elements, jmr-fe-package01
+| Contributed elements, and the place for your own ones
+|===
+
+[#ElementsRelease]
+=== Elements Missing in {mylibrelab-version}
+
+Some elements do not work in version {mylibrelab-version}, because they were not compiled when the program was built. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>.
+
+[cols="1,2,2",options="header"]
+|===
+| Panel | Elements missing in {mylibrelab-version} | Use instead
+
+| Front, Boolean
+| `Tilt button`, `push-button`, `on/off switch`
+| `Button`, `on/off switch 2`
+
+| Front, Boolean
+| `LED Red`, `LED Rectangle`
+| `Led_JV`
+
+| Front, Numeric and Extras
+| `RGB LED`, `7-Segment-Display`, `7-Segment-Display + Decoder`
+| `Display JV (INT-DBL)`
+
+| Front, other groups
+| `LED_Ind_JV`, `Square_LED_Ind_JV`, `SVG Image`, `Path`, both `Robot Canvas` elements
+|
+
+| Circuit, Extras
+| `Sub-VM Element`
+| None, see <<SubVMs>>
+
+| Circuit, Vectors and Matrix
+| `Vector (Byte)`, `Vector (Double)`, `Vector (Integer)`, `Vector (String)`
+| `1D Matrix (Double)`, `1D-String Const`
+
+| Circuit, Interfaces
+| `InitSerialCOM_JV`, `K8047/PSC10`, `K8055 V 1.0`, `K8055_1.1`, `CompuLAB USB`, `Raspberry PI GPIO`
+|
+
+| Circuit, other groups
+| `JPEG Codec`, `JPEG Codec 2`, `JPEG Decoder`, `SVG Image`, one of the `OR-Gate` elements
+| The other `OR-Gate` elements
+
+| Circuit, Automation and Image
+| `Fuzzy Control`, `Cam` (webcam)
+|
+
+| Front, Robotics
+| `Robot Arm 3D`, `Simple Robot 3D`. They need a graphics driver with OpenGL, and do not work on Windows ARM64.
+|
+|===
+
+The same elements are also missing where they appear a second time in the groups `Input` and `Output`. A VM that uses one of them does not open completely.

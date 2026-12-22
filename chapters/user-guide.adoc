@@ -1,0 +1,194 @@
+[#UserGuide]
+== User Guide
+
+=== First Start
+
+The first start asks three questions:
+
+. Read and accept the license.
+. Choose the folder for your own elements in the dialog "Userdefined Element Path" and click btn:[next]. The suggested folder is fine.
+. Answer whether the standard user-defined elements should be restored. btn:[Yes] copies the contributed elements into this folder.
+
+The settings and the log files are in the folder `VisualLogic` in your home directory.
+
+=== The Window
+
+The window of the program has these parts:
+
+* On the left the *project tree* with the open projects and their files. Below it is the *property editor*, which shows the properties of the selected element.
+* In the middle the panels of the open VM. Switch between *Circuit Panel* and *Front Panel*.
+* Above the panel the *palette* with the elements of the active panel. Groups open with a click, and the path shows where you are.
+
+=== Projects and Files
+
+A project is a folder. It contains
+
+* one or more VMs, each in a file with the extension `.vlogic`,
+* the file `project.myopenlab` with the name of the main VM,
+* any other file you need, for example images or data.
+
+menu:File[New Project] asks for a name and a location, and can create the main VM. menu:File[Open Project] opens an existing project folder, menu:File[open Single-VM] a single `.vlogic` file.
+
+A `.vlogic` file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.
+
+=== Front Panel and Circuit Panel
+
+The *Front Panel* is what the user of your VM sees. The *Circuit Panel* contains the program.
+
+To place an element, click it in the palette and then click the position in the panel. A right-click cancels. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.
+
+[cols="1,2",options="header"]
+|===
+| What you want to do | How
+
+| Select an element
+| Click it
+
+| Select several elements
+| Draw a frame around them. Only elements which are completely inside are selected. kbd:[Ctrl+A] selects all.
+
+| Move
+| Drag, or kbd:[Shift] and an arrow key for single pixels
+
+| Change the size
+| Drag one of the handles. Elements without handles have a fixed size.
+
+| Delete
+| kbd:[Del], also for a selected wire
+
+| Copy, cut, paste
+| kbd:[Ctrl+C], kbd:[Ctrl+X], kbd:[Ctrl+V]
+
+| Undo, redo
+| kbd:[Ctrl+Z], kbd:[Ctrl+Y]
+
+| Change a property
+| Select the element and edit the value in the property editor
+
+| See help, source code, order of the elements
+| Right-click the element
+|===
+
+Click an empty place of the Front Panel to see the properties of the panel: size, background color, title, icon, position of the window, and whether it has a frame and a toolbar.
+
+[#Wires]
+=== Wires and Data Types
+
+Start a wire with a click on an output pin and finish it with a click on an input pin. A right-click cancels.
+
+Both pins need the same type. The only exception is the type variant, which fits every other type. Nothing is converted automatically: use a conversion element, for example from integer to double, from the groups Numerics and String. A VM whose wires do not match does not start.
+
+A pin holds one wire. If you need a value in several places, right-click the wire and choose "Add Node", or click the wire while you hold kbd:[Ctrl]. The next wire can start at the node. The `Splitter` in the group Extras does the same with several outputs.
+
+The color shows the type. menu:Window[Datatype-Legend] shows the list in the program.
+
+[cols="1,1,2",options="header"]
+|===
+| Type | Color | Content
+
+| Boolean | Green | true or false
+| Integer | Blue | Whole numbers
+| Double | Light orange | Decimal numbers
+| String | Pink | Text
+| Byte | Brown | 0 to 255
+| Group | Teal | Several values in one wire
+| Image | Pink-red | A picture
+| Color | Dark teal | A color
+| Canvas | Green, dashed | A drawing surface
+| Font | Gray | A font
+| Flow | Light green, dashed | The order of the elements of a <<FlowCharts,flow chart>>
+| Object | Turquoise | Any other Java object
+| Variant | Black | Any type
+|===
+
+There are one- and two-dimensional arrays of boolean, integer, double, string and byte. One-dimensional arrays are drawn as a dashed line, two-dimensional ones as a thicker dashed line.
+
+=== Running a VM
+
+menu:VM[Start] starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with menu:VM[Stop] or close the window. The same commands are in the toolbar.
+
+In versions newer than {mylibrelab-version} these keys work too: kbd:[F5] start, kbd:[Shift+F5] stop, kbd:[F6] pause, kbd:[F7] step, kbd:[F8] resume.
+
+Some rules help to understand what a VM does:
+
+* An element runs whenever one of its inputs gets a value.
+* Values are processed one after the other in the order in which they were sent.
+* Something has to send the first value: a constant sends its value at the start, a knob when it is moved, a timer or clock at intervals.
+* The program is not a real-time system. The time between two values depends on the computer and on the size of the circuit.
+
+=== Finding Errors
+
+Debug mode::
+Start the VM with the debug button of the toolbar. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.
+
+Test points::
+Right-click a wire and choose "Add Testpoint". menu:Window[Testpoint Window] lists the current values, also without debug mode. The numeric and the digital graph window show the course of double and boolean test points. Each test point needs a name of its own.
+
+Variable watcher::
+Shows the variables of the VM. It is only updated in debug mode.
+
+Console::
+The `Console` elements in the group String write text into the console window.
+
+Errors and warnings::
+If an element fails, the VM stops and menu:Window[Show Errors and Warnings] shows the message. If an element can not be loaded, the log file in `VisualLogic/logs` names it.
+
+There are no breakpoints.
+
+[#SubVMs]
+=== Sub-VMs
+
+A sub-VM puts a part of the circuit into a file of its own, so the circuit stays readable and the part can be used again.
+
+To turn a part of a circuit into a sub-VM:
+
+. Choose menu:Extras[Create SubVM].
+. Draw a frame around the elements. An existing selection is not used. A right-click cancels.
+. Enter a name.
+
+The program saves the elements as a new VM in the project folder and puts a block in their place. Each wire which crossed the frame becomes an `Input-pin` or `Output-Pin`.
+
+You can also build a sub-VM by hand: create a VM, place `Input-pin` and `Output-Pin` elements from the group Pins, and set their data type and caption. The pins appear on the block from top to bottom in the same order. Then place the block in the main VM: the front element `Embedded VM Component` in the group Version 2.0, which shows the Front Panel of the sub-VM inside the other one, or the circuit element `Sub-VM Element` in the group Extras. Both ask for the file, relative to the folder of the main VM.
+
+NOTE: The `Sub-VM Element` is missing in version {mylibrelab-version} and needs a newer version.
+
+A sub-VM starts together with the main VM and keeps its state. It reacts to its inputs like any other element.
+
+If a part should only run on demand, use the element `Process` in the group Process Management. It has the pins START and STOPPED, and the VM inside ends with a `STOP` element.
+
+[#FlowCharts]
+=== Flow Charts
+
+For a calculation in several steps, wires which only carry data are often hard to read. The group Flowcharts contains elements for the usual flow chart. Their wires carry no value, only the order.
+
+* `Start` begins the flow chart when its boolean input becomes true.
+* The evaluator calculates an expression in Javascript and stores the result in a variable.
+* The decision has two exits, one for true and one for false.
+* `For` and `Next`, `While` and `Wend` enclose a loop. The condition of a While loop is checked at `Wend`, so the loop always runs at least once.
+* Getter and setter connect variables with the rest of the circuit.
+
+Define the variables first with menu:VM[Define variables]. The types are double, integer, string and boolean, as single value or as one- or two-dimensional array.
+
+=== Javascript and Java
+
+The element `Javascript` in the group Extras has eight inputs and eight outputs and runs a script when an input changes. Use it for formulas which would need many elements.
+
+If this is not enough, write an element in Java: menu:Extras[Create Java Component] creates a template in the folder for user-defined elements. The built-in code editor compiles it, no other tools are needed. The source code of all existing elements is available as an example.
+
+=== Password Protection
+
+menu:VM[Password protection] hides the circuit and prevents changes until the password is entered. The file is not encrypted. Do not rely on it to protect secrets.
+
+[#CommandLine]
+=== Starting a Project Without the Editor
+
+The program can start the main VM of a project directly, so that only its Front Panel appears:
+
+[source,powershell,subs="attributes+"]
+----
+.\MyLibreLab-{mylibrelab-version}-windows-x64.exe elements "C:\path\to\project"
+----
+
+The first argument is the folder of the elements. The single-file program brings its own elements and ignores it, but it has to be there. Start the program normally once before, because the license has to be accepted.
+
+The computer needs MyLibreLab for this. The entry "Create Distribution" in the project tree should create a stand-alone copy, but it does not work, because a file it needs is not part of the program.

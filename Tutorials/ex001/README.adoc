@@ -75,6 +75,10 @@ Activate `Pin 2` as `DIGITAL_INPUT` and `Pin 13` as `DIGITAL_OUTPUT`. Switch to 
 
 image::pics/ex001_pic014.png[align="center", width=70%]
 
+[NOTE]
+====
+`Tilt button` and `LED Red` do not work in MyLibreLab {mylibrelab-version}. They need a newer version, see <<ElementsRelease>>. In {mylibrelab-version} use the elements `Button` and `Led_JV` from the same group instead. Their first pin has the same data type. Activate the property `Switch` of the button if it has to stay pressed.
+====
 Place a `Tilt button` and `LED red` on the `Front Panel`:
 
 image::pics/ex001_pic015.png[align="center", width=70%]

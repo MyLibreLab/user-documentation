@@ -1,0 +1,183 @@
+[#ComingFromLabVIEW]
+== Coming from LabVIEW
+
+If you have used LabVIEW software, you will find your way around quickly: there is a panel for the user, a diagram with wires, and a palette. The details differ. This chapter translates the terms, explains the differences which cause the most surprises, and lists what MyLibreLab can not do.
+
+The statements about LabVIEW are taken from the documentation of National Instruments (NI), which is linked at each point.
+
+=== Terms
+
+[cols="1,1,2",options="header"]
+|===
+| LabVIEW | MyLibreLab | Remarks
+
+| Virtual instrument (VI)
+| VM, a `.vlogic` file
+| The formats are not compatible, in neither direction.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/front-panel-controls-and-indicators.html[Front panel]
+| Front Panel
+| It opens in a window of its own when the VM runs.
+
+| Block diagram
+| Circuit Panel
+|
+
+| Controls and indicators
+| Front elements
+| An element on the Front Panel gets a block on the Circuit Panel automatically. Double-click one of them to jump to the other.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/creating-vis-and-subvis.html[SubVI]
+| Sub-VM
+| A sub-VM is a part of the circuit which keeps running. It is not a call which returns. See <<SubVMs>>.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/building-the-connector-pane.html[Connector pane]
+| `Input-pin` and `Output-Pin`
+| You place them inside the sub-VM. Their order from top to bottom is the order of the pins outside.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/loops-and-other-structures.html[Loops and structures]
+| <<FlowCharts,Flow chart elements>>
+| No frames around a part of the diagram. Loops and decisions are drawn as a flow chart.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/formula-nodes.html[Formula Node]
+| `Javascript`
+| Eight inputs and eight outputs.
+
+| Cluster
+| Group
+| Combines 2 to 50 values into one wire. The values have a position, but no name.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Probe]
+| Test point
+| Shows its value in the Testpoint window, or as a graph.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Execution highlighting]
+| Debug mode
+| Highlights the wire which carries a value. The speed can be set.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/managing-a-project-in-labview.html[Project Explorer]
+| Project tree
+| A project is a folder with a `project.myopenlab` file. It names the main VM.
+|===
+
+=== Differences in Execution
+
+LabVIEW follows the https://www.ni.com/docs/en-US/bundle/labview/page/block-diagram-data-flow.html[dataflow] model: a node executes when it has received all required inputs. MyLibreLab is driven by events, and this changes how you draw a program.
+
+An element runs as soon as *one* of its inputs gets a new value::
+It does not wait for the others. An adder whose two inputs change calculates twice, and its first result still contains one old value. If this matters, let the last value trigger the next step.
+
+Values are processed one after the other::
+Each VM has one queue and one thread. Two branches of a circuit take turns, they do not run in parallel.
+
+A circuit may contain a feedback loop::
+A wire can lead back to an earlier element. No shift register or feedback node is needed, and nothing warns you: a loop without a delay or timer keeps the VM busy without a pause.
+
+Types are not converted automatically::
+LabVIEW https://www.ni.com/docs/en-US/bundle/labview/page/coercion-dots.html[converts] a number to the representation which a terminal expects. In MyLibreLab an integer wire does not fit an input for a double. Put a conversion element such as `INT->DBL` between them.
+
+A wire connects two pins::
+To use a value twice, add a node to the wire or use a splitter. See <<Wires>>.
+
+Errors stop the VM::
+There is no error cluster. If an element fails, the VM stops and the message is shown in the window "Errors and Warnings". A few elements have an error output of their own.
+
+=== What Is Supported
+
+[cols="2,1,4",options="header"]
+|===
+| Function | Status | Details
+
+| Graphical programming with a panel and a diagram
+| Supported
+| The basic way of working in both programs
+
+| Numbers, strings, booleans, arrays, images
+| Supported
+| One- and two-dimensional arrays. There are no waveform, fixed-point, complex or enumeration types.
+
+| Graphs, gauges, tables, LEDs
+| Supported
+| See the <<ElementLibrary,element library>>
+
+| Custom functions
+| Supported
+| Javascript inside a VM, or an element written in Java, for which the program creates a template and has a code editor
+
+| Sub-VMs
+| Partly
+| `Extras > Create SubVM` turns a part of a circuit into a sub-VM. The `Sub-VM Element` needs a version newer than {mylibrelab-version}.
+
+| Debugging
+| Partly
+| Debug mode, single steps, test points, a variable watcher. No breakpoints. The highlighting covers the main circuit only, not the inside of a sub-VM.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control]
+| Partly
+| One PID element without output limits and anti-windup, and a fuzzy controller, which needs a version newer than {mylibrelab-version}
+
+| Signal processing
+| Partly
+| FFT, discrete cosine transform, signal generators. No filter design, window functions or curve fitting.
+
+| Serial devices
+| Partly
+| Reading and writing a serial port, Arduino, Modbus RTU commands. The protocol of a device has to be built from string elements.
+
+| Files
+| Partly
+| Text and CSV files. No TDMS files, no spreadsheet files, no database.
+
+| Network
+| Partly
+| The socket elements only exchange data with other MyLibreLab VMs. One element sends an HTTP GET request.
+
+| Projects
+| Partly
+| A folder with several VMs and one main VM. No libraries, classes or build specifications.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html[Stand-alone applications]
+| Missing
+| You can start a project without the editor from the <<CommandLine,command line>>, but MyLibreLab has to be present. The entry "Create Distribution" in the project tree does not work.
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/general-purpose-daq.html[NI data acquisition]
+| Missing
+| No support for NI-DAQmx devices
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html[VISA], GPIB, USB instruments
+| Missing
+| Instruments can only be used if they have a serial port or appear as one
+
+| https://www.ni.com/docs/en-US/bundle/labview/page/finding-and-installing-instrument-drivers.html[Instrument drivers]
+| Missing
+| There is no driver library
+
+| Real-time and FPGA targets
+| Missing
+| VMs run on a desktop computer. Timing depends on the operating system.
+
+| Comparing and merging program files
+| Missing
+| `.vlogic` files are binary. They can be stored in Git, but not merged.
+
+| Opening VIs
+| Missing
+| Programs have to be drawn again
+|===
+
+=== License and Cost
+
+MyLibreLab is free software under the GPL. It may be used for any purpose, without activation.
+
+LabVIEW is a commercial product. NI also offers a free Community Edition. Its https://www.ni.com/en/support/documentation/supplemental/20/labview-community-edition-usage-details.html[terms] allow only non-commercial use, and exclude teaching and research at institutions which grant degrees. NI has separate offers for them. Check the current terms if this matters to you.
+
+=== Moving a Program
+
+There is no converter. You can proceed in this order:
+
+. Write down the inputs, the outputs and the calculation of the VI.
+. Place the front elements first. Their blocks appear on the Circuit Panel.
+. Draw the calculation. Add the conversions which LabVIEW made for you.
+. Replace a While loop which only repeats the diagram by a timer or clock element. The VM keeps running until you stop it anyway.
+. Draw a loop which calculates something as a flow chart, or write it in Javascript.
+. Replace error wires by a check at the places where an error can happen.

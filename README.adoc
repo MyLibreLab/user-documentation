@@ -11,7 +11,47 @@ Foad Sojoodi Farimani <f.s.farimani@gmail.com>
 
 == Overview
 
-MyLibreLab is a hardware/vendor-agnostic, cross-platform, pure-English Free, Libre, and Open Source Software (FLOSS) visual programming environment for electronics, control systems, and microcontroller/microprocessor communication. Using visual blocks connected on a block diagram and paired with an interactive front panel, users can design GUIs and control physical or simulated hardware over serial UART and dedicated hardware interfaces.
+MyLibreLab is the free/libre and open source (FLOSS) alternative to LabVIEW. You build a program by drawing it: elements on a *Circuit Panel* are connected with wires, and a *Front Panel* holds the knobs, switches, displays and graphs with which you operate it. A program is called a _VM_ (virtual machine).
+
+It follows the same idea as LabVIEW software, with its virtual instruments made of a front panel and a block diagram. It is not a clone: it can not open LabVIEW files, it covers a smaller range of functions, and some things work differently. <<ComingFromLabVIEW>> compares the two and says what is missing.
+
+MyLibreLab is licensed under the GPL, runs on Windows, Linux and macOS, needs no account and no activation, and may be used for any purpose, including teaching, research and commercial work. All elements are available as source code, and you can write your own in Java.
+
+=== What It Is Used For
+
+[cols="1,3",options="header"]
+|===
+| Area | What MyLibreLab offers
+
+| Teaching
+| Logic gates, flip-flops, flow charts, signals and control loops which students can build and watch while they run
+
+| Laboratory, test and measurement
+| Reading values over a serial port, calculating, displaying them in graphs and tables, writing CSV files
+
+| Makers
+| Front panels for Arduino boards (Firmata) and other devices with a serial port
+
+| Control
+| PID controller, timers, comparisons and logic for simulated processes and for slow processes without real-time requirements
+
+| Simulation
+| Signal generators, FFT, a math parser, Javascript, physics elements, digital circuits
+
+| HMI
+| Operator panels with tanks, valves, industrial buttons and gauges
+|===
+
+MyLibreLab is not a real-time system and is not certified for safety functions. Do not use it where a late or missing reaction can hurt somebody or cause damage.
+
+=== Where to Start
+
+* You are new: <<Download,download>> the program and build your <<FirstVM,first VM>>. The <<UserGuide,user guide>> explains the details.
+* You know LabVIEW: read <<ComingFromLabVIEW>> first.
+* You want to know whether a function exists: see the <<ElementLibrary,element library>>.
+* You want to connect hardware or build an operator panel: do one of the general tutorials first, then go on with the <<HardwareTutorials,hardware>> and <<HMITutorials,HMI>> tutorials.
+
+=== Origin and Licenses
 
 MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia in 2006, and later maintained by Robinson Javier Velásquez from 2017). Its goal is to keep the platform alive as a clean, modern, self-contained, cross-architecture FLOSS tool while preserving compatibility with legacy MyOpenLab projects and hardware drivers.
 
@@ -19,8 +59,14 @@ MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia 
 * **Documentation license:** https://github.com/MyLibreLab/user-documentation/blob/master/LICENSE[Creative Commons BY-NC-SA]
 * **Main repository:** https://github.com/MyLibreLab/MyLibreLab
 
-If you are new to MyLibreLab, download the monolithic executable for your platform below, read the <<FAQ>>, and follow the <<Tutorials>>.
+[NOTE]
+====
+LabVIEW is a trademark of National Instruments. MyLibreLab is an independent project. It is not affiliated with, endorsed by or sponsored by National Instruments. The name is only used to compare the two programs.
+====
 
+This documentation describes version {mylibrelab-version}. Where something needs a newer version, the text says so. The current state of development is the `dev` branch, which you can <<BuildingFromSource,build yourself>>.
+
+[#Download]
 == Download & Quick Start
 
 Every release on {releases-url}[GitHub Releases] ships **single-file monolithic portable executable binaries** for all major desktop operating systems and CPU architectures.
@@ -117,6 +163,49 @@ Built-in CLI flags:
 * `--verify` -- Verify the embedded payload SHA-256 and required runtime/JAR/element/driver entries without starting the GUI.
 * `--extract-only` -- Extract the embedded bundle to the cache directory and print its path.
 
+include::chapters/coming-from-labview.adoc[]
+
+include::chapters/user-guide.adoc[]
+
+include::chapters/elements.adoc[]
+
+[#Tutorials]
+== Tutorials
+
+[#GeneralTutorials]
+=== General Tutorials
+
+None of these tutorials needs hardware. The finished projects are in the `Tutorials` directory of the https://github.com/MyLibreLab/user-documentation[documentation repository].
+
+@@GENERAL@@
+[#HardwareTutorials]
+=== Hardware Tutorials
+
+:leveloffset: +1
+
+:imagesdir: Tutorials/ex001
+include::Tutorials/ex001/README.adoc[]
+:imagesdir:
+
+:leveloffset: -1
+
+[#HMITutorials]
+=== HMI Tutorials
+
+HMI (human-machine interface) panels are one application of MyLibreLab. Both tutorials connect a panel to a simulated microcontroller in PyVSM, a separate program.
+
+:leveloffset: +1
+
+:imagesdir: Tutorials/ex002_chc102_hmi
+include::Tutorials/ex002_chc102_hmi/README.adoc[]
+:imagesdir:
+
+:imagesdir: Tutorials/ex003_cha102_hmi
+include::Tutorials/ex003_cha102_hmi/README.adoc[]
+:imagesdir:
+
+:leveloffset: -1
+
 == Hardware & Legacy Driver Support
 
 MyLibreLab is hardware- and vendor-agnostic:
@@ -125,6 +214,7 @@ MyLibreLab is hardware- and vendor-agnostic:
 * **Microcontrollers & Single-Board Computers:** Supports Arduino (including Standard Firmata), generic serial UART devices, and Raspberry Pi GPIO elements.
 * **Preserved Legacy Drivers:** Pre-compiled legacy drivers ship inside every binary, including `MyOpenLab.RS232`, `MyOpenLab.RS232_JSSC`, `Velleman.K8047`, `Velleman.K8055_v1.1`, and `modusbus.CompuLab`.
 
+[#BuildingFromSource]
 == Building from Source
 
 === Prerequisites
@@ -152,6 +242,36 @@ cd MyLibreLab
 
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
+[#FAQ]
+== FAQ
+
+Who is MyLibreLab for?::
+Students, teachers, engineers, scientists and makers who want to build measurement, control, simulation or operator programs graphically, with software they can use, study, change and share.
+
+Is it a drop-in replacement for LabVIEW?::
+No. It is an alternative: the way of working is similar, the files and the range of functions are not. You can not open LabVIEW `.vi` files in MyLibreLab or the other way round, so a program has to be drawn again. <<ComingFromLabVIEW>> lists what is supported, partly supported and missing.
+
+When is LabVIEW the better choice?::
+If you need NI data acquisition hardware, GPIB or VISA instruments, real-time or FPGA targets, or existing LabVIEW code. MyLibreLab supports none of these.
+
+Is it only for HMIs?::
+No. Operator panels are one application among several. Two tutorials show large HMI panels, but none of the <<GeneralTutorials,general tutorials>> needs an HMI or any hardware.
+
+Does it cost anything, and may I use it at work or at a university?::
+It is free of charge, and the GPL allows any use, also commercial use and teaching. If you distribute MyLibreLab itself or a changed version of it, the GPL requires that you make the source code available under the same license.
+
+Do I need to install Java to run MyLibreLab?::
+No. Every monolithic release binary embeds its own trimmed Java 17 runtime.
+
+An element is missing or a VM does not open completely. What can I do?::
+See <<ElementsRelease>>. Some elements do not work in version {mylibrelab-version} and need a newer one.
+
+Why is MyLibreLab English-only?::
+Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Some element captions and menu entries are still German or Spanish.
+
+Are legacy MyOpenLab projects and hardware boards still supported?::
+Existing `.vlogic` / `.myopenlab` projects can be opened. The drivers `Velleman.K8047`, `Velleman.K8055_v1.1`, `modusbus.CompuLab`, `MyOpenLab.RS232` and `MyOpenLab.RS232_JSSC` are included. The elements for the K8047, K8055 and CompuLAB-USB boards are missing in {mylibrelab-version} and need a newer version, see <<ElementsRelease>>.
+
 == Community & Support
 
 * **Bug reports & feature requests:** https://github.com/MyLibreLab/MyLibreLab/issues[MyLibreLab GitHub Issues]
@@ -159,30 +279,3 @@ On Windows, use `gradlew.bat` instead of `./gradlew`.
 * **Community chat:** https://discord.gg/dbD8AR7[MyLibreLab Discord]
 
 Before opening a new issue, please search existing issues to avoid duplicates.
-
-== FAQ
-
-* **Who is MyLibreLab for?**
-  Students, educators, engineers, and makers who want a free, open-source visual programming environment for block-diagram logic, instrumentation GUIs, and hardware communication (such as USB/serial UART and microcontrollers).
-* **Is it a drop-in replacement for National Instruments LabVIEW?**
-  No. LabVIEW is a large proprietary platform; MyLibreLab is a community-maintained FLOSS project. You cannot open LabVIEW `.vi` files in MyLibreLab or vice versa.
-* **Do I need to install Java to run MyLibreLab?**
-  No. Every monolithic release binary embeds its own trimmed Java 17 runtime.
-* **Why is MyLibreLab English-only?**
-  Starting with v3.12.2.0, MyLibreLab standardized on pure English across the UI, resource bundles, and documentation to eliminate broken/incomplete legacy translations and keep the binaries lean and maintainable.
-* **Are legacy MyOpenLab projects and hardware boards still supported?**
-  Yes. Existing `.vlogic` / `.myopenlab` projects and legacy hardware drivers (`Velleman.K8047`, `Velleman.K8055_v1.1`, `modusbus.CompuLab`, `MyOpenLab.RS232`, `MyOpenLab.RS232_JSSC`, and Raspberry Pi GPIO) remain supported.
-
-== Tutorials
-
-:imagesdir: Tutorials/ex001
-include::Tutorials/ex001/README.adoc[]
-:imagesdir:
-
-:imagesdir: Tutorials/ex002_chc102_hmi
-include::Tutorials/ex002_chc102_hmi/README.adoc[]
-:imagesdir:
-
-:imagesdir: Tutorials/ex003_cha102_hmi
-include::Tutorials/ex003_cha102_hmi/README.adoc[]
-:imagesdir:
