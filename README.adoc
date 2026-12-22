@@ -56,7 +56,7 @@ MyLibreLab is not a real-time system and is not certified for safety functions. 
 MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia in 2006, and later maintained by Robinson Javier Velásquez from 2017). Its goal is to keep the platform alive as a clean, modern, self-contained, cross-architecture FLOSS tool while preserving compatibility with legacy MyOpenLab projects and hardware drivers.
 
 * **Source code license:** https://github.com/MyLibreLab/MyLibreLab/blob/dev/LICENSE[GNU General Public License v3.0 (GPL-3.0)]
-* **Documentation license:** https://github.com/MyLibreLab/user-documentation/blob/master/LICENSE[Creative Commons BY-NC-SA]
+* **Documentation license:** https://github.com/MyLibreLab/user-documentation/blob/master/LICENSE[Creative Commons BY-NC-SA 4.0]
 * **Main repository:** https://github.com/MyLibreLab/MyLibreLab
 
 [NOTE]
