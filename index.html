@@ -445,8 +445,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_overview">Overview</a></li>
-<li><a href="#_download_quick_start">Download &amp; Quick Start</a>
+<li><a href="#_overview">Overview</a>
+<ul class="sectlevel2">
+<li><a href="#_what_it_is_used_for">What It Is Used For</a></li>
+<li><a href="#_where_to_start">Where to Start</a></li>
+<li><a href="#_origin_and_licenses">Origin and Licenses</a></li>
+</ul>
+</li>
+<li><a href="#Download">Download &amp; Quick Start</a>
 <ul class="sectlevel2">
 <li><a href="#_running_on_windows">Running on Windows</a></li>
 <li><a href="#_running_on_linux">Running on Linux</a></li>
@@ -454,43 +460,70 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_portable_cache_cli_options">Portable Cache &amp; CLI Options</a></li>
 </ul>
 </li>
+<li><a href="#ComingFromLabVIEW">Coming from LabVIEW</a>
+<ul class="sectlevel2">
+<li><a href="#_terms">Terms</a></li>
+<li><a href="#_differences_in_execution">Differences in Execution</a></li>
+<li><a href="#_what_is_supported">What Is Supported</a></li>
+<li><a href="#_license_and_cost">License and Cost</a></li>
+<li><a href="#_moving_a_program">Moving a Program</a></li>
+</ul>
+</li>
+<li><a href="#UserGuide">User Guide</a>
+<ul class="sectlevel2">
+<li><a href="#_first_start">First Start</a></li>
+<li><a href="#_the_window">The Window</a></li>
+<li><a href="#_projects_and_files">Projects and Files</a></li>
+<li><a href="#_front_panel_and_circuit_panel">Front Panel and Circuit Panel</a></li>
+<li><a href="#Wires">Wires and Data Types</a></li>
+<li><a href="#_running_a_vm">Running a VM</a></li>
+<li><a href="#_finding_errors">Finding Errors</a></li>
+<li><a href="#SubVMs">Sub-VMs</a></li>
+<li><a href="#FlowCharts">Flow Charts</a></li>
+<li><a href="#_javascript_and_java">Javascript and Java</a></li>
+<li><a href="#_password_protection">Password Protection</a></li>
+<li><a href="#CommandLine">Starting a Project Without the Editor</a></li>
+</ul>
+</li>
+<li><a href="#ElementLibrary">Element Library</a>
+<ul class="sectlevel2">
+<li><a href="#_circuit_elements">Circuit Elements</a></li>
+<li><a href="#_front_elements">Front Elements</a></li>
+<li><a href="#ElementsRelease">Elements Missing in 3.12.2.3</a></li>
+</ul>
+</li>
+<li><a href="#Tutorials">Tutorials</a>
+<ul class="sectlevel2">
+<li><a href="#GeneralTutorials">General Tutorials</a>
+<ul class="sectlevel3">
+<li><a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a></li>
+<li><a href="#SignalTutorial">Signal and Spectrum: Generator, Graphs and FFT</a></li>
+<li><a href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></li>
+<li><a href="#FlowChartTutorial">Flow Chart: Sum from 1 to n</a></li>
+</ul>
+</li>
+<li><a href="#HardwareTutorials">Hardware Tutorials</a>
+<ul class="sectlevel3">
+<li><a href="#_example_1_blinking_led">Example 1: Blinking LED</a></li>
+</ul>
+</li>
+<li><a href="#HMITutorials">HMI Tutorials</a>
+<ul class="sectlevel3">
+<li><a href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr">Example 2: Industrial HMI with PyVSM Hardware-in-the-Loop (CHC-102WR)</a></li>
+<li><a href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a href="#_hardware_legacy_driver_support">Hardware &amp; Legacy Driver Support</a></li>
-<li><a href="#_building_from_source">Building from Source</a>
+<li><a href="#BuildingFromSource">Building from Source</a>
 <ul class="sectlevel2">
 <li><a href="#_prerequisites">Prerequisites</a></li>
 <li><a href="#_build_commands">Build Commands</a></li>
 </ul>
 </li>
+<li><a href="#FAQ">FAQ</a></li>
 <li><a href="#_community_support">Community &amp; Support</a></li>
-<li><a href="#_faq">FAQ</a></li>
-<li><a href="#_tutorials">Tutorials</a>
-<ul class="sectlevel2">
-<li><a href="#_example_1_blinking_led">Example 1: Blinking LED</a>
-<ul class="sectlevel3">
-<li><a href="#_installing_firmata">Installing Firmata</a></li>
-<li><a href="#_creating_the_mylibrelab_project">Creating the MyLibreLab Project</a></li>
-</ul>
-</li>
-<li><a href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr">Example 2: Industrial HMI with PyVSM Hardware-in-the-Loop (CHC-102WR)</a>
-<ul class="sectlevel3">
-<li><a href="#_hardware_circuit_architecture">Hardware &amp; Circuit Architecture</a></li>
-<li><a href="#_step_1_start_the_pyvsm_continuous_hil_server">Step 1: Start the PyVSM Continuous HIL Server</a></li>
-<li><a href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></li>
-<li><a href="#_step_3_run_live_closed_loop_control">Step 3: Run Live Closed-Loop Control</a></li>
-<li><a href="#_step_4_inspect_live_hardware_diagnostics">Step 4: Inspect Live Hardware Diagnostics</a></li>
-</ul>
-</li>
-<li><a href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a>
-<ul class="sectlevel3">
-<li><a href="#_hardware_circuit_architecture_2">Hardware &amp; Circuit Architecture</a></li>
-<li><a href="#_step_1_start_the_pyvsm_continuous_hil_server_2">Step 1: Start the PyVSM Continuous HIL Server</a></li>
-<li><a href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></li>
-<li><a href="#_step_3_run_live_closed_loop_inspection_io_control">Step 3: Run Live Closed-Loop Inspection &amp; I/O Control</a></li>
-<li><a href="#_step_4_inspect_external_devices_live_hil_telemetry">Step 4: Inspect External Devices &amp; Live HIL Telemetry</a></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </div>
 </div>
@@ -499,8 +532,79 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_overview"><a class="anchor" href="#_overview"></a><a class="link" href="#_overview">Overview</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>MyLibreLab is a hardware/vendor-agnostic, cross-platform, pure-English Free, Libre, and Open Source Software (FLOSS) visual programming environment for electronics, control systems, and microcontroller/microprocessor communication. Using visual blocks connected on a block diagram and paired with an interactive front panel, users can design GUIs and control physical or simulated hardware over serial UART and dedicated hardware interfaces.</p>
+<p>MyLibreLab is the free/libre and open source (FLOSS) alternative to LabVIEW. You build a program by drawing it: elements on a <strong>Circuit Panel</strong> are connected with wires, and a <strong>Front Panel</strong> holds the knobs, switches, displays and graphs with which you operate it. A program is called a <em>VM</em> (virtual machine).</p>
 </div>
+<div class="paragraph">
+<p>It follows the same idea as LabVIEW software, with its virtual instruments made of a front panel and a block diagram. It is not a clone: it can not open LabVIEW files, it covers a smaller range of functions, and some things work differently. <a href="#ComingFromLabVIEW">Coming from LabVIEW</a> compares the two and says what is missing.</p>
+</div>
+<div class="paragraph">
+<p>MyLibreLab is licensed under the GPL, runs on Windows, Linux and macOS, needs no account and no activation, and may be used for any purpose, including teaching, research and commercial work. All elements are available as source code, and you can write your own in Java.</p>
+</div>
+<div class="sect2">
+<h3 id="_what_it_is_used_for"><a class="anchor" href="#_what_it_is_used_for"></a><a class="link" href="#_what_it_is_used_for">What It Is Used For</a></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Area</th>
+<th class="tableblock halign-left valign-top">What MyLibreLab offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Teaching</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Logic gates, flip-flops, flow charts, signals and control loops which students can build and watch while they run</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laboratory, test and measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reading values over a serial port, calculating, displaying them in graphs and tables, writing CSV files</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Makers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front panels for Arduino boards (Firmata) and other devices with a serial port</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PID controller, timers, comparisons and logic for simulated processes and for slow processes without real-time requirements</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simulation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signal generators, FFT, a math parser, Javascript, physics elements, digital circuits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HMI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operator panels with tanks, valves, industrial buttons and gauges</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>MyLibreLab is not a real-time system and is not certified for safety functions. Do not use it where a late or missing reaction can hurt somebody or cause damage.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_where_to_start"><a class="anchor" href="#_where_to_start"></a><a class="link" href="#_where_to_start">Where to Start</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p>You are new: <a href="#Download">download</a> the program and build your <a href="#FirstVM">first VM</a>. The <a href="#UserGuide">user guide</a> explains the details.</p>
+</li>
+<li>
+<p>You know LabVIEW: read <a href="#ComingFromLabVIEW">Coming from LabVIEW</a> first.</p>
+</li>
+<li>
+<p>You want to know whether a function exists: see the <a href="#ElementLibrary">element library</a>.</p>
+</li>
+<li>
+<p>You want to connect hardware or build an operator panel: do one of the general tutorials first, then go on with the <a href="#HardwareTutorials">hardware</a> and <a href="#HMITutorials">HMI</a> tutorials.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_origin_and_licenses"><a class="anchor" href="#_origin_and_licenses"></a><a class="link" href="#_origin_and_licenses">Origin and Licenses</a></h3>
 <div class="paragraph">
 <p>MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia in 2006, and later maintained by Robinson Javier Velásquez from 2017). Its goal is to keep the platform alive as a clean, modern, self-contained, cross-architecture FLOSS tool while preserving compatibility with legacy MyOpenLab projects and hardware drivers.</p>
 </div>
@@ -517,13 +621,28 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
 <div class="paragraph">
-<p>If you are new to MyLibreLab, download the monolithic executable for your platform below, read the <a href="#_faq">FAQ</a>, and follow the <a href="#_tutorials">Tutorials</a>.</p>
+<p>LabVIEW is a trademark of National Instruments. MyLibreLab is an independent project. It is not affiliated with, endorsed by or sponsored by National Instruments. The name is only used to compare the two programs.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This documentation describes version 3.12.2.3. Where something needs a newer version, the text says so. The current state of development is the <code>dev</code> branch, which you can <a href="#BuildingFromSource">build yourself</a>.</p>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_download_quick_start"><a class="anchor" href="#_download_quick_start"></a><a class="link" href="#_download_quick_start">Download &amp; Quick Start</a></h2>
+<h2 id="Download"><a class="anchor" href="#Download"></a><a class="link" href="#Download">Download &amp; Quick Start</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Every release on <a href="https://github.com/MyLibreLab/MyLibreLab/releases">GitHub Releases</a> ships <strong>single-file monolithic portable executable binaries</strong> for all major desktop operating systems and CPU architectures.</p>
@@ -689,123 +808,1955 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </div>
 </div>
 <div class="sect1">
-<h2 id="_hardware_legacy_driver_support"><a class="anchor" href="#_hardware_legacy_driver_support"></a><a class="link" href="#_hardware_legacy_driver_support">Hardware &amp; Legacy Driver Support</a></h2>
+<h2 id="ComingFromLabVIEW"><a class="anchor" href="#ComingFromLabVIEW"></a><a class="link" href="#ComingFromLabVIEW">Coming from LabVIEW</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>MyLibreLab is hardware- and vendor-agnostic:</p>
+<p>If you have used LabVIEW software, you will find your way around quickly: there is a panel for the user, a diagram with wires, and a palette. The details differ. This chapter translates the terms, explains the differences which cause the most surprises, and lists what MyLibreLab can not do.</p>
 </div>
-<div class="ulist">
-<ul>
+<div class="paragraph">
+<p>The statements about LabVIEW are taken from the documentation of National Instruments (NI), which is linked at each point.</p>
+</div>
+<div class="sect2">
+<h3 id="_terms"><a class="anchor" href="#_terms"></a><a class="link" href="#_terms">Terms</a></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">LabVIEW</th>
+<th class="tableblock halign-left valign-top">MyLibreLab</th>
+<th class="tableblock halign-left valign-top">Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Virtual instrument (VI)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VM, a <code>.vlogic</code> file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The formats are not compatible, in neither direction.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/front-panel-controls-and-indicators.html">Front panel</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front Panel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It opens in a window of its own when the VM runs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Block diagram</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit Panel</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Controls and indicators</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An element on the Front Panel gets a block on the Circuit Panel automatically. Double-click one of them to jump to the other.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/creating-vis-and-subvis.html">SubVI</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sub-VM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A sub-VM is a part of the circuit which keeps running. It is not a call which returns. See <a href="#SubVMs">Sub-VMs</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/building-the-connector-pane.html">Connector pane</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Input-pin</code> and <code>Output-Pin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You place them inside the sub-VM. Their order from top to bottom is the order of the pins outside.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/loops-and-other-structures.html">Loops and structures</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#FlowCharts">Flow chart elements</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No frames around a part of the diagram. Loops and decisions are drawn as a flow chart.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/formula-nodes.html">Formula Node</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Javascript</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eight inputs and eight outputs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Combines 2 to 50 values into one wire. The values have a position, but no name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html">Probe</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Test point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shows its value in the Testpoint window, or as a graph.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html">Execution highlighting</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debug mode</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Highlights the wire which carries a value. The speed can be set.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/managing-a-project-in-labview.html">Project Explorer</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A project is a folder with a <code>project.myopenlab</code> file. It names the main VM.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_differences_in_execution"><a class="anchor" href="#_differences_in_execution"></a><a class="link" href="#_differences_in_execution">Differences in Execution</a></h3>
+<div class="paragraph">
+<p>LabVIEW follows the <a href="https://www.ni.com/docs/en-US/bundle/labview/page/block-diagram-data-flow.html">dataflow</a> model: a node executes when it has received all required inputs. MyLibreLab is driven by events, and this changes how you draw a program.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">An element runs as soon as <strong>one</strong> of its inputs gets a new value</dt>
+<dd>
+<p>It does not wait for the others. An adder whose two inputs change calculates twice, and its first result still contains one old value. If this matters, let the last value trigger the next step.</p>
+</dd>
+<dt class="hdlist1">Values are processed one after the other</dt>
+<dd>
+<p>Each VM has one queue and one thread. Two branches of a circuit take turns, they do not run in parallel.</p>
+</dd>
+<dt class="hdlist1">A circuit may contain a feedback loop</dt>
+<dd>
+<p>A wire can lead back to an earlier element. No shift register or feedback node is needed, and nothing warns you: a loop without a delay or timer keeps the VM busy without a pause.</p>
+</dd>
+<dt class="hdlist1">Types are not converted automatically</dt>
+<dd>
+<p>LabVIEW <a href="https://www.ni.com/docs/en-US/bundle/labview/page/coercion-dots.html">converts</a> a number to the representation which a terminal expects. In MyLibreLab an integer wire does not fit an input for a double. Put a conversion element such as <code>INT&#8594;DBL</code> between them.</p>
+</dd>
+<dt class="hdlist1">A wire connects two pins</dt>
+<dd>
+<p>To use a value twice, add a node to the wire or use a splitter. See <a href="#Wires">Wires and Data Types</a>.</p>
+</dd>
+<dt class="hdlist1">Errors stop the VM</dt>
+<dd>
+<p>There is no error cluster. If an element fails, the VM stops and the message is shown in the window "Errors and Warnings". A few elements have an error output of their own.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_is_supported"><a class="anchor" href="#_what_is_supported"></a><a class="link" href="#_what_is_supported">What Is Supported</a></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Function</th>
+<th class="tableblock halign-left valign-top">Status</th>
+<th class="tableblock halign-left valign-top">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphical programming with a panel and a diagram</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The basic way of working in both programs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numbers, strings, booleans, arrays, images</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One- and two-dimensional arrays. There are no waveform, fixed-point, complex or enumeration types.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphs, gauges, tables, LEDs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See the <a href="#ElementLibrary">element library</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Custom functions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Javascript inside a VM, or an element written in Java, for which the program creates a template and has a code editor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sub-VMs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Extras &gt; Create SubVM</code> turns a part of a circuit into a sub-VM. The <code>Sub-VM Element</code> needs a version newer than 3.12.2.3.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debugging</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debug mode, single steps, test points, a variable watcher. No breakpoints. The highlighting covers the main circuit only, not the inside of a sub-VM.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html">Control</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One PID element without output limits and anti-windup, and a fuzzy controller, which needs a version newer than 3.12.2.3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signal processing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FFT, discrete cosine transform, signal generators. No filter design, window functions or curve fitting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Serial devices</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reading and writing a serial port, Arduino, Modbus RTU commands. The protocol of a device has to be built from string elements.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Text and CSV files. No TDMS files, no spreadsheet files, no database.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The socket elements only exchange data with other MyLibreLab VMs. One element sends an HTTP GET request.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Projects</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A folder with several VMs and one main VM. No libraries, classes or build specifications.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html">Stand-alone applications</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You can start a project without the editor from the <a href="#CommandLine">command line</a>, but MyLibreLab has to be present. The entry "Create Distribution" in the project tree does not work.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/general-purpose-daq.html">NI data acquisition</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No support for NI-DAQmx devices</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html">VISA</a>, GPIB, USB instruments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instruments can only be used if they have a serial port or appear as one</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/finding-and-installing-instrument-drivers.html">Instrument drivers</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">There is no driver library</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real-time and FPGA targets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VMs run on a desktop computer. Timing depends on the operating system.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comparing and merging program files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vlogic</code> files are binary. They can be stored in Git, but not merged.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Opening VIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Programs have to be drawn again</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_license_and_cost"><a class="anchor" href="#_license_and_cost"></a><a class="link" href="#_license_and_cost">License and Cost</a></h3>
+<div class="paragraph">
+<p>MyLibreLab is free software under the GPL. It may be used for any purpose, without activation.</p>
+</div>
+<div class="paragraph">
+<p>LabVIEW is a commercial product. NI also offers a free Community Edition. Its <a href="https://www.ni.com/en/support/documentation/supplemental/20/labview-community-edition-usage-details.html">terms</a> allow only non-commercial use, and exclude teaching and research at institutions which grant degrees. NI has separate offers for them. Check the current terms if this matters to you.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_moving_a_program"><a class="anchor" href="#_moving_a_program"></a><a class="link" href="#_moving_a_program">Moving a Program</a></h3>
+<div class="paragraph">
+<p>There is no converter. You can proceed in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
 <li>
-<p><strong>Cross-platform Serial I/O:</strong> Uses <code>io.github.java-native:jssc</code> (v2.10.0) with bundled native libraries across Windows (<code>x86</code>, <code>x64</code>, <code>arm64</code>), Linux (<code>x86</code>, <code>x64</code>, <code>arm</code>, <code>arm64</code>, <code>ppc</code>, <code>riscv</code>), and macOS (<code>x64</code>, <code>arm64</code>).</p>
+<p>Write down the inputs, the outputs and the calculation of the VI.</p>
 </li>
 <li>
-<p><strong>Microcontrollers &amp; Single-Board Computers:</strong> Supports Arduino (including Standard Firmata), generic serial UART devices, and Raspberry Pi GPIO elements.</p>
+<p>Place the front elements first. Their blocks appear on the Circuit Panel.</p>
 </li>
 <li>
-<p><strong>Preserved Legacy Drivers:</strong> Pre-compiled legacy drivers ship inside every binary, including <code>MyOpenLab.RS232</code>, <code>MyOpenLab.RS232_JSSC</code>, <code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, and <code>modusbus.CompuLab</code>.</p>
+<p>Draw the calculation. Add the conversions which LabVIEW made for you.</p>
 </li>
-</ul>
+<li>
+<p>Replace a While loop which only repeats the diagram by a timer or clock element. The VM keeps running until you stop it anyway.</p>
+</li>
+<li>
+<p>Draw a loop which calculates something as a flow chart, or write it in Javascript.</p>
+</li>
+<li>
+<p>Replace error wires by a check at the places where an error can happen.</p>
+</li>
+</ol>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_building_from_source"><a class="anchor" href="#_building_from_source"></a><a class="link" href="#_building_from_source">Building from Source</a></h2>
+<h2 id="UserGuide"><a class="anchor" href="#UserGuide"></a><a class="link" href="#UserGuide">User Guide</a></h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a><a class="link" href="#_prerequisites">Prerequisites</a></h3>
+<h3 id="_first_start"><a class="anchor" href="#_first_start"></a><a class="link" href="#_first_start">First Start</a></h3>
+<div class="paragraph">
+<p>The first start asks three questions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Read and accept the license.</p>
+</li>
+<li>
+<p>Choose the folder for your own elements in the dialog "Userdefined Element Path" and click <b class="button">next</b>. The suggested folder is fine.</p>
+</li>
+<li>
+<p>Answer whether the standard user-defined elements should be restored. <b class="button">Yes</b> copies the contributed elements into this folder.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The settings and the log files are in the folder <code>VisualLogic</code> in your home directory.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_window"><a class="anchor" href="#_the_window"></a><a class="link" href="#_the_window">The Window</a></h3>
+<div class="paragraph">
+<p>The window of the program has these parts:</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>JDK 17</strong> (Eclipse Temurin or Microsoft Build of OpenJDK 17)</p>
+<p>On the left the <strong>project tree</strong> with the open projects and their files. Below it is the <strong>property editor</strong>, which shows the properties of the selected element.</p>
 </li>
 <li>
-<p><strong>Go 1.21+</strong> (required for <code>createMonolith</code> single-file binary packaging)</p>
+<p>In the middle the panels of the open VM. Switch between <strong>Circuit Panel</strong> and <strong>Front Panel</strong>.</p>
 </li>
 <li>
-<p><strong>Git</strong></p>
+<p>Above the panel the <strong>palette</strong> with the elements of the active panel. Groups open with a click, and the path shows where you are.</p>
+</li>
+<li>
+<p>On the right the <strong>information area</strong>, which names the pins of the selected element.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="chapters/pics/window.png" alt="The main window of MyLibreLab with the first tutorial open. Project tree and property editor on the left" width="palette and circuit panel in the middle" height="information area on the right">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_projects_and_files"><a class="anchor" href="#_projects_and_files"></a><a class="link" href="#_projects_and_files">Projects and Files</a></h3>
+<div class="paragraph">
+<p>A project is a folder. It contains</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>one or more VMs, each in a file with the extension <code>.vlogic</code>,</p>
+</li>
+<li>
+<p>the file <code>project.myopenlab</code> with the name of the main VM,</p>
+</li>
+<li>
+<p>any other file you need, for example images or data.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span> asks for a name and a location, and can create the main VM. <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Open Project</b></span> opens an existing project folder, <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">open Single-VM</b></span> a single <code>.vlogic</code> file.</p>
+</div>
+<div class="paragraph">
+<p>A <code>.vlogic</code> file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_front_panel_and_circuit_panel"><a class="anchor" href="#_front_panel_and_circuit_panel"></a><a class="link" href="#_front_panel_and_circuit_panel">Front Panel and Circuit Panel</a></h3>
+<div class="paragraph">
+<p>The <strong>Front Panel</strong> is what the user of your VM sees. The <strong>Circuit Panel</strong> contains the program.</p>
+</div>
+<div class="paragraph">
+<p>To place an element, click it in the palette and then click the position in the panel. A right-click cancels. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">What you want to do</th>
+<th class="tableblock halign-left valign-top">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Select an element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Select several elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draw a frame around them. Only elements which are completely inside are selected. <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>A</kbd></span> selects all.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drag, or <kbd>Shift</kbd> and an arrow key for single pixels</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drag one of the handles. Elements without handles have a fixed size.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Del</kbd>, also for a selected wire</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Copy, cut, paste</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>X</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Undo, redo</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change a property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Select the element and edit the value in the property editor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See help, source code, order of the elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Right-click the element</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Click an empty place of the Front Panel to see the properties of the panel: size, background color, title, icon, position of the window, and whether it has a frame and a toolbar.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="Wires"><a class="anchor" href="#Wires"></a><a class="link" href="#Wires">Wires and Data Types</a></h3>
+<div class="paragraph">
+<p>Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. A right-click cancels.</p>
+</div>
+<div class="paragraph">
+<p>Arrange the elements before you draw the wires. A wire keeps its corners when you move an element afterwards.</p>
+</div>
+<div class="paragraph">
+<p>Both pins need the same type. The only exception is the type variant, which fits every other type. Nothing is converted automatically: use a conversion element, for example from integer to double, from the groups Numerics and String. A VM whose wires do not match does not start.</p>
+</div>
+<div class="paragraph">
+<p>A pin holds one wire. If you need a value in several places, right-click the wire and choose "Add Node", or click the wire while you hold <kbd>Ctrl</kbd>. The next wire can start at the node. The <code>Splitter</code> in the group Extras does the same with several outputs.</p>
+</div>
+<div class="paragraph">
+<p>The color shows the type. <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Datatype-Legend</b></span> shows the list in the program.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Color</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Green</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true or false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whole numbers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Light orange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decimal numbers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pink</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Text</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Byte</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Brown</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 to 255</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Teal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Several values in one wire</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pink-red</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A picture</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Color</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dark teal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A color</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Canvas</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Green, dashed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A drawing surface</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Font</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gray</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A font</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Light green, dashed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The order of the elements of a <a href="#FlowCharts">flow chart</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turquoise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any other Java object</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Variant</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Black</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any type</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There are one- and two-dimensional arrays of boolean, integer, double, string and byte. One-dimensional arrays are drawn as a dashed line, two-dimensional ones as a thicker dashed line.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_running_a_vm"><a class="anchor" href="#_running_a_vm"></a><a class="link" href="#_running_a_vm">Running a VM</a></h3>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start</b></span> starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop</b></span> or close the window. The same commands are in the toolbar.</p>
+</div>
+<div class="paragraph">
+<p>In versions newer than 3.12.2.3 these keys work too: <kbd>F5</kbd> start, <span class="keyseq"><kbd>Shift</kbd>+<kbd>F5</kbd></span> stop, <kbd>F6</kbd> pause, <kbd>F7</kbd> step, <kbd>F8</kbd> resume.</p>
+</div>
+<div class="paragraph">
+<p>Some rules help to understand what a VM does:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An element runs whenever one of its inputs gets a value.</p>
+</li>
+<li>
+<p>Values are processed one after the other in the order in which they were sent.</p>
+</li>
+<li>
+<p>Something has to send the first value: constants and most controls send theirs at the start, a control sends again when it is changed, and a timer or clock sends at intervals.</p>
+</li>
+<li>
+<p>A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element <code>Delay</code> from the group Counter and Time Fuctions into every loop, as in the <a href="#TankTutorial">tank tutorial</a>.</p>
+</li>
+<li>
+<p>The program is not a real-time system. The time between two values depends on the computer and on the size of the circuit.</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_build_commands"><a class="anchor" href="#_build_commands"></a><a class="link" href="#_build_commands">Build Commands</a></h3>
+<h3 id="_finding_errors"><a class="anchor" href="#_finding_errors"></a><a class="link" href="#_finding_errors">Finding Errors</a></h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Debug mode</dt>
+<dd>
+<p>Start the VM with the debug button of the toolbar. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.</p>
+</dd>
+<dt class="hdlist1">Test points</dt>
+<dd>
+<p>Right-click a wire and choose "Add Testpoint". <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Testpoint Window</b></span> lists the current values, also without debug mode. The numeric and the digital graph window show the course of double and boolean test points. Each test point needs a name of its own.</p>
+</dd>
+<dt class="hdlist1">Variable watcher</dt>
+<dd>
+<p>Shows the variables of the VM. It is only updated in debug mode.</p>
+</dd>
+<dt class="hdlist1">Console</dt>
+<dd>
+<p>The <code>Console</code> elements in the group String write text into the console window.</p>
+</dd>
+<dt class="hdlist1">Errors and warnings</dt>
+<dd>
+<p>If an element fails, the VM stops and <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Show Errors and Warnings</b></span> shows the message. If an element can not be loaded, the log file in <code>VisualLogic/logs</code> names it.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>There are no breakpoints.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="SubVMs"><a class="anchor" href="#SubVMs"></a><a class="link" href="#SubVMs">Sub-VMs</a></h3>
+<div class="paragraph">
+<p>A sub-VM puts a part of the circuit into a file of its own, so the circuit stays readable and the part can be used again.</p>
+</div>
+<div class="paragraph">
+<p>To turn a part of a circuit into a sub-VM:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">Extras</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Create SubVM</b></span>.</p>
+</li>
+<li>
+<p>Draw a frame around the elements. An existing selection is not used. A right-click cancels.</p>
+</li>
+<li>
+<p>Enter a name.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The program saves the elements as a new VM in the project folder and puts a block in their place. Each wire which crossed the frame becomes an <code>Input-pin</code> or <code>Output-Pin</code>.</p>
+</div>
+<div class="paragraph">
+<p>You can also build a sub-VM by hand: create a VM, place <code>Input-pin</code> and <code>Output-Pin</code> elements from the group Pins, and set their data type and caption. The pins appear on the block from top to bottom in the same order. Then place the block in the main VM: the front element <code>Embedded VM Component</code> in the group Version 2.0, which shows the Front Panel of the sub-VM inside the other one, or the circuit element <code>Sub-VM Element</code> in the group Extras. Both ask for the file, relative to the folder of the main VM.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer version.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>A sub-VM starts together with the main VM and keeps its state. It reacts to its inputs like any other element.</p>
+</div>
+<div class="paragraph">
+<p>If a part should only run on demand, use the element <code>Process</code> in the group Process Management. It has the pins START and STOPPED, and the VM inside ends with a <code>STOP</code> element.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="FlowCharts"><a class="anchor" href="#FlowCharts"></a><a class="link" href="#FlowCharts">Flow Charts</a></h3>
+<div class="paragraph">
+<p>For a calculation in several steps, wires which only carry data are often hard to read. The group Flowcharts contains elements for the usual flow chart. Their wires carry no value, only the order.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Start</code> begins the flow chart when its boolean input becomes true.</p>
+</li>
+<li>
+<p>The evaluator calculates an expression in Javascript and stores the result in a variable.</p>
+</li>
+<li>
+<p>The decision has two exits, one for true and one for false.</p>
+</li>
+<li>
+<p><code>For / Next Loop</code> and <code>Next</code> enclose a loop, and so do <code>While Loop</code> and <code>Wend</code>. The condition of a While loop is checked at <code>Wend</code>, so the loop always runs at least once. <code>Next</code> can not be placed in version 3.12.2.3, so use <code>While Loop</code> and <code>Wend</code> there.</p>
+</li>
+<li>
+<p>Getter and setter connect variables with the rest of the circuit. In version 3.12.2.3, use the flow chart element <code>Setter</code> and not <code>SetterJV</code>, which keeps sending the same value to itself.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Define the variables first with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Define variables</b></span>. The types are double, integer, string and boolean, as single value or as one- or two-dimensional array.</p>
+</div>
+<div class="paragraph">
+<p>The tutorial <a href="#FlowChartTutorial">Flow Chart: Sum from 1 to n</a> builds a complete flow chart with a loop.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_javascript_and_java"><a class="anchor" href="#_javascript_and_java"></a><a class="link" href="#_javascript_and_java">Javascript and Java</a></h3>
+<div class="paragraph">
+<p>The element <code>Javascript</code> in the group Extras has eight inputs and eight outputs and runs a script whenever an input gets a value. Use it for formulas which would need many elements. The property <code>Javascript</code> opens the script in an external text editor. Set the path of this editor before in <span class="menuseq"><b class="menu">Extras</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Options</b></span>.</p>
+</div>
+<div class="paragraph">
+<p>If this is not enough, write an element in Java: <span class="menuseq"><b class="menu">Extras</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Create Java Component</b></span> creates a template in the folder for user-defined elements. The built-in code editor compiles it, no other tools are needed. The source code of all existing elements is available as an example.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_password_protection"><a class="anchor" href="#_password_protection"></a><a class="link" href="#_password_protection">Password Protection</a></h3>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Password protection</b></span> hides the circuit and prevents changes until the password is entered. The file is not encrypted. Do not rely on it to protect secrets.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="CommandLine"><a class="anchor" href="#CommandLine"></a><a class="link" href="#CommandLine">Starting a Project Without the Editor</a></h3>
+<div class="paragraph">
+<p>The program can start the main VM of a project directly, so that only its Front Panel appears:</p>
+</div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">git clone https://github.com/MyLibreLab/MyLibreLab.git
-cd MyLibreLab
-
-# Run unit tests, Autostyle formatting checks, and SonarLint
-./gradlew check
-
-# Build and self-verify the single-file monolithic executable for the host OS/arch
-./gradlew :mylibrelab-application:createMonolith
-
-# Run directly from source
-./gradlew :mylibrelab-application:run</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">.\MyLibreLab-3.12.2.3-windows-x64.exe elements "C:\path\to\project"</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On Windows, use <code>gradlew.bat</code> instead of <code>./gradlew</code>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_community_support"><a class="anchor" href="#_community_support"></a><a class="link" href="#_community_support">Community &amp; Support</a></h2>
-<div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Bug reports &amp; feature requests:</strong> <a href="https://github.com/MyLibreLab/MyLibreLab/issues">MyLibreLab GitHub Issues</a></p>
-</li>
-<li>
-<p><strong>Documentation issues &amp; tutorial contributions:</strong> <a href="https://github.com/MyLibreLab/user-documentation/issues">User Documentation Issues</a></p>
-</li>
-<li>
-<p><strong>Community chat:</strong> <a href="https://discord.gg/dbD8AR7">MyLibreLab Discord</a></p>
-</li>
-</ul>
+<p>The first argument is the folder of the elements. The single-file program brings its own elements and ignores it, but it has to be there. Start the program normally once before, because the license has to be accepted.</p>
 </div>
 <div class="paragraph">
-<p>Before opening a new issue, please search existing issues to avoid duplicates.</p>
+<p>The computer needs MyLibreLab for this. The entry "Create Distribution" in the project tree should create a stand-alone copy, but it does not work, because a file it needs is not part of the program.</p>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_faq"><a class="anchor" href="#_faq"></a><a class="link" href="#_faq">FAQ</a></h2>
+<h2 id="ElementLibrary"><a class="anchor" href="#ElementLibrary"></a><a class="link" href="#ElementLibrary">Element Library</a></h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>Elements are the building blocks of a VM. The palette above the editor shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its captions, so you can find an element by its name.</p>
+</div>
+<div class="paragraph">
+<p>Three things to know before you search the palette:</p>
+</div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>Who is MyLibreLab for?</strong>
-Students, educators, engineers, and makers who want a free, open-source visual programming environment for block-diagram logic, instrumentation GUIs, and hardware communication (such as USB/serial UART and microcontrollers).</p>
+<p>Point at a button to see its caption. The button left of the path in the palette switches the captions on permanently.</p>
 </li>
 <li>
-<p><strong>Is it a drop-in replacement for National Instruments LabVIEW?</strong>
-No. LabVIEW is a large proprietary platform; MyLibreLab is a community-maintained FLOSS project. You cannot open LabVIEW <code>.vi</code> files in MyLibreLab or vice versa.</p>
+<p>The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations. Elements whose names end in <code>JV</code> are newer than the ones without it.</p>
 </li>
 <li>
-<p><strong>Do I need to install Java to run MyLibreLab?</strong>
-No. Every monolithic release binary embeds its own trimmed Java 17 runtime.</p>
-</li>
-<li>
-<p><strong>Why is MyLibreLab English-only?</strong>
-Starting with v3.12.2.0, MyLibreLab standardized on pure English across the UI, resource bundles, and documentation to eliminate broken/incomplete legacy translations and keep the binaries lean and maintainable.</p>
-</li>
-<li>
-<p><strong>Are legacy MyOpenLab projects and hardware boards still supported?</strong>
-Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy hardware drivers (<code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, <code>modusbus.CompuLab</code>, <code>MyOpenLab.RS232</code>, <code>MyOpenLab.RS232_JSSC</code>, and Raspberry Pi GPIO) remain supported.</p>
+<p>The program is in English, but the captions of some elements are not. A few are German or Spanish, and some elements in the user-defined groups have no caption at all.</p>
 </li>
 </ul>
+</div>
+<div class="sect2">
+<h3 id="_circuit_elements"><a class="anchor" href="#_circuit_elements"></a><a class="link" href="#_circuit_elements">Circuit Elements</a></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gates (AND, NAND, OR, NOR, XOR, NXOR, NOT), flip-flops (RS, D, JK, clocked and master-slave), counters, multiplexer and demultiplexer, binary and BCD decoders, half and full adder, impulse, constant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bit-Operations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AND, OR, XOR, shift left, shift right</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add, subtract, multiply, divide, +1, -1, modulus, square root, absolute value, logarithm, trigonometry, degree/radian conversion, constants, conversion between byte, integer and double, random numbers, memory cell, date and time, math parser</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Compare</code>, <code>isBigger</code>, <code>isSmaller</code> and their "or equal" variants. <code>Query</code> selects one of two inputs depending on a boolean.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Constant, concatenate, substring, length, format, string functions, conversion between numbers and strings, control character constants, message, console output</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vectors and Matrix</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One- and two-dimensional arrays of byte, integer, double and string: constants, getter and setter for single values, conversions, matrix addition and multiplication, element-wise operator, noise and graph generator, reading and writing CSV files</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analog Elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signal generators, fast Fourier transform (FFT), discrete cosine transform and its inverse, trigger, data logger, sound generator, audio input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code> and <code>Fuzzy Control</code>, a controller whose rules are written in the Fuzzy Control Language (FCL)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Counter and Time Functions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Timers, delays, counters, number generator, sleep</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flowcharts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start, decision, evaluator, setter and getter for variables, for and while loop, increase, decrease, delay, procedure, return, print, beep, and commands for the 2D robot. See <a href="#FlowCharts">Flow Charts</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sub-VM, Javascript, splitter, universal multiplexer, property setter, mouse events, font constant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Management</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Process</code> and <code>STOP</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File-IO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File open and save dialog, list of files, CSV reader</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Webcam, load image, brightness, grayscale, threshold, median filter, smoothing, convolution, Canny edge detection, JPEG encoder and decoder</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Canvas</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draw lines, points, rectangles, ellipses, text and images on a canvas</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Color, Sound, Decoration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Color constants and conversion, playing sounds, labels and shapes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Physics (<code>Physik</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Damped oscillation, uniformly accelerated motion, vertical and oblique throw</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group-Element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Combine several values into one wire and split it again</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pins</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Input-pin</code> and <code>Output-Pin</code>, the connectors of a sub-VM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sockets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Client and server which exchange values between two MyLibreLab VMs. They do not talk to other programs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Interfaces</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arduino (Firmata and a serial interface), serial port, Modbus RTU commands, Raspberry Pi, the interface boards K8047, K8055, CompuLAB-USB and MSE-PCIO, byte and CRC conversion, bridges to the PyVSM simulator</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AVR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blocks for AVR microcontroller programs. They are inherited from MyOpenLab and were not checked for this documentation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System_Control</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run a command of the operating system, close the application</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>At the end of the circuit palette there are also a splitter, a node and a test point, which are not in a group.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_front_elements"><a class="anchor" href="#_front_elements"></a><a class="link" href="#_front_elements">Front Elements</a></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Knobs, sliders, spinners, combo boxes and multi-position switches as controls. Gauges, thermometer, level displays, bar graphs, battery and numeric displays as indicators.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Buttons and switches as controls. LEDs, lamps, traffic lights and relay as indicators.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Text input and output, HTML output</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vectors/Matrix</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List and tables</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Oscilloscope for X/Y data, X/Y graph for two arrays, time graph for values that arrive one after the other, data logger</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation JV</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Industrial buttons, tanks, pipes, valves, motor, conveyor belt, pneumatic cylinder, sensors, and the two HMI panels which are used in the <a href="#HMITutorials">HMI tutorials</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robotics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Two-dimensional robot simulation, a robot arm and driving robots in 3D</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Canvas, image display, 7-segment display, keypad, keyboard, clock, date</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decoration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lines, rectangles, ellipses, triangles, labels, pictures, SVG images</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input, Output, Version 2.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Older versions of the elements above, kept so that old projects open. <code>Version 2.0</code> also contains the <code>Embedded VM Component</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User defined Elements, jmr-fe-package01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contributed elements, and the place for your own ones</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="ElementsRelease"><a class="anchor" href="#ElementsRelease"></a><a class="link" href="#ElementsRelease">Elements Missing in 3.12.2.3</a></h3>
+<div class="paragraph">
+<p>Some elements do not work in version 3.12.2.3, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than 3.12.2.3, or a <a href="#BuildingFromSource">build from source</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Panel</th>
+<th class="tableblock halign-left valign-top">Elements missing in 3.12.2.3</th>
+<th class="tableblock halign-left valign-top">Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tilt button</code>, <code>push-button</code>, <code>on/off switch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The first <code>Button</code>, <code>on/off switch 2</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The second <code>Button</code>, <code>ToggleButton</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The first <code>Button</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LED Red</code>, <code>LED Rectangle</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led_JV</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The second <code>Control</code>, the second <code>Numeric Control</code> and both <code>Gauge</code> elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The first <code>Control</code> and <code>Numeric Control</code>, <code>Gauge JV</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Numeric and Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RGB LED</code>, <code>7-Segment-Display</code>, <code>7-Segment-Display + Decoder</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display JV (INT-DBL)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, other groups</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LED_Ind_JV</code>, <code>Square_LED_Ind_JV</code>, <code>SVG Image</code>, <code>Path</code>, both <code>Robot Canvas</code> elements</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Flowcharts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Next</code>, so a <code>For / Next Loop</code> can not be closed. <code>Get</code> in the group Robot FlowCharts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>While Loop</code> and <code>Wend</code>, or a loop with a decision as in <a href="#FlowChartTutorial">Flow Chart: Sum from 1 to n</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sub-VM Element</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None, see <a href="#SubVMs">Sub-VMs</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Vectors and Matrix</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Vector (Byte)</code>, <code>Vector (Double)</code>, <code>Vector (Integer)</code>, <code>Vector (String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1D Matrix (Double)</code>, <code>1D-String Const</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Interfaces</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>InitSerialCOM_JV</code>, <code>K8047/PSC10</code>, <code>K8055 V 1.0</code>, <code>K8055_1.1</code>, <code>CompuLAB USB</code>, <code>Raspberry PI GPIO</code>, <code>MSE-PCIO-4E4S Control Board</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, other groups</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JPEG Codec</code>, <code>JPEG Codec 2</code>, <code>JPEG Decoder</code>, <code>SVG Image</code>, <code>Calculator ext.</code>, <code>BCD Counter</code>, one of the <code>OR-Gate</code> elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The other <code>OR-Gate</code> elements</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Physik</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GedaempfteSchwingungAAA</code> (damped oscillation), <code>Perpendicular throw</code>, <code>MUA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build the equation from basic elements, as in <a href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, jmr-fe-package01 and user-defined elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Most elements which are VMs themselves, such as <code>Motor</code>, <code>ASCENSOR</code>, <code>Cilindro_Neumatico</code>, <code>Contador_decimal</code>, <code>ClockDemo</code> and <code>PLC_V1</code>. They contain other elements of this table.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, JMR-CE-01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pulse generator (<code>generador impulsos</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same element in the group User-Defined</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, User defined Elements, on Windows only</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fotocélula</code>, <code>Objeto móvil</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Automation and Image</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fuzzy Control</code>, <code>Cam</code> (webcam)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front, Robotics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Robot Arm 3D</code>, <code>Simple Robot 3D</code>. They need a graphics driver with OpenGL, and do not work on Windows ARM64.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The same elements are also missing where they appear a second time in the groups <code>Input</code> and <code>Output</code>. A VM that uses one of them does not open. The window "Errors and Warnings" then names the missing class.</p>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_tutorials"><a class="anchor" href="#_tutorials"></a><a class="link" href="#_tutorials">Tutorials</a></h2>
+<h2 id="Tutorials"><a class="anchor" href="#Tutorials"></a><a class="link" href="#Tutorials">Tutorials</a></h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_example_1_blinking_led"><a class="anchor" href="#_example_1_blinking_led"></a><a class="link" href="#_example_1_blinking_led">Example 1: Blinking LED</a></h3>
+<h3 id="GeneralTutorials"><a class="anchor" href="#GeneralTutorials"></a><a class="link" href="#GeneralTutorials">General Tutorials</a></h3>
+<div class="paragraph">
+<p>None of these tutorials needs hardware. The finished projects are in the <code>Tutorials</code> directory of the <a href="https://github.com/MyLibreLab/user-documentation">documentation repository</a>.</p>
+</div>
+<div class="sect3">
+<h4 id="FirstVM"><a class="anchor" href="#FirstVM"></a><a class="link" href="#FirstVM">Your First VM: Celsius to Fahrenheit</a></h4>
+<div class="paragraph">
+<p>In this tutorial you build a small VM with a control, a calculation and two indicators. A knob sets a temperature in degrees Celsius, a display shows it in degrees Fahrenheit, and a lamp lights up from 30 °C on. You learn how to create a project, place elements, change properties, draw wires and start a VM.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex004_first_vm/pics/ex004_run.png" alt="The finished VM with a knob at about 40 degrees Celsius" width="45%">
+</div>
+</div>
+<div class="paragraph">
+<p>The finished project is in <code>Tutorials/ex004_first_vm</code>.</p>
+</div>
+<div class="sect4">
+<h5 id="_create_the_project"><a class="anchor" href="#_create_the_project"></a><a class="link" href="#_create_the_project">Create the Project</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span>, enter the name <code>first_vm</code> and select a location. Keep the main VM selected and confirm with <b class="button">OK</b>.</p>
+</li>
+<li>
+<p>Open the new project in the project tree on the left and double-click <code>Main.vlogic</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_front_panel"><a class="anchor" href="#_build_the_front_panel"></a><a class="link" href="#_build_the_front_panel">Build the Front Panel</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Switch to <strong>Front Panel</strong> and click an empty place of the panel. In the property editor set <code>Width</code> to <code>400</code>, <code>Height</code> to <code>260</code> and <code>Title</code> to <code>First VM</code>. Confirm each value with <kbd>Enter</kbd>.</p>
+</li>
+<li>
+<p>Place these elements. To place an element, open its group in the palette, click the element and then click the position in the panel.</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first of the two elements with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Celsius</code>, <code>Show Caption</code>: on</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display JV (INT-DBL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Fahrenheit</code>, <code>Show Caption</code>: on</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Warm</code>, <code>Show Caption</code>: on, <code>Width</code> and <code>Height</code>: <code>40</code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Drag the elements to the places you want.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex004_first_vm/pics/ex004_front.png" alt="The Front Panel in the editor" width="45%">
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_circuit"><a class="anchor" href="#_build_the_circuit"></a><a class="link" href="#_build_the_circuit">Build the Circuit</a></h5>
+<div class="paragraph">
+<p>The formula is °F = °C · 1.8 + 32.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Switch to <strong>Circuit Panel</strong>. Each of the three front elements already has a block there, in the top left corner.</p>
+</li>
+<li>
+<p>Place these elements:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It sends the temperature to two places.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code>, <code>Addition</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constant (dbl)</code>, three times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Value</code>: <code>1.8</code>, <code>32</code> and <code>30</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isBiggerOrEqual</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Arrange all blocks as in the picture <strong>before</strong> you draw the wires. A wire keeps its corners when you move a block afterwards.</p>
+</li>
+<li>
+<p>Draw the wires. Click the output pin, then the input pin:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>from the knob to the <code>Splitter</code>,</p>
+</li>
+<li>
+<p>from the first output of the <code>Splitter</code> and from <code>1.8</code> to <code>multiply</code>,</p>
+</li>
+<li>
+<p>from <code>multiply</code> and from <code>32</code> to <code>Addition</code>, and from there to the display,</p>
+</li>
+<li>
+<p>from the second output of the <code>Splitter</code> to the upper input of <code>isBiggerOrEqual</code>, from <code>30</code> to its lower input, and from its output to the upper input of the lamp.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex004_first_vm/pics/ex004_circuit.png" alt="The finished circuit" width="65%">
+</div>
+</div>
+<div class="paragraph">
+<p>The colors show the data types: the numbers are doubles and light orange, the result of the comparison is boolean and green.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_start_the_vm"><a class="anchor" href="#_start_the_vm"></a><a class="link" href="#_start_the_vm">Start the VM</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Save the VM with the disk button of the toolbar.</p>
+</li>
+<li>
+<p>Choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start VM</b></span>. The Front Panel opens in a window of its own.</p>
+</li>
+<li>
+<p>Turn the knob with the mouse. At 0 °C the display shows 32.00. The lamp is off below 30 °C and lights up above.</p>
+</li>
+<li>
+<p>Stop the VM with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop VM</b></span> or close its window.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_watch_the_values"><a class="anchor" href="#_watch_the_values"></a><a class="link" href="#_watch_the_values">Watch the Values</a></h5>
+<div class="paragraph">
+<p>Start the VM again with the debug button of the toolbar, next to the start button, and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field <code>Debug Delay [ms]</code> at the top right sets how long each step takes.</p>
+</div>
+<div class="paragraph">
+<p>This is the most important rule of MyLibreLab: <strong>an element runs whenever one of its inputs gets a value.</strong> There is no loop in this circuit, and it needs none. The knob sends a value, and everything behind it is calculated again.
+:imagesdir:</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="SignalTutorial"><a class="anchor" href="#SignalTutorial"></a><a class="link" href="#SignalTutorial">Signal and Spectrum: Generator, Graphs and FFT</a></h4>
+<div class="paragraph">
+<p>This VM generates a sine signal, shows it over the time and calculates its spectrum with a fast Fourier transformation (FFT). Two knobs set the frequency and the amplitude. You learn how to work with whole signals instead of single values, and how to set up a graph.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex005_signal_fft/pics/ex005_run_20hz.png" alt="A sine with 20 Hz and an amplitude of 80 in the upper graph and one bar at 20 Hz in the lower graph" width="70%">
+</div>
+</div>
+<div class="paragraph">
+<p>The finished project is in <code>Tutorials/ex005_signal_fft</code>. If you have not used MyLibreLab before, start with <a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_build_the_front_panel_2"><a class="anchor" href="#_build_the_front_panel_2"></a><a class="link" href="#_build_the_front_panel_2">Build the Front Panel</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create a project and open its main VM. Set the <code>Width</code> of the Front Panel to <code>760</code>, the <code>Height</code> to <code>560</code> and the <code>Title</code> to <code>Signal and spectrum</code>.</p>
+</li>
+<li>
+<p>Place these elements:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Frequency</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>5</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Amplitude</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>50</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Oscilloscope 3.0</code> for the signal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>540</code>, <code>Height</code>: <code>260</code>, <code>X-Axis Min</code>: <code>0</code>, <code>X-Axis Max</code>: <code>1</code>, <code>X-Axis Text</code>: <code>Time [s]</code>, <code>Y-Axis Min</code>: <code>-100</code>, <code>Y-Axis Max</code>: <code>100</code>, <code>Y-Axis Text</code>: <code>Value</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Oscilloscope 3.0</code> for the spectrum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>540</code>, <code>Height</code>: <code>260</code>, <code>X-Axis Min</code>: <code>0</code>, <code>X-Axis Max</code>: <code>128</code>, <code>X-Axis Text</code>: <code>Frequency [Hz]</code>, <code>Y-Axis Min</code>: <code>0</code>, <code>Y-Axis Max</code>: <code>100</code>, <code>Y-Axis Text</code>: <code>Amplitude</code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>In both graphs switch <code>X-Axis Autozoom</code> and <code>Y-Axis Autozoom</code> off.</p>
+</li>
+<li>
+<p>In both graphs set <code>Grid Background Color</code> to black, <code>Grid Line Color</code> to a medium gray and <code>Grid Subline Color</code> to a dark gray.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> draws its curve in white. On the white background of a new graph you would see nothing.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_circuit_2"><a class="anchor" href="#_build_the_circuit_2"></a><a class="link" href="#_build_the_circuit_2">Build the Circuit</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Place these elements on the Circuit Panel:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analog Elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generates the signal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constant (int)</code>, three times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>256</code>: number of samples. <code>1</code>: draw a line. <code>9</code>: draw bars.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sends the signal to the graph and to the FFT</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analog Elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT (Fast Fourier Transformation)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Calculates the spectrum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group-Element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Gruppierer</code>, four times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Puts values into a group</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Arrange the blocks as in the picture and connect them:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">From</th>
+<th class="tableblock halign-left valign-top">To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>256</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generator, <code>Samples X</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Frequency knob</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generator, <code>Freq (Hz)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Amplitude knob</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generator, <code>Amplitude Y</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, first output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Gruppierer</code>, then <code>Values (X,Y)</code> of the upper graph</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, second output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT</code>, then the second <code>Gruppierer</code>, then <code>Values (X,Y)</code> of the lower graph</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Third <code>Gruppierer</code>, then <code>Rendertype</code> of the upper graph</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>9</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fourth <code>Gruppierer</code>, then <code>Rendertype</code> of the lower graph</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex005_signal_fft/pics/ex005_circuit.png" alt="The finished circuit" width="85%">
+</div>
+</div>
+<div class="paragraph">
+<p>To find a pin, select the element. The area on the right side of the window shows it with the names of its pins.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_why_the_groups"><a class="anchor" href="#_why_the_groups"></a><a class="link" href="#_why_the_groups">Why the Groups?</a></h5>
+<div class="paragraph">
+<p>The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what <code>Gruppierer</code> (German for "grouper") is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.</p>
+</div>
+<div class="paragraph">
+<p>The same is true for <code>Rendertype</code>: a group with one number for each curve. <code>0</code> draws points, <code>1</code> to <code>4</code> lines and <code>8</code> to <code>10</code> bars, each from thin to thick.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_start_the_vm_2"><a class="anchor" href="#_start_the_vm_2"></a><a class="link" href="#_start_the_vm_2">Start the VM</a></h5>
+<div class="paragraph">
+<p>After the start you see five periods of the sine in the upper graph and one bar at 5 Hz with a height of 50 in the lower graph:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex005_signal_fft/pics/ex005_run_5hz.png" alt="A sine with 5 Hz and one bar at 5 Hz" width="70%">
+</div>
+</div>
+<div class="paragraph">
+<p>Turn the knobs. The bar moves with the frequency and has the height of the amplitude.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_what_you_see"><a class="anchor" href="#_what_you_see"></a><a class="link" href="#_what_you_see">What You See</a></h5>
+<div class="ulist">
+<ul>
+<li>
+<p>The generator always calculates one second of the signal. The distance between two lines of the spectrum is therefore 1 Hz.</p>
+</li>
+<li>
+<p>256 samples per second can show frequencies up to 128 Hz. This is the Nyquist limit.</p>
+</li>
+<li>
+<p>The number of samples should be a power of two: 128, 256, 512 and so on. The <code>FFT</code> element fills other lengths with zeros. The distance between the lines is then no longer 1 Hz, and the bar gets wider.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Things to try:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Change <code>256</code> to <code>64</code> and turn the frequency above 32 Hz. The bar now runs backwards. This is aliasing: the signal has too few samples.</p>
+</li>
+<li>
+<p>Connect a <code>Constant (dbl)</code> with the value <code>20</code> to <code>Offset Y</code> of the generator. A second bar appears at 0 Hz.
+:imagesdir:</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="TankTutorial"><a class="anchor" href="#TankTutorial"></a><a class="link" href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></h4>
+<div class="paragraph">
+<p>A pump fills a tank, and water leaves it through a drain. A regulator controls the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID regulator behaves.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex006_tank_level/pics/ex006_run_pi.png" alt="The level rises to 55 percent and settles at the setpoint of 50 percent" width="80%">
+</div>
+</div>
+<div class="paragraph">
+<p>The finished project is in <code>Tutorials/ex006_tank_level</code>. If you have not used MyLibreLab before, start with <a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_the_model"><a class="anchor" href="#_the_model"></a><a class="link" href="#_the_model">The Model</a></h5>
+<div class="paragraph">
+<p>The simulation runs in steps, and one step stands for 0.1 s. In each step the level changes by</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>0.01 · (pump − drain)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Pump and drain are in percent, and so is the level. The model is simple on purpose: the pump has no limits and can also run backwards.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_front_panel_3"><a class="anchor" href="#_build_the_front_panel_3"></a><a class="link" href="#_build_the_front_panel_3">Build the Front Panel</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create a project and open its main VM. Set the <code>Width</code> of the Front Panel to <code>860</code>, the <code>Height</code> to <code>430</code> and the <code>Title</code> to <code>Tank level control</code>.</p>
+</li>
+<li>
+<p>Place these elements:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Setpoint</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>50</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Drain</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>30</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation JV, Tanks JV</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tank_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Level</code>, <code>Show Caption</code>: on, <code>Height</code>: <code>320</code>, <code>Init Value</code>: <code>0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Time Graph X JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>440</code>, <code>Height</code>: <code>370</code>, <code>X-Axis Text</code>: <code>Samples</code>, <code>Y-Axis Autozoom</code>: off, <code>Y-Axis Min</code>: <code>0</code>, <code>Y-Axis Max</code>: <code>100</code>, <code>Y-Axis Text</code>: <code>Level [%]</code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_circuit_3"><a class="anchor" href="#_build_the_circuit_3"></a><a class="link" href="#_build_the_circuit_3">Build the Circuit</a></h5>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex006_tank_level/pics/ex006_circuit.png" alt="The finished circuit" width="95%">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Place these elements on the Circuit Panel and arrange them as in the picture:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>subtract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Setpoint − level: the error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Calculates the pump from the error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constant (dbl)</code>, three times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.1</code>: time of one step (pin <code>Ta</code>), <code>2</code>: gain (pin <code>Kp</code>), <code>0</code>: integral part (pin <code>Ki</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>subtract</code>, <code>multiply</code>, <code>Constant (dbl)</code> with the value <code>0.01</code>, <code>Addition</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The model of the tank</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Counter and Time Fuctions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delay</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Holds the level until the next step. Set <code>Delay [Ticks]</code> to <code>50</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extras</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set <code>Output-Pins</code> to <code>4</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean Constant</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set <code>Value</code> to on. It starts the recording of the graph.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select the block of the graph on the Circuit Panel. Set <code>Delay</code> to <code>50</code>, which means one sample every 50 ms, and <code>Pointtype</code> to <code>LINE_T3</code>.</p>
+</li>
+<li>
+<p>Connect the elements:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">From</th>
+<th class="tableblock halign-left valign-top">To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Setpoint knob</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code>, upper input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code>, <code>e</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.1</code>, <code>2</code>, <code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code>, <code>Ta</code>, <code>Kp</code>, <code>Ki</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code>, upper input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drain knob</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code>, lower input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code> and <code>0.01</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Addition</code>, upper input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Addition</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delay</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delay</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, first output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tank, <code>Value In</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, second output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph, <code>Y-Value</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, third output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code>, lower input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, fourth output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Addition</code>, lower input</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean Constant</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph, <code>Start</code></p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+To lead a wire around other blocks, click an empty place on the way. Each click sets a corner.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_why_the_delay"><a class="anchor" href="#_why_the_delay"></a><a class="link" href="#_why_the_delay">Why the Delay?</a></h5>
+<div class="paragraph">
+<p>The new level is the old level plus a change. The circuit has to remember the old level, and it does this with a loop: the output of <code>Addition</code> goes back to its input. An element runs whenever one of its inputs gets a value, so without a <code>Delay</code> the values would run in a circle as fast as the computer can.</p>
+</div>
+<div class="paragraph">
+<p><code>Delay</code> keeps the last value it got and sends it once after the given number of ticks. This makes one step of the simulation out of each round. <strong>Every feedback loop needs an element like this.</strong></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+A tick is one pass of the program through its internal loop, not a fixed time. On the computer used for this tutorial a step with 50 ticks took about 0.1 s, so the simulation ran about in real time. If it is too fast or too slow on your computer, change the number. The result stays the same.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_first_run_only_the_proportional_part"><a class="anchor" href="#_first_run_only_the_proportional_part"></a><a class="link" href="#_first_run_only_the_proportional_part">First Run: Only the Proportional Part</a></h5>
+<div class="paragraph">
+<p>Start the VM. The level rises quickly at first, then slower, and stays at 35 %, although the setpoint is 50 %:</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex006_tank_level/pics/ex006_run_p.png" alt="The level approaches 35 percent" width="80%">
+</div>
+</div>
+<div class="paragraph">
+<p>This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional regulator only delivers something if there is an error: pump = <code>Kp</code> · error. With <code>Kp</code> = 2 the error has to be 15 %. In general the error which remains is drain / <code>Kp</code>.</p>
+</div>
+<div class="paragraph">
+<p>Turn the <code>Drain</code> knob to 0. The error disappears.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_second_run_add_the_integral_part"><a class="anchor" href="#_second_run_add_the_integral_part"></a><a class="link" href="#_second_run_add_the_integral_part">Second Run: Add the Integral Part</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Stop the VM. Set the constant at <code>Ki</code> to <code>0.2</code>.</p>
+</li>
+<li>
+<p>Set the property <code>Buffer</code> of the graph to <code>1000</code>, so it shows about 50 s.</p>
+</li>
+<li>
+<p>Start the VM again.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The level now rises above the setpoint, up to 55 %, comes back and stays at 50 %. You see this run in the first picture of this tutorial. The integral part adds up the error of all steps. It only stops growing when the error is zero, and then it delivers exactly what the drain takes.</p>
+</div>
+<div class="paragraph">
+<p>Things to try:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Turn <code>Drain</code> while the VM is running, and see how the regulator reacts.</p>
+</li>
+<li>
+<p>Set <code>Ki</code> to <code>1</code>. The level swings several times before it settles.</p>
+</li>
+<li>
+<p>Set <code>Kp</code> to <code>5</code> and <code>Ki</code> to <code>0</code>. The error which remains gets smaller, but does not disappear.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Real pumps and valves have limits. The element <code>PID Regulator</code> does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
+:imagesdir:
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="FlowChartTutorial"><a class="anchor" href="#FlowChartTutorial"></a><a class="link" href="#FlowChartTutorial">Flow Chart: Sum from 1 to n</a></h4>
+<div class="paragraph">
+<p>The other tutorials describe how data flows from element to element. Some tasks are easier to describe as a sequence: do this first, then that, and repeat it until a condition is met. MyLibreLab has flow charts for this, and they can be used together with the other elements in the same circuit. This VM adds all whole numbers from 1 to n. You learn how to use variables, a decision and a loop.</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex007_flow_chart/pics/ex007_run.png" alt="A knob at 10" width="45%">
+</div>
+</div>
+<div class="paragraph">
+<p>The finished project is in <code>Tutorials/ex007_flow_chart</code>. If you have not used MyLibreLab before, start with <a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_define_the_variables"><a class="anchor" href="#_define_the_variables"></a><a class="link" href="#_define_the_variables">Define the Variables</a></h5>
+<div class="paragraph">
+<p>Create a project and open its main VM. Then choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Define variables</b></span> and add three variables:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>n</code> and <code>i</code> with the type <code>Integer</code>,</p>
+</li>
+<li>
+<p><code>sum</code> with the type <code>Double</code>.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex007_flow_chart/pics/ex007_variables.png" alt="The dialog with the three variables" width="30%">
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_build_the_front_panel_4"><a class="anchor" href="#_build_the_front_panel_4"></a><a class="link" href="#_build_the_front_panel_4">Build the Front Panel</a></h5>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Set the <code>Width</code> of the Front Panel to <code>420</code>, the <code>Height</code> to <code>220</code> and the <code>Title</code> to <code>Sum from 1 to n</code>.</p>
+</li>
+<li>
+<p>Place these elements:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Group</th>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>n</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>10</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Button</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>120</code>, <code>Height</code>: <code>40</code>. The button has two properties with the name <code>Caption</code>. Set the second one, below <code>Font</code>, to <code>Calculate</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display JV (INT-DBL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Sum</code>, <code>Show Caption</code>: on</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_draw_the_flow_chart"><a class="anchor" href="#_draw_the_flow_chart"></a><a class="link" href="#_draw_the_flow_chart">Draw the Flow Chart</a></h5>
+<div class="imageblock text-center">
+<div class="content">
+<img src="Tutorials/ex007_flow_chart/pics/ex007_circuit.png" alt="The flow chart" width="75%">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Place these elements from the group Flowcharts below each other on the Circuit Panel. To enter the text of an element, double-click it, type the text and press <kbd>Enter</kbd>.</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Element</th>
+<th class="tableblock halign-left valign-top">Text</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Start</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Starts the flow chart when its input becomes true</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Setter</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reads the value of the knob into the variable <code>n</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Setter Evaluator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sum = 0; i = 1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets the start values</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Node</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Joins the way from above and the way back</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Decision</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>i &lt;= n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Goes on at <code>Y</code> if the condition is true, otherwise at <code>N</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Setter Evaluator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sum = sum + i; i = i + 1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Adds the number and goes to the next one</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Place the element <code>GetterJV</code> from Flowcharts, Variables and give it the text <code>sum</code>. It sends the value of the variable each time it changes.</p>
+</li>
+<li>
+<p>Connect the elements of the flow chart from top to bottom. The output <code>Y</code> of the <code>Decision</code> goes to the last <code>Setter Evaluator</code>, and its output goes back to the left input of the <code>Node</code>. Click empty places on the way to set the corners.</p>
+</li>
+<li>
+<p>Connect the button to <code>Start</code>, the knob to the left input of the <code>Setter</code>, and <code>GetterJV</code> to the display.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The output <code>N</code> of the <code>Decision</code> stays free. The flow chart ends there.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_start_the_vm_3"><a class="anchor" href="#_start_the_vm_3"></a><a class="link" href="#_start_the_vm_3">Start the VM</a></h5>
+<div class="paragraph">
+<p>Start the VM and click <b class="button">Calculate</b>. The display shows 55. Turn the knob to 100 and click again: the result is 5050. With 0 the result is 0, because the condition is already false at the first check.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_what_you_see_2"><a class="anchor" href="#_what_you_see_2"></a><a class="link" href="#_what_you_see_2">What You See</a></h5>
+<div class="ulist">
+<ul>
+<li>
+<p>A dashed light green wire carries no value. It says which element is next.</p>
+</li>
+<li>
+<p>The conditions and calculations are written in JavaScript. <code>&lt;=</code>, <code>==</code>, <code>&amp;&amp;</code> and <code>Math.sqrt(i)</code> work as usual, and a semicolon separates several statements.</p>
+</li>
+<li>
+<p>The variables belong to the VM. Flow charts, <code>GetterJV</code> and other elements use the same ones, so they connect both kinds of programming.</p>
+</li>
+<li>
+<p>The knob only takes effect after a click on the button, because the <code>Setter</code> reads its value when the flow chart reaches it.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If you start the VM with the debug button, you can watch the loop at work.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+There is also an element <code>SetterJV</code>, which writes a variable without a flow chart. Do not use it in version 3.12.2.3: after the first value it sends this value to itself without end, which slows down the VM and makes it miss mouse clicks. This is fixed in newer versions.
+:imagesdir:
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="HardwareTutorials"><a class="anchor" href="#HardwareTutorials"></a><a class="link" href="#HardwareTutorials">Hardware Tutorials</a></h3>
+<div class="sect3">
+<h4 id="_example_1_blinking_led"><a class="anchor" href="#_example_1_blinking_led"></a><a class="link" href="#_example_1_blinking_led">Example 1: Blinking LED</a></h4>
 <div class="paragraph">
 <p>This example is inspired by <a href="https://hackaday.com/2018/09/21/myopenlab-talks-to-arduino-pi-and-more/">the post</a> "Easy GUI Front Ends for Arduino, Raspberry Pi, and More with MyOpenLab" by Al Williams published on Hackaday. In this example you will build a bench tool by creating a "VirtualMachine (VM)" (virtual instrument in MyLibreLab lingo). The VM uses your computer as a control panel and readout, and the electronic hardware as the physical interface. A MyLibreLab VM consists of two parts: a <strong>Front Panel</strong> GUI and a <strong>Circuit Panel</strong> (block diagram). Some components appear on both panels (such as switches and LEDs), while others live only on the Circuit Panel to implement computation or signal flow to hardware such as Arduino and Raspberry Pi I/O.</p>
 </div>
@@ -817,8 +2768,8 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 <div class="paragraph">
 <p>To follow along with this tutorial you need an Arduino board wired as in the <a href="https://docs.arduino.cc/built-in-examples/basics/Blink/">Arduino Blink tutorial</a> and a USB cable. If you do not have physical hardware on hand, you can use a circuit simulator such as SimulIDE with virtual serial ports.</p>
 </div>
-<div class="sect3">
-<h4 id="_installing_firmata"><a class="anchor" href="#_installing_firmata"></a><a class="link" href="#_installing_firmata">Installing Firmata</a></h4>
+<div class="sect4">
+<h5 id="_installing_firmata"><a class="anchor" href="#_installing_firmata"></a><a class="link" href="#_installing_firmata">Installing Firmata</a></h5>
 <div class="paragraph">
 <p>The <a href="https://docs.arduino.cc/libraries/firmata/">Firmata library</a> provides a standard protocol for serial communication and control of an Arduino board. Connect the Arduino Uno to your computer via USB, open the Arduino IDE, and make sure the right port and board are selected from <code>Tools</code>:</p>
 </div>
@@ -871,8 +2822,8 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 <p>You should see the Firmata banner in the serial monitor. Close the Serial Monitor before connecting from MyLibreLab so the serial port is free.</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_creating_the_mylibrelab_project"><a class="anchor" href="#_creating_the_mylibrelab_project"></a><a class="link" href="#_creating_the_mylibrelab_project">Creating the MyLibreLab Project</a></h4>
+<div class="sect4">
+<h5 id="_creating_the_mylibrelab_project"><a class="anchor" href="#_creating_the_mylibrelab_project"></a><a class="link" href="#_creating_the_mylibrelab_project">Creating the MyLibreLab Project</a></h5>
 <div class="paragraph">
 <p>Launch MyLibreLab and create a new project from the toolbar or menu bar (<span class="keyseq"><kbd>Alt⌥</kbd>+<kbd>a</kbd></span>):</p>
 </div>
@@ -937,6 +2888,20 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 <img src="Tutorials/ex001/pics/ex001_pic014.png" alt="ex001 pic014" width="70%">
 </div>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>Tilt button</code> and <code>LED Red</code> do not work in MyLibreLab 3.12.2.3. They need a newer version, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>. In 3.12.2.3 use the elements <code>Button</code> and <code>Led_JV</code> from the same group instead. Their first pin has the same data type. Activate the property <code>Switch</code> of the button if it has to stay pressed.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
 <p>Place a <code>Tilt button</code> and <code>LED red</code> on the <code>Front Panel</code>:</p>
 </div>
@@ -963,8 +2928,14 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 </div>
 </div>
 </div>
+</div>
 <div class="sect2">
-<h3 id="_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr"><a class="anchor" href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr"></a><a class="link" href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr">Example 2: Industrial HMI with PyVSM Hardware-in-the-Loop (CHC-102WR)</a></h3>
+<h3 id="HMITutorials"><a class="anchor" href="#HMITutorials"></a><a class="link" href="#HMITutorials">HMI Tutorials</a></h3>
+<div class="paragraph">
+<p>HMI (human-machine interface) panels are one application of MyLibreLab. Both tutorials connect a panel to a simulated microcontroller in PyVSM, a separate program.</p>
+</div>
+<div class="sect3">
+<h4 id="_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr"><a class="anchor" href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr"></a><a class="link" href="#_example_2_industrial_hmi_with_pyvsm_hardware_in_the_loop_chc_102wr">Example 2: Industrial HMI with PyVSM Hardware-in-the-Loop (CHC-102WR)</a></h4>
 <div class="paragraph">
 <p>This tutorial builds a pixel-faithful industrial Human-Machine Interface modeled on the Comfile CHC-102WR 10.2" panel (<code>COMFILE MAIN Control System V1.0</code>) in MyLibreLab and couples it live to a real ATmega328P microcontroller + SPICE analog thermal/I/O plant running in <a href="https://github.com/Foadsf/pyvsm">PyVSM</a> / <a href="https://github.com/Foadsf/pyvsm-workbench">pyvsm-workbench</a>.</p>
 </div>
@@ -984,8 +2955,8 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 </li>
 </ul>
 </div>
-<div class="sect3">
-<h4 id="_hardware_circuit_architecture"><a class="anchor" href="#_hardware_circuit_architecture"></a><a class="link" href="#_hardware_circuit_architecture">Hardware &amp; Circuit Architecture</a></h4>
+<div class="sect4">
+<h5 id="_hardware_circuit_architecture"><a class="anchor" href="#_hardware_circuit_architecture"></a><a class="link" href="#_hardware_circuit_architecture">Hardware &amp; Circuit Architecture</a></h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -1036,8 +3007,8 @@ Yes. Existing <code>.vlogic</code> / <code>.myopenlab</code> projects and legacy
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_1_start_the_pyvsm_continuous_hil_server"><a class="anchor" href="#_step_1_start_the_pyvsm_continuous_hil_server"></a><a class="link" href="#_step_1_start_the_pyvsm_continuous_hil_server">Step 1: Start the PyVSM Continuous HIL Server</a></h4>
+<div class="sect4">
+<h5 id="_step_1_start_the_pyvsm_continuous_hil_server"><a class="anchor" href="#_step_1_start_the_pyvsm_continuous_hil_server"></a><a class="link" href="#_step_1_start_the_pyvsm_continuous_hil_server">Step 1: Start the PyVSM Continuous HIL Server</a></h5>
 <div class="paragraph">
 <p>Install or clone <a href="https://github.com/Foadsf/pyvsm">PyVSM</a> (with native <code>ngspice</code> and <code>simavr</code> backends configured via <code>scripts/setup-backends.ps1</code> on Windows or system packages on Linux/macOS), then start the continuous HIL server:</p>
 </div>
@@ -1054,8 +3025,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 <p>You can verify the live hardware telemetry immediately at <code><a href="http://127.0.0.1:19103/api/state" class="bare">http://127.0.0.1:19103/api/state</a></code> (returns real <code>libsimavr + libngspice</code> voltages, ADC code, CPU cycles, and UART telemetry).</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_2_open_the_chc_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></h4>
+<div class="sect4">
+<h5 id="_step_2_open_the_chc_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
 <p>Download and launch MyLibreLab v3.12.2.3 (or later), then open the ready-to-run project included in this repository:</p>
 </div>
@@ -1085,8 +3056,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </ul>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_3_run_live_closed_loop_control"><a class="anchor" href="#_step_3_run_live_closed_loop_control"></a><a class="link" href="#_step_3_run_live_closed_loop_control">Step 3: Run Live Closed-Loop Control</a></h4>
+<div class="sect4">
+<h5 id="_step_3_run_live_closed_loop_control"><a class="anchor" href="#_step_3_run_live_closed_loop_control"></a><a class="link" href="#_step_3_run_live_closed_loop_control">Step 3: Run Live Closed-Loop Control</a></h5>
 <div class="paragraph">
 <p>Before starting the VM (or while idle), the Front Panel displays the initial ambient state (<code>Setup Temp. 78.0 °F</code>, <code>Current Temp. 74.5 °F</code>, status <code>Now Loading&#8230;&#8203;</code>):</p>
 </div>
@@ -1120,8 +3091,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_4_inspect_live_hardware_diagnostics"><a class="anchor" href="#_step_4_inspect_live_hardware_diagnostics"></a><a class="link" href="#_step_4_inspect_live_hardware_diagnostics">Step 4: Inspect Live Hardware Diagnostics</a></h4>
+<div class="sect4">
+<h5 id="_step_4_inspect_live_hardware_diagnostics"><a class="anchor" href="#_step_4_inspect_live_hardware_diagnostics"></a><a class="link" href="#_step_4_inspect_live_hardware_diagnostics">Step 4: Inspect Live Hardware Diagnostics</a></h5>
 <div class="paragraph">
 <p>Click the <strong>Setup</strong> button (or the top-right <code>◀</code> / <code>▶</code> page chevrons) to switch to Page 2, which reports the live HIL link status, active firmware mode, setpoint/measured temperature, ATmega328P heater pin (<code>PB0</code>), <code>OUT 34</code>/<code>OUT 35</code> levels (<code>PB1</code>/<code>PB2</code>), and <code>P3.0</code>/<code>P3.1</code> input states (<code>PD2</code>/<code>PD3</code>):</p>
 </div>
@@ -1136,8 +3107,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </div>
 </div>
 </div>
-<div class="sect2">
-<h3 id="_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"><a class="anchor" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"></a><a class="link" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a></h3>
+<div class="sect3">
+<h4 id="_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"><a class="anchor" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr"></a><a class="link" href="#_example_3_status_screen_io_controller_hmi_with_pyvsm_hil_cha_102wr">Example 3: Status Screen &amp; I/O Controller HMI with PyVSM HIL (CHA-102WR)</a></h4>
 <div class="paragraph">
 <p>This tutorial recreates the Comfile CHA-102WR 10.2" Water-Resistant HMI <strong>Status Screen</strong> in MyLibreLab and couples it live to a real ATmega328P microcontroller + SPICE analog/LED plant running in <a href="https://github.com/Foadsf/pyvsm">PyVSM</a> / <a href="https://github.com/Foadsf/pyvsm-workbench">pyvsm-workbench</a>.</p>
 </div>
@@ -1157,8 +3128,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </li>
 </ul>
 </div>
-<div class="sect3">
-<h4 id="_hardware_circuit_architecture_2"><a class="anchor" href="#_hardware_circuit_architecture_2"></a><a class="link" href="#_hardware_circuit_architecture_2">Hardware &amp; Circuit Architecture</a></h4>
+<div class="sect4">
+<h5 id="_hardware_circuit_architecture_2"><a class="anchor" href="#_hardware_circuit_architecture_2"></a><a class="link" href="#_hardware_circuit_architecture_2">Hardware &amp; Circuit Architecture</a></h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -1214,8 +3185,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_1_start_the_pyvsm_continuous_hil_server_2"><a class="anchor" href="#_step_1_start_the_pyvsm_continuous_hil_server_2"></a><a class="link" href="#_step_1_start_the_pyvsm_continuous_hil_server_2">Step 1: Start the PyVSM Continuous HIL Server</a></h4>
+<div class="sect4">
+<h5 id="_step_1_start_the_pyvsm_continuous_hil_server_2"><a class="anchor" href="#_step_1_start_the_pyvsm_continuous_hil_server_2"></a><a class="link" href="#_step_1_start_the_pyvsm_continuous_hil_server_2">Step 1: Start the PyVSM Continuous HIL Server</a></h5>
 <div class="paragraph">
 <p>Start PyVSM (or <code>pyvsm-workbench</code> v0.1.1+) pointing at the CHA-102WR schematic on TCP port <code>19104</code>:</p>
 </div>
@@ -1232,8 +3203,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 <p>Verify live telemetry at <code><a href="http://127.0.0.1:19105/api/state" class="bare">http://127.0.0.1:19105/api/state</a></code>.</p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_2_open_the_cha_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></h4>
+<div class="sect4">
+<h5 id="_step_2_open_the_cha_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
 <p>Download and launch MyLibreLab v3.12.2.3 (or later) and open:</p>
 </div>
@@ -1253,8 +3224,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_3_run_live_closed_loop_inspection_io_control"><a class="anchor" href="#_step_3_run_live_closed_loop_inspection_io_control"></a><a class="link" href="#_step_3_run_live_closed_loop_inspection_io_control">Step 3: Run Live Closed-Loop Inspection &amp; I/O Control</a></h4>
+<div class="sect4">
+<h5 id="_step_3_run_live_closed_loop_inspection_io_control"><a class="anchor" href="#_step_3_run_live_closed_loop_inspection_io_control"></a><a class="link" href="#_step_3_run_live_closed_loop_inspection_io_control">Step 3: Run Live Closed-Loop Inspection &amp; I/O Control</a></h5>
 <div class="paragraph">
 <p>At idle, the Front Panel displays the initial <code>Status Screen</code> (<code>High</code> mode selected, <code>OK U:4000</code>, <code>NG U:4000</code>, <code>TOTAL 3645</code>, <code>Time Limit 8.0 %</code>, <code>High Limit 5.1 %</code>):</p>
 </div>
@@ -1288,8 +3259,8 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 </div>
 </div>
 </div>
-<div class="sect3">
-<h4 id="_step_4_inspect_external_devices_live_hil_telemetry"><a class="anchor" href="#_step_4_inspect_external_devices_live_hil_telemetry"></a><a class="link" href="#_step_4_inspect_external_devices_live_hil_telemetry">Step 4: Inspect External Devices &amp; Live HIL Telemetry</a></h4>
+<div class="sect4">
+<h5 id="_step_4_inspect_external_devices_live_hil_telemetry"><a class="anchor" href="#_step_4_inspect_external_devices_live_hil_telemetry"></a><a class="link" href="#_step_4_inspect_external_devices_live_hil_telemetry">Step 4: Inspect External Devices &amp; Live HIL Telemetry</a></h5>
 <div class="paragraph">
 <p>Click <strong>External Devices</strong> to view the real-time PyVSM HIL telemetry screen (connection state, live <code>ADC0</code> process percentage, 7-bit hardware <code>IN</code>/<code>OUT</code> bitmasks, counters, and alarm latch), or click <strong>Product Description</strong>, <strong>Preferences</strong>, or <strong>Alarm</strong> to inspect hardware specs, reset counters, or acknowledge the alarm latch:</p>
 </div>
@@ -1303,9 +3274,139 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="_hardware_legacy_driver_support"><a class="anchor" href="#_hardware_legacy_driver_support"></a><a class="link" href="#_hardware_legacy_driver_support">Hardware &amp; Legacy Driver Support</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>MyLibreLab is hardware- and vendor-agnostic:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Cross-platform Serial I/O:</strong> Uses <code>io.github.java-native:jssc</code> (v2.10.0) with bundled native libraries across Windows (<code>x86</code>, <code>x64</code>, <code>arm64</code>), Linux (<code>x86</code>, <code>x64</code>, <code>arm</code>, <code>arm64</code>, <code>ppc</code>, <code>riscv</code>), and macOS (<code>x64</code>, <code>arm64</code>).</p>
+</li>
+<li>
+<p><strong>Microcontrollers &amp; Single-Board Computers:</strong> Supports Arduino (including Standard Firmata), generic serial UART devices, and Raspberry Pi GPIO elements.</p>
+</li>
+<li>
+<p><strong>Preserved Legacy Drivers:</strong> Pre-compiled legacy drivers ship inside every binary, including <code>MyOpenLab.RS232</code>, <code>MyOpenLab.RS232_JSSC</code>, <code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, and <code>modusbus.CompuLab</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="BuildingFromSource"><a class="anchor" href="#BuildingFromSource"></a><a class="link" href="#BuildingFromSource">Building from Source</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_prerequisites"><a class="anchor" href="#_prerequisites"></a><a class="link" href="#_prerequisites">Prerequisites</a></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>JDK 17</strong> (Eclipse Temurin or Microsoft Build of OpenJDK 17)</p>
+</li>
+<li>
+<p><strong>Go 1.21+</strong> (required for <code>createMonolith</code> single-file binary packaging)</p>
+</li>
+<li>
+<p><strong>Git</strong></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_build_commands"><a class="anchor" href="#_build_commands"></a><a class="link" href="#_build_commands">Build Commands</a></h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">git clone https://github.com/MyLibreLab/MyLibreLab.git
+cd MyLibreLab
+
+# Run unit tests, Autostyle formatting checks, and SonarLint
+./gradlew check
+
+# Build and self-verify the single-file monolithic executable for the host OS/arch
+./gradlew :mylibrelab-application:createMonolith
+
+# Run directly from source
+./gradlew :mylibrelab-application:run</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On Windows, use <code>gradlew.bat</code> instead of <code>./gradlew</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="FAQ"><a class="anchor" href="#FAQ"></a><a class="link" href="#FAQ">FAQ</a></h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Who is MyLibreLab for?</dt>
+<dd>
+<p>Students, teachers, engineers, scientists and makers who want to build measurement, control, simulation or operator programs graphically, with software they can use, study, change and share.</p>
+</dd>
+<dt class="hdlist1">Is it a drop-in replacement for LabVIEW?</dt>
+<dd>
+<p>No. It is an alternative: the way of working is similar, the files and the range of functions are not. You can not open LabVIEW <code>.vi</code> files in MyLibreLab or the other way round, so a program has to be drawn again. <a href="#ComingFromLabVIEW">Coming from LabVIEW</a> lists what is supported, partly supported and missing.</p>
+</dd>
+<dt class="hdlist1">When is LabVIEW the better choice?</dt>
+<dd>
+<p>If you need NI data acquisition hardware, GPIB or VISA instruments, real-time or FPGA targets, or existing LabVIEW code. MyLibreLab supports none of these.</p>
+</dd>
+<dt class="hdlist1">Is it only for HMIs?</dt>
+<dd>
+<p>No. Operator panels are one application among several. Two tutorials show large HMI panels, but none of the <a href="#GeneralTutorials">general tutorials</a> needs an HMI or any hardware.</p>
+</dd>
+<dt class="hdlist1">Does it cost anything, and may I use it at work or at a university?</dt>
+<dd>
+<p>It is free of charge, and the GPL allows any use, also commercial use and teaching. If you distribute MyLibreLab itself or a changed version of it, the GPL requires that you make the source code available under the same license.</p>
+</dd>
+<dt class="hdlist1">Do I need to install Java to run MyLibreLab?</dt>
+<dd>
+<p>No. Every monolithic release binary embeds its own trimmed Java 17 runtime.</p>
+</dd>
+<dt class="hdlist1">An element is missing or a VM does not open completely. What can I do?</dt>
+<dd>
+<p>See <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>. Some elements do not work in version 3.12.2.3 and need a newer one.</p>
+</dd>
+<dt class="hdlist1">Why is MyLibreLab English-only?</dt>
+<dd>
+<p>Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Some element captions and menu entries are still German or Spanish.</p>
+</dd>
+<dt class="hdlist1">Are legacy MyOpenLab projects and hardware boards still supported?</dt>
+<dd>
+<p>Existing <code>.vlogic</code> / <code>.myopenlab</code> projects can be opened. The drivers <code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, <code>modusbus.CompuLab</code>, <code>MyOpenLab.RS232</code> and <code>MyOpenLab.RS232_JSSC</code> are included. The elements for the K8047, K8055 and CompuLAB-USB boards are missing in 3.12.2.3 and need a newer version, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_community_support"><a class="anchor" href="#_community_support"></a><a class="link" href="#_community_support">Community &amp; Support</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Bug reports &amp; feature requests:</strong> <a href="https://github.com/MyLibreLab/MyLibreLab/issues">MyLibreLab GitHub Issues</a></p>
+</li>
+<li>
+<p><strong>Documentation issues &amp; tutorial contributions:</strong> <a href="https://github.com/MyLibreLab/user-documentation/issues">User Documentation Issues</a></p>
+</li>
+<li>
+<p><strong>Community chat:</strong> <a href="https://discord.gg/dbD8AR7">MyLibreLab Discord</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Before opening a new issue, please search existing issues to avoid duplicates.</p>
+</div>
+</div>
+</div>
+</div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-13 17:37:58 UTC
+Last updated 2026-12-22 18:51:17 UTC
 </div>
 </div>
 </body>
