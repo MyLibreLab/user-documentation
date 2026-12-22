@@ -168,6 +168,14 @@ Some elements do not work in version {mylibrelab-version}, because they were not
 | `JPEG Codec`, `JPEG Codec 2`, `JPEG Decoder`, `SVG Image`, one of the `OR-Gate` elements
 | The other `OR-Gate` elements
 
+| Circuit, JMR-CE-01
+| The pulse generator (`generador impulsos`)
+| The same element in the group User-Defined
+
+| Front, User defined Elements, on Windows only
+| `Fotocélula`, `Objeto móvil`
+|
+
 | Circuit, Automation and Image
 | `Fuzzy Control`, `Cam` (webcam)
 |
