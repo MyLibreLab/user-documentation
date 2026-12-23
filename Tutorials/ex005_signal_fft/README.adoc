@@ -7,7 +7,7 @@ This VM generates a sine signal, shows it over the time and calculates its spect
 
 image::pics/ex005_run_20hz.png[A sine with 20 Hz and an amplitude of 80 in the upper graph and one bar at 20 Hz in the lower graph,align="center",width=70%]
 
-The finished project is in `Tutorials/ex005_signal_fft`. Its groups still have the older caption `Gruppierer`. If you have not used MyLibreLab before, start with <<FirstVM>>.
+The finished project is in `Tutorials/ex005_signal_fft`. Some of its elements still have older captions, for example `FrequencyGenerator_JV1` and `Gruppierer1`. If you have not used MyLibreLab before, start with <<FirstVM>>.
 
 ==== Build the Front Panel
 
@@ -19,11 +19,11 @@ The finished project is in `Tutorials/ex005_signal_fft`. Its groups still have t
 | Group | Element | Properties
 
 | Numeric
-| `Numeric Control`, the first with this name
+| `Numeric Control`
 | `Caption`: `Frequency`, `Show Caption`: on, `Init-Value`: `5`
 
 | Numeric
-| `Control`, the first with this name
+| `Control`
 | `Caption`: `Amplitude`, `Show Caption`: on, `Init-Value`: `50`
 
 | Graphs
@@ -48,7 +48,7 @@ IMPORTANT: Without a color on its pin `Colors`, `Oscilloscope 3.0` draws its cur
 | Group | Element | Purpose
 
 | Analog Elements
-| `FrequencyGenerator`, the second with this name
+| `FrequencyGenerator (sine)`
 | Generates the signal
 
 | Numerics

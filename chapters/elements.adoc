@@ -5,7 +5,7 @@ Elements are the building blocks of a VM. The palette is on the left side of the
 
 Three things to know before you search the palette:
 
-* The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations, and some of them have the same name. If a tutorial says "the first with this name", it means the order in the group. The search results can have another order.
+* The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations, and older ones are often marked with `(old)`. A few elements in a group still have the same name. If a tutorial says "the first with this name", it means the order in the group.
 * An element which you placed in an older version keeps its caption. In an older VM you can therefore see `Gruppierer1` where the palette says `Group`. The caption of a new element can also differ from its name in the palette, for example `Led_JV1` for a `Led`.
 * Version {mylibrelab-version} shows other names for some elements. The section <<OldInterface>> lists the ones which are used in the tutorials.
 

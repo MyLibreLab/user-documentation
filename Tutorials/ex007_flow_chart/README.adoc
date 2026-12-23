@@ -28,11 +28,11 @@ image::pics/ex007_variables.png[The dialog with the three variables,align="cente
 | Group | Element | Properties
 
 | Numeric
-| `Numeric Control`, the first with this name
+| `Numeric Control`
 | `Caption`: `n`, `Show Caption`: on, `Init-Value`: `10`
 
 | Boolean
-| `Button`, the first with this name
+| `Button`
 | `Width`: `120`, `Height`: `40`. The button has two properties with the name `Caption`. Set the second one, in the group *Settings*, to `Calculate`.
 
 | Numeric

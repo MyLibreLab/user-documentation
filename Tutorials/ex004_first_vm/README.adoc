@@ -24,7 +24,7 @@ The finished project is in `Tutorials/ex004_first_vm`.
 | Group | Element | Properties
 
 | Numeric
-| `Control`, the first of the two elements with this name
+| `Control`
 | `Caption`: `Celsius`, `Show Caption`: on
 
 | Numeric

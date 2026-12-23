@@ -39,8 +39,8 @@ The window described here is newer than version {mylibrelab-version}. A build of
 | Start page, only one question at the first start
 | No start page. The first start also asks for the folder for your own elements and whether to restore the standard elements. The suggested folder and btn:[Yes] are fine.
 
-| Tab *Elements* on the left, with names and search
-| Row of icons above the panel. Point at an icon to see its name. There is no search and no kbd:[Ctrl+Space].
+| Tab *Elements* on the left, with names and search. Elements can be dragged onto the panel.
+| Row of icons above the panel. Point at an icon to see its name. Click the icon and then the position. There is no search and no kbd:[Ctrl+Space].
 
 | Properties on the right, a value is taken over when you leave the field
 | Below the project tree on the left. Confirm each value with kbd:[Enter].
@@ -63,8 +63,11 @@ The window described here is newer than version {mylibrelab-version}. A build of
 | `Multiply`, `Subtract`, `PID Controller`, `Group`, group Counter and Time Functions
 | `multiply`, `subtract`, `PID Regulator`, `Gruppierer`, group Counter and Time Fuctions
 
-| `FrequencyGenerator`, the second with this name
+| `FrequencyGenerator (sine)`
 | `FrequencyGenerator_JV`
+
+| `Control`, `Numeric Control`, `Button`
+| The first element with this name in the group. The second one is missing, see <<ElementsRelease>>.
 |===
 
 === Projects and Files
@@ -83,7 +86,7 @@ A `.vlogic` file is binary. You can keep it in a version control system such as 
 
 The *Front Panel* is what the user of your VM sees. The *Circuit Panel* contains the program.
 
-To place an element, click it in the palette and then click the position in the panel. kbd:[Esc] or a right-click cancels. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.
+To place an element, click it in the palette and then click the position in the panel. kbd:[Esc] or a right-click cancels. You can also drag the element from the palette onto the panel. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.
 
 [#FindElements]
 ==== Finding Elements

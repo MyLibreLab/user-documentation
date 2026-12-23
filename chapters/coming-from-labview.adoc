@@ -106,7 +106,7 @@ image::chapters/pics/search.png[The search field with the words while loop. The 
 | `Delay`, `Sleep`
 
 | `simulate signal`
-| `FrequencyGenerator`
+| `FrequencyGenerator (sine)`, `FrequencyGenerator (waveforms)`
 
 | `concatenate strings`
 | `Concat`
