@@ -7,11 +7,11 @@ This VM generates a sine signal, shows it over the time and calculates its spect
 
 image::pics/ex005_run_20hz.png[A sine with 20 Hz and an amplitude of 80 in the upper graph and one bar at 20 Hz in the lower graph,align="center",width=70%]
 
-The finished project is in `Tutorials/ex005_signal_fft`. If you have not used MyLibreLab before, start with <<FirstVM>>.
+The finished project is in `Tutorials/ex005_signal_fft`. Its groups still have the older caption `Gruppierer`. If you have not used MyLibreLab before, start with <<FirstVM>>.
 
 ==== Build the Front Panel
 
-. Create a project and open its main VM. Set the `Width` of the Front Panel to `760`, the `Height` to `560` and the `Title` to `Signal and spectrum`.
+. Create a project. Its main VM opens itself. Set the `Width` of the Front Panel to `760`, the `Height` to `560` and the `Title` to `Signal and spectrum`.
 . Place these elements:
 +
 [cols="1,2,4",options="header"]
@@ -48,7 +48,7 @@ IMPORTANT: Without a color on its pin `Colors`, `Oscilloscope 3.0` draws its cur
 | Group | Element | Purpose
 
 | Analog Elements
-| `FrequencyGenerator_JV`
+| `FrequencyGenerator`, the second with this name
 | Generates the signal
 
 | Numerics
@@ -60,11 +60,11 @@ IMPORTANT: Without a color on its pin `Colors`, `Oscilloscope 3.0` draws its cur
 | Sends the signal to the graph and to the FFT
 
 | Analog Elements
-| `FFT (Fast Fourier Transformation)`
+| `FFT (Fast Fourier Transform)`
 | Calculates the spectrum
 
 | Group-Element
-| `Gruppierer`, four times
+| `Group`, four times
 | Puts values into a group
 |===
 . Arrange the blocks as in the picture and connect them:
@@ -77,19 +77,19 @@ IMPORTANT: Without a color on its pin `Colors`, `Oscilloscope 3.0` draws its cur
 | Frequency knob | Generator, `Freq (Hz)`
 | Amplitude knob | Generator, `Amplitude Y`
 | Generator | `Splitter`
-| `Splitter`, first output | First `Gruppierer`, then `Values (X,Y)` of the upper graph
-| `Splitter`, second output | `FFT`, then the second `Gruppierer`, then `Values (X,Y)` of the lower graph
-| `1` | Third `Gruppierer`, then `Rendertype` of the upper graph
-| `9` | Fourth `Gruppierer`, then `Rendertype` of the lower graph
+| `Splitter`, first output | First `Group`, then `Values (X,Y)` of the upper graph
+| `Splitter`, second output | `FFT`, then the second `Group`, then `Values (X,Y)` of the lower graph
+| `1` | Third `Group`, then `Rendertype` of the upper graph
+| `9` | Fourth `Group`, then `Rendertype` of the lower graph
 |===
 
 image::pics/ex005_circuit.png[The finished circuit,align="center",width=85%]
 
-To find a pin, select the element. The area on the right side of the window shows it with the names of its pins.
+To find a pin, select the element. The area at the bottom right of the window shows it with the names of its pins.
 
 ==== Why the Groups?
 
-The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what `Gruppierer` (German for "grouper") is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.
+The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what `Group` is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.
 
 The same is true for `Rendertype`: a group with one number for each curve. `0` draws points, `1` to `4` lines and `8` to `10` bars, each from thin to thick.
 

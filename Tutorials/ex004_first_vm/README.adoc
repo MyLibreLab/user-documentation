@@ -12,12 +12,12 @@ The finished project is in `Tutorials/ex004_first_vm`.
 ==== Create the Project
 
 . Choose menu:File[New Project], enter the name `first_vm` and select a location. Keep the main VM selected and confirm with btn:[OK].
-. Open the new project in the project tree on the left and double-click `Main.vlogic`.
+. The main VM `Main.vlogic` opens itself, with the empty *Circuit Panel* in front.
 
 ==== Build the Front Panel
 
-. Switch to *Front Panel* and click an empty place of the panel. In the property editor set `Width` to `400`, `Height` to `260` and `Title` to `First VM`. Confirm each value with kbd:[Enter].
-. Place these elements. To place an element, open its group in the palette, click the element and then click the position in the panel.
+. Switch to *Front Panel* and click an empty place of the panel. In the property editor on the right set `Width` to `400`, `Height` to `260` and `Title` to `First VM`. A value is taken over with kbd:[Enter] or when you leave the field.
+. Place these elements. To place an element, open its group in the palette on the left, click the element and then click the position in the panel. You can also type the name into the search field above the groups.
 +
 [cols="1,2,3",options="header"]
 |===
@@ -28,11 +28,11 @@ The finished project is in `Tutorials/ex004_first_vm`.
 | `Caption`: `Celsius`, `Show Caption`: on
 
 | Numeric
-| `Display JV (INT-DBL)`
+| `Display (INT-DBL)`
 | `Caption`: `Fahrenheit`, `Show Caption`: on
 
 | Boolean
-| `Led_JV`
+| `Led`
 | `Caption`: `Warm`, `Show Caption`: on, `Width` and `Height`: `40`
 |===
 . Drag the elements to the places you want.
@@ -55,7 +55,7 @@ The formula is °F = °C · 1.8 + 32.
 | It sends the temperature to two places.
 
 | Numerics
-| `multiply`, `Addition`
+| `Multiply`, `Addition`
 |
 
 | Numerics
@@ -69,23 +69,23 @@ The formula is °F = °C · 1.8 + 32.
 . Arrange all blocks as in the picture *before* you draw the wires. A wire keeps its corners when you move a block afterwards.
 . Draw the wires. Click the output pin, then the input pin:
 * from the knob to the `Splitter`,
-* from the first output of the `Splitter` and from `1.8` to `multiply`,
-* from `multiply` and from `32` to `Addition`, and from there to the display,
+* from the first output of the `Splitter` and from `1.8` to `Multiply`,
+* from `Multiply` and from `32` to `Addition`, and from there to the display,
 * from the second output of the `Splitter` to the upper input of `isBiggerOrEqual`, from `30` to its lower input, and from its output to the upper input of the lamp.
 
 image::pics/ex004_circuit.png[The finished circuit,align="center",width=65%]
 
-The colors show the data types: the numbers are doubles and light orange, the result of the comparison is boolean and green.
+The colors show the data types: the numbers are doubles and orange, the result of the comparison is boolean and green.
 
 ==== Start the VM
 
 . Save the VM with the disk button of the toolbar.
-. Choose menu:VM[Start VM]. The Front Panel opens in a window of its own.
+. Click btn:[Run] in the toolbar or choose menu:VM[Start VM]. The Front Panel opens in a window of its own.
 . Turn the knob with the mouse. At 0 °C the display shows 32.00. The lamp is off below 30 °C and lights up above.
-. Stop the VM with menu:VM[Stop VM] or close its window.
+. Stop the VM with menu:VM[Stop VM] or close its window. The status bar at the bottom shows whether the VM is running.
 
 ==== Watch the Values
 
-Start the VM again with the debug button of the toolbar, next to the start button, and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field `Debug Delay [ms]` at the top right sets how long each step takes.
+Start the VM again with the debug button of the toolbar and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field `Debug Delay [ms]` next to the debug button sets how long each step takes.
 
 This is the most important rule of MyLibreLab: *an element runs whenever one of its inputs gets a value.* There is no loop in this circuit, and it needs none. The knob sends a value, and everything behind it is calculated again.

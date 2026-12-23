@@ -43,29 +43,29 @@ You should see the Firmata banner in the serial monitor. Close the Serial Monito
 
 ==== Creating the MyLibreLab Project
 
-Launch MyLibreLab and create a new project from the toolbar or menu bar (kbd:[{macalt} + a]):
+Launch MyLibreLab and create a new project from the start page, the toolbar or the menu bar (kbd:[{macalt} + a]):
 
 image::pics/ex001_pic002.png[align="center", width=70%]
 
-Specify the `Project Name`, `Project Location`, and name of the `Main VM`, then click `OK`:
+Specify the `Project Name`, `Project Location`, and name of the `Main VM`, then click `OK`. The main VM opens itself:
 
 image::pics/ex001_pic008.png[align="center", width=70%]
 
-In the Circuit Panel palette, select `Interfaces`:
+In the palette on the left, on the tab `Elements`, select the group `Interfaces`:
 
-image::pics/ex001_pic009.png[align="center", width=70%]
+image::pics/ex001_pic009.png[align="center", width=30%]
 
-Select `Arduino Standard Firmata Interface ...`:
+Select `Arduino Standard Firmata IO Interface v1.2`:
 
-image::pics/ex001_pic010.png[align="center", width=70%]
+image::pics/ex001_pic010.png[align="center", width=30%]
 
 Place it on the `Circuit Panel`:
 
 image::pics/ex001_pic011.png[align="center", width=70%]
 
-With the Firmata block selected, open the `Property-Editor` panel and choose the right serial / `COM Port`:
+With the Firmata block selected, choose the right serial / `COM Port` in the properties on the right:
 
-image::pics/ex001_pic012.png[align="center", width=70%]
+image::pics/ex001_pic012.png[align="center", width=30%]
 
 Click `...` on the `Config Pins` row:
 
@@ -73,20 +73,20 @@ image::pics/ex001_pic013.png[align="center", width=70%]
 
 Activate `Pin 2` as `DIGITAL_INPUT` and `Pin 13` as `DIGITAL_OUTPUT`. Switch to the `Front Panel` and select `Boolean`:
 
-image::pics/ex001_pic014.png[align="center", width=70%]
+image::pics/ex001_pic014.png[align="center", width=30%]
 
 [NOTE]
 ====
 `Tilt button` and `LED Red` do not work in MyLibreLab {mylibrelab-version}. They need a newer version, see <<ElementsRelease>>. In {mylibrelab-version} use the elements `Button` and `Led_JV` from the same group instead. Their first pin has the same data type. Activate the property `Switch` of the button if it has to stay pressed.
 ====
-Place a `Tilt button` and `LED red` on the `Front Panel`:
+Place a `Tilt button` and `LED Red` on the `Front Panel`:
 
 image::pics/ex001_pic015.png[align="center", width=70%]
 
 Switch back to the `Circuit Panel`, wire the switch to `Pin 2` and `Pin 13` to the LED:
 
-image::pics/ex001_pic016.png[align="center", width=70%]
+image::pics/ex001_pic016.png[align="center", width=45%]
 
-Then run the VM:
+Then run the VM. The recording was made with an older version, so its window looks different:
 
 image::pics/ex001_pic017.gif[align="center", width=70%]
