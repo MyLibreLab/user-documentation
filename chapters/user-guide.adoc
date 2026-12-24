@@ -3,24 +3,72 @@
 
 === First Start
 
-The first start asks three questions:
+At the first start, read and accept the license. There are no other questions.
 
-. Read and accept the license.
-. Choose the folder for your own elements in the dialog "Userdefined Element Path" and click btn:[next]. The suggested folder is fine.
-. Answer whether the standard user-defined elements should be restored. btn:[Yes] copies the contributed elements into this folder.
+Then the start page appears. From here you create or open a project, go back to a VM you had open recently, or open one of the examples with a click. The examples are sorted by topic, for example digital logic, signals and graphs, or control. The start page is visible whenever no VM is open.
 
-The settings and the log files are in the folder `VisualLogic` in your home directory.
+image::chapters/pics/start.png[The start page with the buttons New project and Open project, the recently opened VMs, the examples and links to the help,800]
+
+The program uses two folders in your home directory:
+
+* `MyLibreLab/UserElements` is the place for your own elements. The contributed elements are copied into it. You can choose another folder in menu:Extras[Options].
+* `VisualLogic` contains the settings and the log files.
 
 === The Window
 
 The window of the program has these parts:
 
-* On the left the *project tree* with the open projects and their files. Below it is the *property editor*, which shows the properties of the selected element.
+* On the left two tabs. *Elements* is the *palette* with the elements of the active panel, and it comes to the front when you open a VM. *Projects* is the *project tree* with the open projects and their files.
 * In the middle the panels of the open VM. Switch between *Circuit Panel* and *Front Panel*.
-* Above the panel the *palette* with the elements of the active panel. Groups open with a click, and the path shows where you are.
-* On the right the *information area*, which names the pins of the selected element.
+* On the right the *property editor*, which shows the properties of the selected element. Below it, the *pin area* shows the element with the names of its pins.
+* At the bottom the *status bar*. It shows the state of the VM, for example Stopped, Running or Debugging, and what you can do next.
 
-image::chapters/pics/window.png[The main window of MyLibreLab with the first tutorial open. Project tree and property editor on the left, palette and circuit panel in the middle, information area on the right,800]
+image::chapters/pics/window.png[The main window of MyLibreLab with the first tutorial open. Palette on the left, circuit panel with a selected element in the middle, properties and pins of this element on the right, status bar at the bottom,800]
+
+The boundaries between the areas can be moved with the mouse. The program remembers the layout.
+
+[#OldInterface]
+==== If You Use Version {mylibrelab-version}
+
+The window described here is newer than version {mylibrelab-version}. A build of the `dev` branch has it, even if its title still shows {mylibrelab-version}. The projects are the same in both. In {mylibrelab-version} you find things in these places:
+
+[cols="1,1",options="header"]
+|===
+| In this guide | In version {mylibrelab-version}
+
+| Start page, only one question at the first start
+| No start page. The first start also asks for the folder for your own elements and whether to restore the standard elements. The suggested folder and btn:[Yes] are fine.
+
+| Tab *Elements* on the left, with names and search. Elements can be dragged onto the panel.
+| Row of icons above the panel. Point at an icon to see its name. Click the icon and then the position. There is no search and no kbd:[Ctrl+Space].
+
+| Properties on the right, a value is taken over when you leave the field
+| Below the project tree on the left. Confirm each value with kbd:[Enter].
+
+| The main VM of a project opens itself
+| Open the project in the project tree and double-click `Main.vlogic`
+
+| kbd:[Esc] or a right-click cancels
+| Only a right-click cancels
+
+| Blue selection, wires in the colors of the list in <<Wires>>
+| Red selection, brighter wire colors. menu:Window[Datatype-Legend] shows them.
+
+| kbd:[F5] to kbd:[F8] and the button btn:[Run]
+| menu:VM[Start VM], menu:VM[Stop VM] and the buttons without text
+
+| `Led`, `Tank`, `Display (INT-DBL)`, `Time Graph X`, group Automation on the Front Panel
+| `Led_JV`, `Tank_JV`, `Display JV (INT-DBL)`, `Time Graph X JV`, group Automation JV
+
+| `Multiply`, `Subtract`, `PID Controller`, `Group`, group Counter and Time Functions
+| `multiply`, `subtract`, `PID Regulator`, `Gruppierer`, group Counter and Time Fuctions
+
+| `FrequencyGenerator (sine)`
+| `FrequencyGenerator_JV`
+
+| `Control`, `Numeric Control`, `Button`
+| The first element with this name in the group. The second one is missing, see <<ElementsRelease>>.
+|===
 
 === Projects and Files
 
@@ -30,7 +78,7 @@ A project is a folder. It contains
 * the file `project.myopenlab` with the name of the main VM,
 * any other file you need, for example images or data.
 
-menu:File[New Project] asks for a name and a location, and can create the main VM. menu:File[Open Project] opens an existing project folder, menu:File[open Single-VM] a single `.vlogic` file.
+menu:File[New Project] asks for a name and a location, and can create the main VM. It suggests your documents folder. The main VM of a project opens itself after you created or opened the project; you open the other VMs with a double-click in the project tree. menu:File[Open Project] opens an existing project folder, menu:File[open Single-VM] a single `.vlogic` file.
 
 A `.vlogic` file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.
 
@@ -38,14 +86,29 @@ A `.vlogic` file is binary. You can keep it in a version control system such as 
 
 The *Front Panel* is what the user of your VM sees. The *Circuit Panel* contains the program.
 
-To place an element, click it in the palette and then click the position in the panel. A right-click cancels. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.
+To place an element, click it in the palette and then click the position in the panel. kbd:[Esc] or a right-click cancels. You can also drag the element from the palette onto the panel. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.
+
+[#FindElements]
+==== Finding Elements
+
+The palette shows its groups first. A click opens a group, and the arrow above the elements leads back.
+
+If you know what you need, but not where it is, type a part of its name into the search field above the groups. The search also knows other words for many elements, among them the ones which LabVIEW uses: "while loop", "case structure" or "waveform chart" lead to the right elements. The group is written below each result. kbd:[Enter] or a double-click places the selected element in the middle of the panel.
+
+image::chapters/pics/search.png[The search field with the words while loop. The result is the element While Loop from the group Flowcharts,350]
+
+The search covers the active panel. If the element belongs to the other one, the palette tells you to switch.
+
+Without leaving the panel: kbd:[Ctrl+Space] opens the same search at the mouse pointer. Type a part of the name and press kbd:[Enter] to place the element there.
+
+==== Editing
 
 [cols="1,2",options="header"]
 |===
 | What you want to do | How
 
 | Select an element
-| Click it
+| Click it. The selection is blue.
 
 | Select several elements
 | Draw a frame around them. Only elements which are completely inside are selected. kbd:[Ctrl+A] selects all.
@@ -66,7 +129,7 @@ To place an element, click it in the palette and then click the position in the 
 | kbd:[Ctrl+Z], kbd:[Ctrl+Y]
 
 | Change a property
-| Select the element and edit the value in the property editor
+| Select the element and edit the value in the property editor. It is taken over with kbd:[Enter] or when you leave the field. An invalid number is marked, and the old value stays.
 
 | See help, source code, order of the elements
 | Right-click the element
@@ -77,7 +140,9 @@ Click an empty place of the Front Panel to see the properties of the panel: size
 [#Wires]
 === Wires and Data Types
 
-Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. A right-click cancels.
+Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. kbd:[Esc] or a right-click cancels.
+
+While you draw, a ring marks each pin at which the wire can end. If a pin does not fit, a text at the mouse pointer tells you why, for example that an integer does not fit to a boolean.
 
 Arrange the elements before you draw the wires. A wire keeps its corners when you move an element afterwards.
 
@@ -85,7 +150,7 @@ Both pins need the same type. The only exception is the type variant, which fits
 
 A pin holds one wire. If you need a value in several places, right-click the wire and choose "Add Node", or click the wire while you hold kbd:[Ctrl]. The next wire can start at the node. The `Splitter` in the group Extras does the same with several outputs.
 
-The color shows the type. menu:Window[Datatype-Legend] shows the list in the program.
+The color shows the type. menu:Window[Datatype-Legend] shows the list in the program, in a window which can stay open while you work.
 
 [cols="1,1,2",options="header"]
 |===
@@ -93,16 +158,16 @@ The color shows the type. menu:Window[Datatype-Legend] shows the list in the pro
 
 | Boolean | Green | true or false
 | Integer | Blue | Whole numbers
-| Double | Light orange | Decimal numbers
-| String | Pink | Text
-| Byte | Brown | 0 to 255
-| Group | Teal | Several values in one wire
+| Double | Orange | Decimal numbers
+| String | Magenta | Text
+| Byte | Dark yellow | 0 to 255
+| Group | Teal, dashed | Several values in one wire
 | Image | Pink-red | A picture
 | Color | Dark teal | A color
 | Canvas | Green, dashed | A drawing surface
 | Font | Gray | A font
-| Flow | Light green, dashed | The order of the elements of a <<FlowCharts,flow chart>>
-| Object | Turquoise | Any other Java object
+| Flow | Green, dashed | The order of the elements of a <<FlowCharts,flow chart>>
+| Object | Blue-green | Any other Java object
 | Variant | Black | Any type
 |===
 
@@ -110,22 +175,22 @@ There are one- and two-dimensional arrays of boolean, integer, double, string an
 
 === Running a VM
 
-menu:VM[Start] starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with menu:VM[Stop] or close the window. The same commands are in the toolbar.
+menu:VM[Start VM] starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with menu:VM[Stop VM] or close the window. The same commands are in the toolbar, where the buttons are called btn:[Run] and btn:[Stop]. The status bar shows whether the VM is running.
 
-In versions newer than {mylibrelab-version} these keys work too: kbd:[F5] start, kbd:[Shift+F5] stop, kbd:[F6] pause, kbd:[F7] step, kbd:[F8] resume.
+These keys work too: kbd:[F5] start, kbd:[Shift+F5] stop, kbd:[F6] pause, kbd:[F7] step, kbd:[F8] resume.
 
 Some rules help to understand what a VM does:
 
 * An element runs whenever one of its inputs gets a value.
 * Values are processed one after the other in the order in which they were sent.
 * Something has to send the first value: constants and most controls send theirs at the start, a control sends again when it is changed, and a timer or clock sends at intervals.
-* A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element `Delay` from the group Counter and Time Fuctions into every loop, as in the <<TankTutorial,tank tutorial>>.
+* A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element `Delay` from the group Counter and Time Functions into every loop, as in the <<TankTutorial,tank tutorial>>.
 * The program is not a real-time system. The time between two values depends on the computer and on the size of the circuit.
 
 === Finding Errors
 
 Debug mode::
-Start the VM with the debug button of the toolbar. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.
+Start the VM with the debug button of the toolbar, to the left of the field `Debug Delay [ms]`. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.
 
 Test points::
 Right-click a wire and choose "Add Testpoint". menu:Window[Testpoint Window] lists the current values, also without debug mode. The numeric and the digital graph window show the course of double and boolean test points. Each test point needs a name of its own.

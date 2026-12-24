@@ -11,7 +11,7 @@ The finished project is in `Tutorials/ex007_flow_chart`. If you have not used My
 
 ==== Define the Variables
 
-Create a project and open its main VM. Then choose menu:VM[Define variables] and add three variables:
+Create a project. Its main VM opens itself. Then choose menu:VM[Define variables] and add three variables:
 
 * `n` and `i` with the type `Integer`,
 * `sum` with the type `Double`.
@@ -28,15 +28,15 @@ image::pics/ex007_variables.png[The dialog with the three variables,align="cente
 | Group | Element | Properties
 
 | Numeric
-| `Numeric Control`, the first with this name
+| `Numeric Control`
 | `Caption`: `n`, `Show Caption`: on, `Init-Value`: `10`
 
 | Boolean
-| `Button`, the first with this name
-| `Width`: `120`, `Height`: `40`. The button has two properties with the name `Caption`. Set the second one, below `Font`, to `Calculate`.
+| `Button`
+| `Width`: `120`, `Height`: `40`. The button has two properties with the name `Caption`. Set the second one, in the group *Settings*, to `Calculate`.
 
 | Numeric
-| `Display JV (INT-DBL)`
+| `Display (INT-DBL)`
 | `Caption`: `Sum`, `Show Caption`: on
 |===
 
@@ -86,7 +86,7 @@ Start the VM and click btn:[Calculate]. The display shows 55. Turn the knob to 1
 
 ==== What You See
 
-* A dashed light green wire carries no value. It says which element is next.
+* A dashed green wire carries no value. It says which element is next.
 * The conditions and calculations are written in JavaScript. `pass:c[<=]`, `==`, `&&` and `Math.sqrt(i)` work as usual, and a semicolon separates several statements.
 * The variables belong to the VM. Flow charts, `GetterJV` and other elements use the same ones, so they connect both kinds of programming.
 * The knob only takes effect after a click on the button, because the `Setter` reads its value when the flow chart reaches it.

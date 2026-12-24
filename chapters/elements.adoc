@@ -1,13 +1,13 @@
 [#ElementLibrary]
 == Element Library
 
-Elements are the building blocks of a VM. The palette above the editor shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its captions, so you can find an element by its name.
+Elements are the building blocks of a VM. The palette is on the left side of the window, on the tab *Elements*, and shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its names. The quickest way to an element is the search, see <<FindElements>>.
 
 Three things to know before you search the palette:
 
-* Point at a button to see its caption. The button left of the path in the palette switches the captions on permanently.
-* The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations. Elements whose names end in `JV` are newer than the ones without it.
-* The program is in English, but the captions of some elements are not. A few are German or Spanish, and some elements in the user-defined groups have no caption at all.
+* The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations, and older ones are often marked with `(old)`. A few elements in a group still have the same name. If a tutorial says "the first with this name", it means the order in the group.
+* An element which you placed in an older version keeps its caption. In an older VM you can therefore see `Gruppierer1` where the palette says `Group`. The caption of a new element can also differ from its name in the palette, for example `Led_JV1` for a `Led`.
+* Version {mylibrelab-version} shows other names for some elements. The section <<OldInterface>> lists the ones which are used in the tutorials.
 
 === Circuit Elements
 
@@ -37,7 +37,7 @@ Three things to know before you search the palette:
 | Signal generators, fast Fourier transform (FFT), discrete cosine transform and its inverse, trigger, data logger, sound generator, audio input
 
 | Automation
-| `PID Regulator` and `Fuzzy Control`, a controller whose rules are written in the Fuzzy Control Language (FCL)
+| `PID Controller` and `Fuzzy Control`, a controller whose rules are written in the Fuzzy Control Language (FCL)
 
 | Counter and Time Functions
 | Timers, delays, counters, number generator, sleep
@@ -63,11 +63,11 @@ Three things to know before you search the palette:
 | Color, Sound, Decoration
 | Color constants and conversion, playing sounds, labels and shapes
 
-| Physics (`Physik`)
-| Damped oscillation, uniformly accelerated motion, vertical and oblique throw
+| Physics
+| Damped oscillation, free fall, uniformly accelerated motion, vertical throw, projectile motion
 
 | Group-Element
-| Combine several values into one wire and split it again
+| `Group` combines several values into one wire, `Ungroup` splits it again
 
 | Pins
 | `Input-pin` and `Output-Pin`, the connectors of a sub-VM
@@ -81,11 +81,11 @@ Three things to know before you search the palette:
 | AVR
 | Blocks for AVR microcontroller programs. They are inherited from MyOpenLab and were not checked for this documentation.
 
-| System_Control
+| System Control
 | Run a command of the operating system, close the application
 |===
 
-At the end of the circuit palette there are also a splitter, a node and a test point, which are not in a group.
+The circuit palette also contains a few elements which are not in a group, among them a splitter, a node and a test point.
 
 === Front Elements
 
@@ -108,7 +108,7 @@ At the end of the circuit palette there are also a splitter, a node and a test p
 | Graphs
 | Oscilloscope for X/Y data, X/Y graph for two arrays, time graph for values that arrive one after the other, data logger
 
-| Automation JV
+| Automation
 | Industrial buttons, tanks, pipes, valves, motor, conveyor belt, pneumatic cylinder, sensors, and the two HMI panels which are used in the <<HMITutorials,HMI tutorials>>
 
 | Robotics
@@ -123,14 +123,14 @@ At the end of the circuit palette there are also a splitter, a node and a test p
 | Input, Output, Version 2.0
 | Older versions of the elements above, kept so that old projects open. `Version 2.0` also contains the `Embedded VM Component`.
 
-| User defined Elements, jmr-fe-package01
+| User defined Elements, JMR-FE-01
 | Contributed elements, and the place for your own ones
 |===
 
 [#ElementsRelease]
 === Elements Missing in {mylibrelab-version}
 
-Some elements do not work in version {mylibrelab-version}, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>.
+Some elements do not work in version {mylibrelab-version}, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>. The table uses the names which {mylibrelab-version} shows.
 
 [cols="1,2,2",options="header"]
 |===

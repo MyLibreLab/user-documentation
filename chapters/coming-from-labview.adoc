@@ -23,6 +23,14 @@ The statements about LabVIEW are taken from the documentation of National Instru
 | Circuit Panel
 |
 
+| Controls palette, Functions palette
+| Tab *Elements*
+| One palette on the left. It shows the elements of the active panel.
+
+| Quick Drop
+| kbd:[Ctrl+Space]
+| Opens the search at the mouse pointer. See <<FindElements>>.
+
 | Controls and indicators
 | Front elements
 | An element on the Front Panel gets a block on the Circuit Panel automatically. Double-click one of them to jump to the other.
@@ -44,7 +52,7 @@ The statements about LabVIEW are taken from the documentation of National Instru
 | Eight inputs and eight outputs.
 
 | Cluster
-| Group
+| `Group`
 | Combines 2 to 50 values into one wire. The values have a position, but no name.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Probe]
@@ -56,9 +64,61 @@ The statements about LabVIEW are taken from the documentation of National Instru
 | Highlights the wire which carries a value. The speed can be set.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/managing-a-project-in-labview.html[Project Explorer]
-| Project tree
+| Project tree, tab *Projects*
 | A project is a folder with a `project.myopenlab` file. It names the main VM.
 |===
+
+=== Finding Elements by Their LabVIEW Name
+
+The search of the palette knows many terms of LabVIEW. Type the name you are used to:
+
+image::chapters/pics/search.png[The search field with the words while loop. The result is the element While Loop from the group Flowcharts,350]
+
+[cols="1,2",options="header"]
+|===
+| You type | You find
+
+| `while loop`, `for loop`
+| `While Loop`, `For / Next Loop`
+
+| `case structure`
+| `Query`, `Decision`, `Multiplexer`
+
+| `formula node`
+| `Javascript`, `Math Calculator`
+
+| `shift register`
+| `Memory`
+
+| `local variable`
+| `Getter`, `Setter`
+
+| `bundle`, `cluster`
+| `Group`, `Ungroup`
+
+| `subvi`
+| `Sub-VM Element`
+
+| `probe`
+| `Test Point`
+
+| `wait`
+| `Delay`, `Sleep`
+
+| `simulate signal`
+| `FrequencyGenerator (sine)`, `FrequencyGenerator (waveforms)`
+
+| `concatenate strings`
+| `Concat`
+
+| `waveform graph` (on the Front Panel)
+| `Oscilloscope`
+
+| `waveform chart` (on the Front Panel)
+| `Data Logger`, `Time Graph X`
+|===
+
+The result is the closest element, not an exact copy. A `While Loop` for example is a part of a flow chart, not a frame. The search is not in version {mylibrelab-version}.
 
 === Differences in Execution
 

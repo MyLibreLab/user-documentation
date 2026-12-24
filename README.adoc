@@ -64,7 +64,7 @@ MyLibreLab is a fork of MyOpenLab (originally created by Carmelo Daniel Salafia 
 LabVIEW is a trademark of National Instruments. MyLibreLab is an independent project. It is not affiliated with, endorsed by or sponsored by National Instruments. The name is only used to compare the two programs.
 ====
 
-This documentation describes version {mylibrelab-version}. Where something needs a newer version, the text says so. The current state of development is the `dev` branch, which you can <<BuildingFromSource,build yourself>>.
+The current release is version {mylibrelab-version}. The window has been redesigned since then, and this documentation describes the new one. It is in the `dev` branch, which you can <<BuildingFromSource,build yourself>>, and it will be part of the next release. If you use {mylibrelab-version}, the section <<OldInterface>> shows where to find things there. Where a function needs a version newer than {mylibrelab-version}, the text says so.
 
 [#Download]
 == Download & Quick Start
@@ -286,7 +286,7 @@ An element is missing or a VM does not open completely. What can I do?::
 See <<ElementsRelease>>. Some elements do not work in version {mylibrelab-version} and need a newer one.
 
 Why is MyLibreLab English-only?::
-Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Some element captions and menu entries are still German or Spanish.
+Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. The names in the palette are English in versions newer than {mylibrelab-version}. Some pin names, icons and names of folders are still German or Spanish.
 
 Are legacy MyOpenLab projects and hardware boards still supported?::
 Existing `.vlogic` / `.myopenlab` projects can be opened. The drivers `Velleman.K8047`, `Velleman.K8055_v1.1`, `modusbus.CompuLab`, `MyOpenLab.RS232` and `MyOpenLab.RS232_JSSC` are included. The elements for the K8047, K8055 and CompuLAB-USB boards are missing in {mylibrelab-version} and need a newer version, see <<ElementsRelease>>.
