@@ -12,9 +12,9 @@ MIN_IMAGES = 40
 
 REQUIRED = [
     "MyLibreLab User Documentation and Tutorials",
-    "MyLibreLab-3.12.2.3-windows-x64.exe",
-    "MyLibreLab-3.12.2.3-linux-x86_64",
-    "MyLibreLab-3.12.2.3-macos-arm64",
+    "MyLibreLab-3.12.3.0-windows-x64.exe",
+    "MyLibreLab-3.12.3.0-linux-x86_64",
+    "MyLibreLab-3.12.3.0-macos-arm64",
     "alternative to LabVIEW",
     "not affiliated",
     "CHC-102WR",

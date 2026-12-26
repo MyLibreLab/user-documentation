@@ -1,9 +1,9 @@
 [#TankTutorial]
-=== Tank Level Control: Simulation with a PID Regulator
+=== Tank Level Control: Simulation with a PID Controller
 
 :experimental:
 
-A pump fills a tank, and water leaves it through a drain. A regulator controls the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID regulator behaves.
+A pump fills a tank, and water leaves it through a drain. A controller drives the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID controller behaves.
 
 image::pics/ex006_run_pi.png[The level rises to 55 percent and settles at the setpoint of 50 percent,align="center",width=80%]
 
@@ -19,7 +19,7 @@ Pump and drain are in percent, and so is the level. The model is simple on purpo
 
 ==== Build the Front Panel
 
-. Create a project and open its main VM. Set the `Width` of the Front Panel to `860`, the `Height` to `430` and the `Title` to `Tank level control`.
+. Create a project. Its main VM opens itself. Set the `Width` of the Front Panel to `860`, the `Height` to `430` and the `Title` to `Tank level control`.
 . Place these elements:
 +
 [cols="1,2,4",options="header"]
@@ -27,19 +27,19 @@ Pump and drain are in percent, and so is the level. The model is simple on purpo
 | Group | Element | Properties
 
 | Numeric
-| `Control`, the first with this name
+| `Control`
 | `Caption`: `Setpoint`, `Show Caption`: on, `Init-Value`: `50`
 
 | Numeric
-| `Control`, the first with this name
+| `Control`
 | `Caption`: `Drain`, `Show Caption`: on, `Init-Value`: `30`
 
-| Automation JV, Tanks JV
-| `Tank_JV`
+| Automation, Tanks
+| `Tank`
 | `Caption`: `Level`, `Show Caption`: on, `Height`: `320`, `Init Value`: `0`
 
 | Graphs
-| `Time Graph X JV`
+| `Time Graph X`
 | `Width`: `440`, `Height`: `370`, `X-Axis Text`: `Samples`, `Y-Axis Autozoom`: off, `Y-Axis Min`: `0`, `Y-Axis Max`: `100`, `Y-Axis Text`: `Level [%]`
 |===
 
@@ -54,11 +54,11 @@ image::pics/ex006_circuit.png[The finished circuit,align="center",width=95%]
 | Group | Element | Purpose
 
 | Numerics
-| `subtract`
+| `Subtract`
 | Setpoint − level: the error
 
 | Automation
-| `PID Regulator`
+| `PID Controller`
 | Calculates the pump from the error
 
 | Numerics
@@ -66,10 +66,10 @@ image::pics/ex006_circuit.png[The finished circuit,align="center",width=95%]
 | `0.1`: time of one step (pin `Ta`), `2`: gain (pin `Kp`), `0`: integral part (pin `Ki`)
 
 | Numerics
-| `subtract`, `multiply`, `Constant (dbl)` with the value `0.01`, `Addition`
+| `Subtract`, `Multiply`, `Constant (dbl)` with the value `0.01`, `Addition`
 | The model of the tank
 
-| Counter and Time Fuctions
+| Counter and Time Functions
 | `Delay`
 | Holds the level until the next step. Set `Delay [Ticks]` to `50`.
 
@@ -88,18 +88,18 @@ image::pics/ex006_circuit.png[The finished circuit,align="center",width=95%]
 |===
 | From | To
 
-| Setpoint knob | First `subtract`, upper input
-| First `subtract` | `PID Regulator`, `e`
-| `0.1`, `2`, `0` | `PID Regulator`, `Ta`, `Kp`, `Ki`
-| `PID Regulator` | Second `subtract`, upper input
-| Drain knob | Second `subtract`, lower input
-| Second `subtract` and `0.01` | `multiply`
-| `multiply` | `Addition`, upper input
+| Setpoint knob | First `Subtract`, upper input
+| First `Subtract` | `PID Controller`, `e`
+| `0.1`, `2`, `0` | `PID Controller`, `Ta`, `Kp`, `Ki`
+| `PID Controller` | Second `Subtract`, upper input
+| Drain knob | Second `Subtract`, lower input
+| Second `Subtract` and `0.01` | `Multiply`
+| `Multiply` | `Addition`, upper input
 | `Addition` | `Delay`
 | `Delay` | `Splitter`
 | `Splitter`, first output | Tank, `Value In`
 | `Splitter`, second output | Graph, `Y-Value`
-| `Splitter`, third output | First `subtract`, lower input
+| `Splitter`, third output | First `Subtract`, lower input
 | `Splitter`, fourth output | `Addition`, lower input
 | `Boolean Constant` | Graph, `Start`
 |===
@@ -120,22 +120,22 @@ Start the VM. The level rises quickly at first, then slower, and stays at 35 %, 
 
 image::pics/ex006_run_p.png[The level approaches 35 percent,align="center",width=80%]
 
-This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional regulator only delivers something if there is an error: pump = `Kp` · error. With `Kp` = 2 the error has to be 15 %. In general the error which remains is drain / `Kp`.
+This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional controller only delivers something if there is an error: pump = `Kp` · error. With `Kp` = 2 the error has to be 15 %. In general the error which remains is drain / `Kp`.
 
 Turn the `Drain` knob to 0. The error disappears.
 
 ==== Second Run: Add the Integral Part
 
 . Stop the VM. Set the constant at `Ki` to `0.2`.
-. Set the property `Buffer` of the graph to `1000`, so it shows about 50 s.
+. Select the block of the graph on the Circuit Panel and set its property `Buffer` to `1000`, so it shows about 50 s.
 . Start the VM again.
 
 The level now rises above the setpoint, up to 55 %, comes back and stays at 50 %. You see this run in the first picture of this tutorial. The integral part adds up the error of all steps. It only stops growing when the error is zero, and then it delivers exactly what the drain takes.
 
 Things to try:
 
-* Turn `Drain` while the VM is running, and see how the regulator reacts.
+* Turn `Drain` while the VM is running, and see how the controller reacts.
 * Set `Ki` to `1`. The level swings several times before it settles.
 * Set `Kp` to `5` and `Ki` to `0`. The error which remains gets smaller, but does not disappear.
 
-NOTE: Real pumps and valves have limits. The element `PID Regulator` does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
+NOTE: Real pumps and valves have limits. The element `PID Controller` does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
