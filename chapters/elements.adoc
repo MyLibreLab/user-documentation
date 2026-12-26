@@ -7,7 +7,7 @@ Three things to know before you search the palette:
 
 * The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations, and older ones are often marked with `(old)`. A few elements in a group still have the same name. If a tutorial says "the first with this name", it means the order in the group.
 * An element which you placed in an older version keeps its caption. In an older VM you can therefore see `Gruppierer1` where the palette says `Group`. The caption of a new element can also differ from its name in the palette, for example `Led_JV1` for a `Led`.
-* Version {mylibrelab-version} shows other names for some elements. The section <<OldInterface>> lists the ones which are used in the tutorials.
+* Versions 3.12.2.3 and earlier show other names for some elements. The section <<OldInterface>> lists the ones which are used in the tutorials.
 
 === Circuit Elements
 
@@ -128,13 +128,13 @@ The circuit palette also contains a few elements which are not in a group, among
 |===
 
 [#ElementsRelease]
-=== Elements Missing in {mylibrelab-version}
+=== Elements Missing in 3.12.2.3 and Earlier
 
-Some elements do not work in version {mylibrelab-version}, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than {mylibrelab-version}, or a <<BuildingFromSource,build from source>>. The table uses the names which {mylibrelab-version} shows.
+The elements below did not work in version 3.12.2.3 because they were not compiled or loaded properly. They are fixed in version {mylibrelab-version}. The table uses the names shown in 3.12.2.3.
 
 [cols="1,2,2",options="header"]
 |===
-| Panel | Elements missing in {mylibrelab-version} | Use instead
+| Panel | Elements missing in 3.12.2.3 | Use instead in 3.12.2.3
 
 | Front, Boolean
 | `Tilt button`, `push-button`, `on/off switch`

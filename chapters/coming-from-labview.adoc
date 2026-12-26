@@ -118,7 +118,7 @@ image::chapters/pics/search.png[The search field with the words while loop. The 
 | `Data Logger`, `Time Graph X`
 |===
 
-The result is the closest element, not an exact copy. A `While Loop` for example is a part of a flow chart, not a frame. The search is not in version {mylibrelab-version}.
+The result is the closest element, not an exact copy. A `While Loop` for example is a part of a flow chart, not a frame. The search is available starting with version {mylibrelab-version}.
 
 === Differences in Execution
 
@@ -166,7 +166,7 @@ There is no error cluster. If an element fails, the VM stops and the message is 
 
 | Sub-VMs
 | Partly
-| `Extras > Create SubVM` turns a part of a circuit into a sub-VM. The `Sub-VM Element` needs a version newer than {mylibrelab-version}.
+| `Extras > Create SubVM` turns a part of a circuit into a sub-VM, or place a `Sub-VM Element` from the group Extras.
 
 | Debugging
 | Partly
@@ -174,7 +174,7 @@ There is no error cluster. If an element fails, the VM stops and the message is 
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control]
 | Partly
-| One PID element without output limits and anti-windup, and a fuzzy controller, which needs a version newer than {mylibrelab-version}
+| PID controllers (including one with output limits, anti-windup and an external clock), taught multi-axis positions, and a fuzzy controller
 
 | Signal processing
 | Partly

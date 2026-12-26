@@ -77,7 +77,7 @@ image::pics/ex001_pic014.png[align="center", width=30%]
 
 [NOTE]
 ====
-`Tilt button` and `LED Red` do not work in MyLibreLab {mylibrelab-version}. They need a newer version, see <<ElementsRelease>>. In {mylibrelab-version} use the elements `Button` and `Led_JV` from the same group instead. Their first pin has the same data type. Activate the property `Switch` of the button if it has to stay pressed.
+In version 3.12.2.3 and earlier, `Tilt button` and `LED Red` did not work (see <<ElementsRelease>>); use `Button` (with property `Switch` enabled) and `Led_JV` there. Starting with version {mylibrelab-version}, both work directly.
 ====
 Place a `Tilt button` and `LED Red` on the `Front Panel`:
 

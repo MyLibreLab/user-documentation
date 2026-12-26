@@ -28,13 +28,13 @@ image::chapters/pics/window.png[The main window of MyLibreLab with the first tut
 The boundaries between the areas can be moved with the mouse. The program remembers the layout.
 
 [#OldInterface]
-==== If You Use Version {mylibrelab-version}
+==== If You Use Version 3.12.2.3 or Earlier
 
-The window described here is newer than version {mylibrelab-version}. A build of the `dev` branch has it, even if its title still shows {mylibrelab-version}. The projects are the same in both. In {mylibrelab-version} you find things in these places:
+Version {mylibrelab-version} introduced the redesigned window described in this guide. The projects are the same in both. In version 3.12.2.3 and earlier you find things in these places:
 
 [cols="1,1",options="header"]
 |===
-| In this guide | In version {mylibrelab-version}
+| In this guide ({mylibrelab-version}) | In version 3.12.2.3 and earlier
 
 | Start page, only one question at the first start
 | No start page. The first start also asks for the folder for your own elements and whether to restore the standard elements. The suggested folder and btn:[Yes] are fine.
@@ -221,8 +221,6 @@ The program saves the elements as a new VM in the project folder and puts a bloc
 
 You can also build a sub-VM by hand: create a VM, place `Input-pin` and `Output-Pin` elements from the group Pins, and set their data type and caption. The pins appear on the block from top to bottom in the same order. Then place the block in the main VM: the front element `Embedded VM Component` in the group Version 2.0, which shows the Front Panel of the sub-VM inside the other one, or the circuit element `Sub-VM Element` in the group Extras. Both ask for the file, relative to the folder of the main VM.
 
-NOTE: The `Sub-VM Element` is missing in version {mylibrelab-version} and needs a newer version.
-
 A sub-VM starts together with the main VM and keeps its state. It reacts to its inputs like any other element.
 
 If a part should only run on demand, use the element `Process` in the group Process Management. It has the pins START and STOPPED, and the VM inside ends with a `STOP` element.
@@ -235,8 +233,8 @@ For a calculation in several steps, wires which only carry data are often hard t
 * `Start` begins the flow chart when its boolean input becomes true.
 * The evaluator calculates an expression in Javascript and stores the result in a variable.
 * The decision has two exits, one for true and one for false.
-* `For / Next Loop` and `Next` enclose a loop, and so do `While Loop` and `Wend`. The condition of a While loop is checked at `Wend`, so the loop always runs at least once. `Next` can not be placed in version {mylibrelab-version}, so use `While Loop` and `Wend` there.
-* Getter and setter connect variables with the rest of the circuit. In version {mylibrelab-version}, use the flow chart element `Setter` and not `SetterJV`, which keeps sending the same value to itself.
+* `For / Next Loop` and `Next` enclose a loop, and so do `While Loop` and `Wend`. The condition of a While loop is checked at `Wend`, so the loop always runs at least once. (In version 3.12.2.3 and earlier, `Next` could not be placed; use `While Loop` and `Wend` there.)
+* Getter and setter connect variables with the rest of the circuit. (In version 3.12.2.3 and earlier, use the flow chart element `Setter` instead of `SetterJV`.)
 
 Define the variables first with menu:VM[Define variables]. The types are double, integer, string and boolean, as single value or as one- or two-dimensional array.
 

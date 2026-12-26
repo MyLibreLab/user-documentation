@@ -93,4 +93,4 @@ Start the VM and click btn:[Calculate]. The display shows 55. Turn the knob to 1
 
 If you start the VM with the debug button, you can watch the loop at work.
 
-NOTE: There is also an element `SetterJV`, which writes a variable without a flow chart. Do not use it in version {mylibrelab-version}: after the first value it sends this value to itself without end, which slows down the VM and makes it miss mouse clicks. This is fixed in newer versions.
+NOTE: There is also an element `SetterJV`, which writes a variable without a flow chart. Do not use it in version 3.12.2.3 or earlier (it kept sending its value to itself); this is fixed in version {mylibrelab-version}.
