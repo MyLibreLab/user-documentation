@@ -463,6 +463,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#ComingFromLabVIEW">Coming from LabVIEW</a>
 <ul class="sectlevel2">
 <li><a href="#_terms">Terms</a></li>
+<li><a href="#_finding_elements_by_their_labview_name">Finding Elements by Their LabVIEW Name</a></li>
 <li><a href="#_differences_in_execution">Differences in Execution</a></li>
 <li><a href="#_what_is_supported">What Is Supported</a></li>
 <li><a href="#_license_and_cost">License and Cost</a></li>
@@ -472,9 +473,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#UserGuide">User Guide</a>
 <ul class="sectlevel2">
 <li><a href="#_first_start">First Start</a></li>
-<li><a href="#_the_window">The Window</a></li>
+<li><a href="#_the_window">The Window</a>
+<ul class="sectlevel3">
+<li><a href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a></li>
+</ul>
+</li>
 <li><a href="#_projects_and_files">Projects and Files</a></li>
-<li><a href="#_front_panel_and_circuit_panel">Front Panel and Circuit Panel</a></li>
+<li><a href="#_front_panel_and_circuit_panel">Front Panel and Circuit Panel</a>
+<ul class="sectlevel3">
+<li><a href="#FindElements">Finding Elements</a></li>
+<li><a href="#_editing">Editing</a></li>
+</ul>
+</li>
 <li><a href="#Wires">Wires and Data Types</a></li>
 <li><a href="#_running_a_vm">Running a VM</a></li>
 <li><a href="#_finding_errors">Finding Errors</a></li>
@@ -489,7 +499,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_circuit_elements">Circuit Elements</a></li>
 <li><a href="#_front_elements">Front Elements</a></li>
-<li><a href="#ElementsRelease">Elements Missing in 3.12.2.3</a></li>
+<li><a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a></li>
 </ul>
 </li>
 <li><a href="#Tutorials">Tutorials</a>
@@ -498,7 +508,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel3">
 <li><a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a></li>
 <li><a href="#SignalTutorial">Signal and Spectrum: Generator, Graphs and FFT</a></li>
-<li><a href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></li>
+<li><a href="#TankTutorial">Tank Level Control: Simulation with a PID Controller</a></li>
 <li><a href="#FlowChartTutorial">Flow Chart: Sum from 1 to n</a></li>
 </ul>
 </li>
@@ -636,7 +646,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </table>
 </div>
 <div class="paragraph">
-<p>This documentation describes version 3.12.2.3. Where something needs a newer version, the text says so. The current state of development is the <code>dev</code> branch, which you can <a href="#BuildingFromSource">build yourself</a>.</p>
+<p>The current release is version 3.12.3.0, which introduces the redesigned window described in this documentation. If you still use version 3.12.2.3 or earlier, the section <a href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a> shows where to find things there.</p>
 </div>
 </div>
 </div>
@@ -676,58 +686,58 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <th class="tableblock halign-left valign-top">Operating System</th>
 <th class="tableblock halign-left valign-top">Architecture</th>
-<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v3.12.2.3)</th>
+<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v3.12.3.0)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (<code>amd64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-windows-x64.exe"><code>MyLibreLab-3.12.2.3-windows-x64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-windows-x64.exe"><code>MyLibreLab-3.12.3.0-windows-x64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-windows-arm64.exe"><code>MyLibreLab-3.12.2.3-windows-arm64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-windows-arm64.exe"><code>MyLibreLab-3.12.3.0-windows-arm64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x86_64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-linux-x86_64"><code>MyLibreLab-3.12.2.3-linux-x86_64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-linux-x86_64"><code>MyLibreLab-3.12.3.0-linux-x86_64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>aarch64</code> (<code>arm64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-linux-aarch64"><code>MyLibreLab-3.12.2.3-linux-aarch64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-linux-aarch64"><code>MyLibreLab-3.12.3.0-linux-aarch64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code> (Apple Silicon)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-macos-arm64"><code>MyLibreLab-3.12.2.3-macos-arm64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-macos-arm64"><code>MyLibreLab-3.12.3.0-macos-arm64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (Intel)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/MyLibreLab-3.12.2.3-macos-x64"><code>MyLibreLab-3.12.2.3-macos-x64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-macos-x64"><code>MyLibreLab-3.12.3.0-macos-x64</code></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.2.3/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
 </div>
 <div class="sect2">
 <h3 id="_running_on_windows"><a class="anchor" href="#_running_on_windows"></a><a class="link" href="#_running_on_windows">Running on Windows</a></h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Download <code>MyLibreLab-3.12.2.3-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
+<p>Download <code>MyLibreLab-3.12.3.0-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
 </li>
 <li>
 <p>Optionally verify the checksum and embedded bundle integrity in PowerShell:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-3.12.2.3-windows-x64.exe -Algorithm SHA256
-.\MyLibreLab-3.12.2.3-windows-x64.exe --verify</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-3.12.3.0-windows-x64.exe -Algorithm SHA256
+.\MyLibreLab-3.12.3.0-windows-x64.exe --verify</code></pre>
 </div>
 </div>
 </li>
@@ -741,30 +751,30 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h3 id="_running_on_linux"><a class="anchor" href="#_running_on_linux"></a><a class="link" href="#_running_on_linux">Running on Linux</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.3-linux-x86_64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.3.0-linux-x86_64
 sha256sum -c SHA256SUMS.txt --ignore-missing
-./MyLibreLab-3.12.2.3-linux-x86_64 --verify
-./MyLibreLab-3.12.2.3-linux-x86_64</code></pre>
+./MyLibreLab-3.12.3.0-linux-x86_64 --verify
+./MyLibreLab-3.12.3.0-linux-x86_64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-3.12.2.3-linux-aarch64</code>.</p>
+<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-3.12.3.0-linux-aarch64</code>.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_running_on_macos"><a class="anchor" href="#_running_on_macos"></a><a class="link" href="#_running_on_macos">Running on macOS</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.2.3-macos-arm64
-shasum -a 256 MyLibreLab-3.12.2.3-macos-arm64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.3.0-macos-arm64
+shasum -a 256 MyLibreLab-3.12.3.0-macos-arm64
 # If downloaded via a web browser, clear the macOS Gatekeeper quarantine flag:
-xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
-./MyLibreLab-3.12.2.3-macos-arm64 --verify
-./MyLibreLab-3.12.2.3-macos-arm64</code></pre>
+xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
+./MyLibreLab-3.12.3.0-macos-arm64 --verify
+./MyLibreLab-3.12.3.0-macos-arm64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On Intel Macs, use <code>MyLibreLab-3.12.2.3-macos-x64</code>.</p>
+<p>On Intel Macs, use <code>MyLibreLab-3.12.3.0-macos-x64</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -848,6 +858,16 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Controls palette, Functions palette</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tab <strong>Elements</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One palette on the left. It shows the elements of the active panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quick Drop</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Opens the search at the mouse pointer. See <a href="#FindElements">Finding Elements</a>.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Controls and indicators</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Front elements</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">An element on the Front Panel gets a block on the Circuit Panel automatically. Double-click one of them to jump to the other.</p></td>
@@ -874,7 +894,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cluster</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Combines 2 to 50 values into one wire. The values have a position, but no name.</p></td>
 </tr>
 <tr>
@@ -889,11 +909,91 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/managing-a-project-in-labview.html">Project Explorer</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Project tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project tree, tab <strong>Projects</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A project is a folder with a <code>project.myopenlab</code> file. It names the main VM.</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="_finding_elements_by_their_labview_name"><a class="anchor" href="#_finding_elements_by_their_labview_name"></a><a class="link" href="#_finding_elements_by_their_labview_name">Finding Elements by Their LabVIEW Name</a></h3>
+<div class="paragraph">
+<p>The search of the palette knows many terms of LabVIEW. Type the name you are used to:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="chapters/pics/search.png" alt="The search field with the words while loop. The result is the element While Loop from the group Flowcharts" width="350">
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">You type</th>
+<th class="tableblock halign-left valign-top">You find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>while loop</code>, <code>for loop</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>While Loop</code>, <code>For / Next Loop</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>case structure</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Query</code>, <code>Decision</code>, <code>Multiplexer</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>formula node</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Javascript</code>, <code>Math Calculator</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>shift register</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Memory</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>local variable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Getter</code>, <code>Setter</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bundle</code>, <code>cluster</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code>, <code>Ungroup</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>subvi</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sub-VM Element</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>probe</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Test Point</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wait</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delay</code>, <code>Sleep</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>simulate signal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator (sine)</code>, <code>FrequencyGenerator (waveforms)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>concatenate strings</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Concat</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>waveform graph</code> (on the Front Panel)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Oscilloscope</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>waveform chart</code> (on the Front Panel)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Data Logger</code>, <code>Time Graph X</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The result is the closest element, not an exact copy. A <code>While Loop</code> for example is a part of a flow chart, not a frame. The search is available starting with version 3.12.3.0.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_differences_in_execution"><a class="anchor" href="#_differences_in_execution"></a><a class="link" href="#_differences_in_execution">Differences in Execution</a></h3>
@@ -968,7 +1068,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sub-VMs</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Extras &gt; Create SubVM</code> turns a part of a circuit into a sub-VM. The <code>Sub-VM Element</code> needs a version newer than 3.12.2.3.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Extras &gt; Create SubVM</code> turns a part of a circuit into a sub-VM, or place a <code>Sub-VM Element</code> from the group Extras.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Debugging</p></td>
@@ -978,7 +1078,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html">Control</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">One PID element without output limits and anti-windup, and a fuzzy controller, which needs a version newer than 3.12.2.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PID controllers (including one with output limits, anti-windup and an external clock), taught multi-axis positions, and a fuzzy controller</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Signal processing</p></td>
@@ -1088,23 +1188,28 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <div class="sect2">
 <h3 id="_first_start"><a class="anchor" href="#_first_start"></a><a class="link" href="#_first_start">First Start</a></h3>
 <div class="paragraph">
-<p>The first start asks three questions:</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Read and accept the license.</p>
-</li>
-<li>
-<p>Choose the folder for your own elements in the dialog "Userdefined Element Path" and click <b class="button">next</b>. The suggested folder is fine.</p>
-</li>
-<li>
-<p>Answer whether the standard user-defined elements should be restored. <b class="button">Yes</b> copies the contributed elements into this folder.</p>
-</li>
-</ol>
+<p>At the first start, read and accept the license. There are no other questions.</p>
 </div>
 <div class="paragraph">
-<p>The settings and the log files are in the folder <code>VisualLogic</code> in your home directory.</p>
+<p>Then the start page appears. From here you create or open a project, go back to a VM you had open recently, or open one of the examples with a click. The examples are sorted by topic, for example digital logic, signals and graphs, or control. The start page is visible whenever no VM is open.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="chapters/pics/start.png" alt="The start page with the buttons New project and Open project" width="the recently opened VMs" height="the examples and links to the help">
+</div>
+</div>
+<div class="paragraph">
+<p>The program uses two folders in your home directory:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>MyLibreLab/UserElements</code> is the place for your own elements. The contributed elements are copied into it. You can choose another folder in <span class="menuseq"><b class="menu">Extras</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Options</b></span>.</p>
+</li>
+<li>
+<p><code>VisualLogic</code> contains the settings and the log files.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
@@ -1115,23 +1220,90 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <div class="ulist">
 <ul>
 <li>
-<p>On the left the <strong>project tree</strong> with the open projects and their files. Below it is the <strong>property editor</strong>, which shows the properties of the selected element.</p>
+<p>On the left two tabs. <strong>Elements</strong> is the <strong>palette</strong> with the elements of the active panel, and it comes to the front when you open a VM. <strong>Projects</strong> is the <strong>project tree</strong> with the open projects and their files.</p>
 </li>
 <li>
 <p>In the middle the panels of the open VM. Switch between <strong>Circuit Panel</strong> and <strong>Front Panel</strong>.</p>
 </li>
 <li>
-<p>Above the panel the <strong>palette</strong> with the elements of the active panel. Groups open with a click, and the path shows where you are.</p>
+<p>On the right the <strong>property editor</strong>, which shows the properties of the selected element. Below it, the <strong>pin area</strong> shows the element with the names of its pins.</p>
 </li>
 <li>
-<p>On the right the <strong>information area</strong>, which names the pins of the selected element.</p>
+<p>At the bottom the <strong>status bar</strong>. It shows the state of the VM, for example Stopped, Running or Debugging, and what you can do next.</p>
 </li>
 </ul>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="chapters/pics/window.png" alt="The main window of MyLibreLab with the first tutorial open. Project tree and property editor on the left" width="palette and circuit panel in the middle" height="information area on the right">
+<img src="chapters/pics/window.png" alt="The main window of MyLibreLab with the first tutorial open. Palette on the left" width="circuit panel with a selected element in the middle" height="properties and pins of this element on the right">
 </div>
+</div>
+<div class="paragraph">
+<p>The boundaries between the areas can be moved with the mouse. The program remembers the layout.</p>
+</div>
+<div class="sect3">
+<h4 id="OldInterface"><a class="anchor" href="#OldInterface"></a><a class="link" href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a></h4>
+<div class="paragraph">
+<p>Version 3.12.3.0 introduced the redesigned window described in this guide. The projects are the same in both. In version 3.12.2.3 and earlier you find things in these places:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">In this guide (3.12.3.0)</th>
+<th class="tableblock halign-left valign-top">In version 3.12.2.3 and earlier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start page, only one question at the first start</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No start page. The first start also asks for the folder for your own elements and whether to restore the standard elements. The suggested folder and <b class="button">Yes</b> are fine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tab <strong>Elements</strong> on the left, with names and search. Elements can be dragged onto the panel.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Row of icons above the panel. Point at an icon to see its name. Click the icon and then the position. There is no search and no <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Properties on the right, a value is taken over when you leave the field</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Below the project tree on the left. Confirm each value with <kbd>Enter</kbd>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The main VM of a project opens itself</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the project in the project tree and double-click <code>Main.vlogic</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Esc</kbd> or a right-click cancels</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only a right-click cancels</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blue selection, wires in the colors of the list in <a href="#Wires">Wires and Data Types</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Red selection, brighter wire colors. <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Datatype-Legend</b></span> shows them.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>F5</kbd> to <kbd>F8</kbd> and the button <b class="button">Run</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start VM</b></span>, <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop VM</b></span> and the buttons without text</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led</code>, <code>Tank</code>, <code>Display (INT-DBL)</code>, <code>Time Graph X</code>, group Automation on the Front Panel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led_JV</code>, <code>Tank_JV</code>, <code>Display JV (INT-DBL)</code>, <code>Time Graph X JV</code>, group Automation JV</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Multiply</code>, <code>Subtract</code>, <code>PID Controller</code>, <code>Group</code>, group Counter and Time Functions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code>, <code>subtract</code>, <code>PID Regulator</code>, <code>Gruppierer</code>, group Counter and Time Fuctions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator (sine)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator_JV</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, <code>Numeric Control</code>, <code>Button</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The first element with this name in the group. The second one is missing, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect2">
@@ -1153,7 +1325,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </ul>
 </div>
 <div class="paragraph">
-<p><span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span> asks for a name and a location, and can create the main VM. <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Open Project</b></span> opens an existing project folder, <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">open Single-VM</b></span> a single <code>.vlogic</code> file.</p>
+<p><span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span> asks for a name and a location, and can create the main VM. It suggests your documents folder. The main VM of a project opens itself after you created or opened the project; you open the other VMs with a double-click in the project tree. <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Open Project</b></span> opens an existing project folder, <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">open Single-VM</b></span> a single <code>.vlogic</code> file.</p>
 </div>
 <div class="paragraph">
 <p>A <code>.vlogic</code> file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.</p>
@@ -1165,8 +1337,30 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <p>The <strong>Front Panel</strong> is what the user of your VM sees. The <strong>Circuit Panel</strong> contains the program.</p>
 </div>
 <div class="paragraph">
-<p>To place an element, click it in the palette and then click the position in the panel. A right-click cancels. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.</p>
+<p>To place an element, click it in the palette and then click the position in the panel. <kbd>Esc</kbd> or a right-click cancels. You can also drag the element from the palette onto the panel. A front element gets a block on the Circuit Panel at the same time. Through the pins of this block the circuit reads the value of a knob or writes a value to a display. Double-click the element or its block to jump to the other one.</p>
 </div>
+<div class="sect3">
+<h4 id="FindElements"><a class="anchor" href="#FindElements"></a><a class="link" href="#FindElements">Finding Elements</a></h4>
+<div class="paragraph">
+<p>The palette shows its groups first. A click opens a group, and the arrow above the elements leads back.</p>
+</div>
+<div class="paragraph">
+<p>If you know what you need, but not where it is, type a part of its name into the search field above the groups. The search also knows other words for many elements, among them the ones which LabVIEW uses: "while loop", "case structure" or "waveform chart" lead to the right elements. The group is written below each result. <kbd>Enter</kbd> or a double-click places the selected element in the middle of the panel.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="chapters/pics/search.png" alt="The search field with the words while loop. The result is the element While Loop from the group Flowcharts" width="350">
+</div>
+</div>
+<div class="paragraph">
+<p>The search covers the active panel. If the element belongs to the other one, the palette tells you to switch.</p>
+</div>
+<div class="paragraph">
+<p>Without leaving the panel: <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span> opens the same search at the mouse pointer. Type a part of the name and press <kbd>Enter</kbd> to place the element there.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_editing"><a class="anchor" href="#_editing"></a><a class="link" href="#_editing">Editing</a></h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -1181,7 +1375,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Select an element</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Click it</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click it. The selection is blue.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Select several elements</p></td>
@@ -1209,7 +1403,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Change a property</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Select the element and edit the value in the property editor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Select the element and edit the value in the property editor. It is taken over with <kbd>Enter</kbd> or when you leave the field. An invalid number is marked, and the old value stays.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">See help, source code, order of the elements</p></td>
@@ -1221,10 +1415,14 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <p>Click an empty place of the Front Panel to see the properties of the panel: size, background color, title, icon, position of the window, and whether it has a frame and a toolbar.</p>
 </div>
 </div>
+</div>
 <div class="sect2">
 <h3 id="Wires"><a class="anchor" href="#Wires"></a><a class="link" href="#Wires">Wires and Data Types</a></h3>
 <div class="paragraph">
-<p>Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. A right-click cancels.</p>
+<p>Start a wire with a click on an output pin and finish it with a click on an input pin. A click on an empty place in between sets a corner. <kbd>Esc</kbd> or a right-click cancels.</p>
+</div>
+<div class="paragraph">
+<p>While you draw, a ring marks each pin at which the wire can end. If a pin does not fit, a text at the mouse pointer tells you why, for example that an integer does not fit to a boolean.</p>
 </div>
 <div class="paragraph">
 <p>Arrange the elements before you draw the wires. A wire keeps its corners when you move an element afterwards.</p>
@@ -1236,7 +1434,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <p>A pin holds one wire. If you need a value in several places, right-click the wire and choose "Add Node", or click the wire while you hold <kbd>Ctrl</kbd>. The next wire can start at the node. The <code>Splitter</code> in the group Extras does the same with several outputs.</p>
 </div>
 <div class="paragraph">
-<p>The color shows the type. <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Datatype-Legend</b></span> shows the list in the program.</p>
+<p>The color shows the type. <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Datatype-Legend</b></span> shows the list in the program, in a window which can stay open while you work.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1264,22 +1462,22 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Double</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Light orange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Orange</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Decimal numbers</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Pink</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Magenta</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Text</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Byte</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Brown</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dark yellow</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0 to 255</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Group</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Teal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Teal, dashed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Several values in one wire</p></td>
 </tr>
 <tr>
@@ -1304,12 +1502,12 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Flow</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Light green, dashed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Green, dashed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The order of the elements of a <a href="#FlowCharts">flow chart</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Object</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Turquoise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blue-green</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Any other Java object</p></td>
 </tr>
 <tr>
@@ -1326,10 +1524,10 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <div class="sect2">
 <h3 id="_running_a_vm"><a class="anchor" href="#_running_a_vm"></a><a class="link" href="#_running_a_vm">Running a VM</a></h3>
 <div class="paragraph">
-<p><span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start</b></span> starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop</b></span> or close the window. The same commands are in the toolbar.</p>
+<p><span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start VM</b></span> starts the VM and opens its Front Panel in a window of its own. It runs until you stop it with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop VM</b></span> or close the window. The same commands are in the toolbar, where the buttons are called <b class="button">Run</b> and <b class="button">Stop</b>. The status bar shows whether the VM is running.</p>
 </div>
 <div class="paragraph">
-<p>In versions newer than 3.12.2.3 these keys work too: <kbd>F5</kbd> start, <span class="keyseq"><kbd>Shift</kbd>+<kbd>F5</kbd></span> stop, <kbd>F6</kbd> pause, <kbd>F7</kbd> step, <kbd>F8</kbd> resume.</p>
+<p>These keys work too: <kbd>F5</kbd> start, <span class="keyseq"><kbd>Shift</kbd>+<kbd>F5</kbd></span> stop, <kbd>F6</kbd> pause, <kbd>F7</kbd> step, <kbd>F8</kbd> resume.</p>
 </div>
 <div class="paragraph">
 <p>Some rules help to understand what a VM does:</p>
@@ -1346,7 +1544,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <p>Something has to send the first value: constants and most controls send theirs at the start, a control sends again when it is changed, and a timer or clock sends at intervals.</p>
 </li>
 <li>
-<p>A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element <code>Delay</code> from the group Counter and Time Fuctions into every loop, as in the <a href="#TankTutorial">tank tutorial</a>.</p>
+<p>A wire which leads back to an earlier element forms a loop. Without a pause the values run in this loop as fast as the computer can. Put the element <code>Delay</code> from the group Counter and Time Functions into every loop, as in the <a href="#TankTutorial">tank tutorial</a>.</p>
 </li>
 <li>
 <p>The program is not a real-time system. The time between two values depends on the computer and on the size of the circuit.</p>
@@ -1360,7 +1558,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <dl>
 <dt class="hdlist1">Debug mode</dt>
 <dd>
-<p>Start the VM with the debug button of the toolbar. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.</p>
+<p>Start the VM with the debug button of the toolbar, to the left of the field <code>Debug Delay [ms]</code>. The program highlights each wire while it carries a value. The delay per value can be set from 0 to 5000 ms. Pause the VM to go on in single steps. Clocks do not advance while you step.</p>
 </dd>
 <dt class="hdlist1">Test points</dt>
 <dd>
@@ -1411,18 +1609,6 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.2.3-macos-arm64
 <div class="paragraph">
 <p>You can also build a sub-VM by hand: create a VM, place <code>Input-pin</code> and <code>Output-Pin</code> elements from the group Pins, and set their data type and caption. The pins appear on the block from top to bottom in the same order. Then place the block in the main VM: the front element <code>Embedded VM Component</code> in the group Version 2.0, which shows the Front Panel of the sub-VM inside the other one, or the circuit element <code>Sub-VM Element</code> in the group Extras. Both ask for the file, relative to the folder of the main VM.</p>
 </div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer version.
-</td>
-</tr>
-</table>
-</div>
 <div class="paragraph">
 <p>A sub-VM starts together with the main VM and keeps its state. It reacts to its inputs like any other element.</p>
 </div>
@@ -1447,10 +1633,10 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <p>The decision has two exits, one for true and one for false.</p>
 </li>
 <li>
-<p><code>For / Next Loop</code> and <code>Next</code> enclose a loop, and so do <code>While Loop</code> and <code>Wend</code>. The condition of a While loop is checked at <code>Wend</code>, so the loop always runs at least once. <code>Next</code> can not be placed in version 3.12.2.3, so use <code>While Loop</code> and <code>Wend</code> there.</p>
+<p><code>For / Next Loop</code> and <code>Next</code> enclose a loop, and so do <code>While Loop</code> and <code>Wend</code>. The condition of a While loop is checked at <code>Wend</code>, so the loop always runs at least once. (In version 3.12.2.3 and earlier, <code>Next</code> could not be placed; use <code>While Loop</code> and <code>Wend</code> there.)</p>
 </li>
 <li>
-<p>Getter and setter connect variables with the rest of the circuit. In version 3.12.2.3, use the flow chart element <code>Setter</code> and not <code>SetterJV</code>, which keeps sending the same value to itself.</p>
+<p>Getter and setter connect variables with the rest of the circuit. (In version 3.12.2.3 and earlier, use the flow chart element <code>Setter</code> instead of <code>SetterJV</code>.)</p>
 </li>
 </ul>
 </div>
@@ -1483,7 +1669,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-powershell" data-lang="powershell">.\MyLibreLab-3.12.2.3-windows-x64.exe elements "C:\path\to\project"</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">.\MyLibreLab-3.12.3.0-windows-x64.exe elements "C:\path\to\project"</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1499,7 +1685,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <h2 id="ElementLibrary"><a class="anchor" href="#ElementLibrary"></a><a class="link" href="#ElementLibrary">Element Library</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Elements are the building blocks of a VM. The palette above the editor shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its captions, so you can find an element by its name.</p>
+<p>Elements are the building blocks of a VM. The palette is on the left side of the window, on the tab <strong>Elements</strong>, and shows the elements of the active panel: circuit elements for the Circuit Panel, front elements for the Front Panel. The tables below follow the groups of the palette and use its names. The quickest way to an element is the search, see <a href="#FindElements">Finding Elements</a>.</p>
 </div>
 <div class="paragraph">
 <p>Three things to know before you search the palette:</p>
@@ -1507,13 +1693,13 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <div class="ulist">
 <ul>
 <li>
-<p>Point at a button to see its caption. The button left of the path in the palette switches the captions on permanently.</p>
+<p>The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations, and older ones are often marked with <code>(old)</code>. A few elements in a group still have the same name. If a tutorial says "the first with this name", it means the order in the group.</p>
 </li>
 <li>
-<p>The palette contains about 700 entries, but not 700 different functions. Many elements exist in several generations. Elements whose names end in <code>JV</code> are newer than the ones without it.</p>
+<p>An element which you placed in an older version keeps its caption. In an older VM you can therefore see <code>Gruppierer1</code> where the palette says <code>Group</code>. The caption of a new element can also differ from its name in the palette, for example <code>Led_JV1</code> for a <code>Led</code>.</p>
 </li>
 <li>
-<p>The program is in English, but the captions of some elements are not. A few are German or Spanish, and some elements in the user-defined groups have no caption at all.</p>
+<p>Versions 3.12.2.3 and earlier show other names for some elements. The section <a href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a> lists the ones which are used in the tutorials.</p>
 </li>
 </ul>
 </div>
@@ -1561,7 +1747,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Automation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code> and <code>Fuzzy Control</code>, a controller whose rules are written in the Fuzzy Control Language (FCL)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Controller</code> and <code>Fuzzy Control</code>, a controller whose rules are written in the Fuzzy Control Language (FCL)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Counter and Time Functions</p></td>
@@ -1596,12 +1782,12 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <td class="tableblock halign-left valign-top"><p class="tableblock">Color constants and conversion, playing sounds, labels and shapes</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Physics (<code>Physik</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Damped oscillation, uniformly accelerated motion, vertical and oblique throw</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Physics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Damped oscillation, free fall, uniformly accelerated motion, vertical throw, projectile motion</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Group-Element</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Combine several values into one wire and split it again</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code> combines several values into one wire, <code>Ungroup</code> splits it again</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Pins</p></td>
@@ -1620,13 +1806,13 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <td class="tableblock halign-left valign-top"><p class="tableblock">Blocks for AVR microcontroller programs. They are inherited from MyOpenLab and were not checked for this documentation.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">System_Control</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System Control</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Run a command of the operating system, close the application</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>At the end of the circuit palette there are also a splitter, a node and a test point, which are not in a group.</p>
+<p>The circuit palette also contains a few elements which are not in a group, among them a splitter, a node and a test point.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1664,7 +1850,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <td class="tableblock halign-left valign-top"><p class="tableblock">Oscilloscope for X/Y data, X/Y graph for two arrays, time graph for values that arrive one after the other, data logger</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Automation JV</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Industrial buttons, tanks, pipes, valves, motor, conveyor belt, pneumatic cylinder, sensors, and the two HMI panels which are used in the <a href="#HMITutorials">HMI tutorials</a></p></td>
 </tr>
 <tr>
@@ -1684,16 +1870,16 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <td class="tableblock halign-left valign-top"><p class="tableblock">Older versions of the elements above, kept so that old projects open. <code>Version 2.0</code> also contains the <code>Embedded VM Component</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">User defined Elements, jmr-fe-package01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User defined Elements, JMR-FE-01</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Contributed elements, and the place for your own ones</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect2">
-<h3 id="ElementsRelease"><a class="anchor" href="#ElementsRelease"></a><a class="link" href="#ElementsRelease">Elements Missing in 3.12.2.3</a></h3>
+<h3 id="ElementsRelease"><a class="anchor" href="#ElementsRelease"></a><a class="link" href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a></h3>
 <div class="paragraph">
-<p>Some elements do not work in version 3.12.2.3, because they were not compiled correctly when the program was built, or because the program can not load them. They need a version newer than 3.12.2.3, or a <a href="#BuildingFromSource">build from source</a>.</p>
+<p>The elements below did not work in version 3.12.2.3 because they were not compiled or loaded properly. They are fixed in version 3.12.3.0. The table uses the names shown in 3.12.2.3.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1705,7 +1891,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <tr>
 <th class="tableblock halign-left valign-top">Panel</th>
 <th class="tableblock halign-left valign-top">Elements missing in 3.12.2.3</th>
-<th class="tableblock halign-left valign-top">Use instead</th>
+<th class="tableblock halign-left valign-top">Use instead in 3.12.2.3</th>
 </tr>
 </thead>
 <tbody>
@@ -1767,7 +1953,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Circuit, Physik</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>GedaempfteSchwingungAAA</code> (damped oscillation), <code>Perpendicular throw</code>, <code>MUA</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Build the equation from basic elements, as in <a href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build the equation from basic elements, as in <a href="#TankTutorial">Tank Level Control: Simulation with a PID Controller</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Front, jmr-fe-package01 and user-defined elements</p></td>
@@ -1831,7 +2017,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span>, enter the name <code>first_vm</code> and select a location. Keep the main VM selected and confirm with <b class="button">OK</b>.</p>
 </li>
 <li>
-<p>Open the new project in the project tree on the left and double-click <code>Main.vlogic</code>.</p>
+<p>The main VM <code>Main.vlogic</code> opens itself, with the empty <strong>Circuit Panel</strong> in front.</p>
 </li>
 </ol>
 </div>
@@ -1841,10 +2027,10 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Switch to <strong>Front Panel</strong> and click an empty place of the panel. In the property editor set <code>Width</code> to <code>400</code>, <code>Height</code> to <code>260</code> and <code>Title</code> to <code>First VM</code>. Confirm each value with <kbd>Enter</kbd>.</p>
+<p>Switch to <strong>Front Panel</strong> and click an empty place of the panel. In the property editor on the right set <code>Width</code> to <code>400</code>, <code>Height</code> to <code>260</code> and <code>Title</code> to <code>First VM</code>. A value is taken over with <kbd>Enter</kbd> or when you leave the field.</p>
 </li>
 <li>
-<p>Place these elements. To place an element, open its group in the palette, click the element and then click the position in the panel.</p>
+<p>Place these elements. To place an element, open its group in the palette on the left, click the element and then click the position in the panel. You can also type the name into the search field above the groups.</p>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -1861,17 +2047,17 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first of the two elements with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Celsius</code>, <code>Show Caption</code>: on</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display JV (INT-DBL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display (INT-DBL)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Fahrenheit</code>, <code>Show Caption</code>: on</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Led</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Warm</code>, <code>Show Caption</code>: on, <code>Width</code> and <code>Height</code>: <code>40</code></p></td>
 </tr>
 </tbody>
@@ -1921,7 +2107,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code>, <code>Addition</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Multiply</code>, <code>Addition</code></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -1948,10 +2134,10 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <p>from the knob to the <code>Splitter</code>,</p>
 </li>
 <li>
-<p>from the first output of the <code>Splitter</code> and from <code>1.8</code> to <code>multiply</code>,</p>
+<p>from the first output of the <code>Splitter</code> and from <code>1.8</code> to <code>Multiply</code>,</p>
 </li>
 <li>
-<p>from <code>multiply</code> and from <code>32</code> to <code>Addition</code>, and from there to the display,</p>
+<p>from <code>Multiply</code> and from <code>32</code> to <code>Addition</code>, and from there to the display,</p>
 </li>
 <li>
 <p>from the second output of the <code>Splitter</code> to the upper input of <code>isBiggerOrEqual</code>, from <code>30</code> to its lower input, and from its output to the upper input of the lamp.</p>
@@ -1967,7 +2153,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 </div>
 </div>
 <div class="paragraph">
-<p>The colors show the data types: the numbers are doubles and light orange, the result of the comparison is boolean and green.</p>
+<p>The colors show the data types: the numbers are doubles and orange, the result of the comparison is boolean and green.</p>
 </div>
 </div>
 <div class="sect4">
@@ -1978,13 +2164,13 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <p>Save the VM with the disk button of the toolbar.</p>
 </li>
 <li>
-<p>Choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start VM</b></span>. The Front Panel opens in a window of its own.</p>
+<p>Click <b class="button">Run</b> in the toolbar or choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Start VM</b></span>. The Front Panel opens in a window of its own.</p>
 </li>
 <li>
 <p>Turn the knob with the mouse. At 0 °C the display shows 32.00. The lamp is off below 30 °C and lights up above.</p>
 </li>
 <li>
-<p>Stop the VM with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop VM</b></span> or close its window.</p>
+<p>Stop the VM with <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Stop VM</b></span> or close its window. The status bar at the bottom shows whether the VM is running.</p>
 </li>
 </ol>
 </div>
@@ -1992,7 +2178,7 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <div class="sect4">
 <h5 id="_watch_the_values"><a class="anchor" href="#_watch_the_values"></a><a class="link" href="#_watch_the_values">Watch the Values</a></h5>
 <div class="paragraph">
-<p>Start the VM again with the debug button of the toolbar, next to the start button, and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field <code>Debug Delay [ms]</code> at the top right sets how long each step takes.</p>
+<p>Start the VM again with the debug button of the toolbar and look at the Circuit Panel while you turn the knob. The program shows how the value moves from element to element. The field <code>Debug Delay [ms]</code> next to the debug button sets how long each step takes.</p>
 </div>
 <div class="paragraph">
 <p>This is the most important rule of MyLibreLab: <strong>an element runs whenever one of its inputs gets a value.</strong> There is no loop in this circuit, and it needs none. The knob sends a value, and everything behind it is calculated again.
@@ -2011,14 +2197,14 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 </div>
 </div>
 <div class="paragraph">
-<p>The finished project is in <code>Tutorials/ex005_signal_fft</code>. If you have not used MyLibreLab before, start with <a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a>.</p>
+<p>The finished project is in <code>Tutorials/ex005_signal_fft</code>. Some of its elements still have older captions, for example <code>FrequencyGenerator_JV1</code> and <code>Gruppierer1</code>. If you have not used MyLibreLab before, start with <a href="#FirstVM">Your First VM: Celsius to Fahrenheit</a>.</p>
 </div>
 <div class="sect4">
 <h5 id="_build_the_front_panel_2"><a class="anchor" href="#_build_the_front_panel_2"></a><a class="link" href="#_build_the_front_panel_2">Build the Front Panel</a></h5>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Create a project and open its main VM. Set the <code>Width</code> of the Front Panel to <code>760</code>, the <code>Height</code> to <code>560</code> and the <code>Title</code> to <code>Signal and spectrum</code>.</p>
+<p>Create a project. Its main VM opens itself. Set the <code>Width</code> of the Front Panel to <code>760</code>, the <code>Height</code> to <code>560</code> and the <code>Title</code> to <code>Signal and spectrum</code>.</p>
 </li>
 <li>
 <p>Place these elements:</p>
@@ -2038,12 +2224,12 @@ The <code>Sub-VM Element</code> is missing in version 3.12.2.3 and needs a newer
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Frequency</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>5</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Amplitude</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>50</code></p></td>
 </tr>
 <tr>
@@ -2102,7 +2288,7 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analog Elements</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FrequencyGenerator (sine)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Generates the signal</p></td>
 </tr>
 <tr>
@@ -2117,12 +2303,12 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analog Elements</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT (Fast Fourier Transformation)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT (Fast Fourier Transform)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Calculates the spectrum</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Group-Element</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Gruppierer</code>, four times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code>, four times</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Puts values into a group</p></td>
 </tr>
 </tbody>
@@ -2160,19 +2346,19 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, first output</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Gruppierer</code>, then <code>Values (X,Y)</code> of the upper graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Group</code>, then <code>Values (X,Y)</code> of the upper graph</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, second output</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT</code>, then the second <code>Gruppierer</code>, then <code>Values (X,Y)</code> of the lower graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFT</code>, then the second <code>Group</code>, then <code>Values (X,Y)</code> of the lower graph</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Third <code>Gruppierer</code>, then <code>Rendertype</code> of the upper graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Third <code>Group</code>, then <code>Rendertype</code> of the upper graph</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>9</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Fourth <code>Gruppierer</code>, then <code>Rendertype</code> of the lower graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fourth <code>Group</code>, then <code>Rendertype</code> of the lower graph</p></td>
 </tr>
 </tbody>
 </table>
@@ -2185,13 +2371,13 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </div>
 </div>
 <div class="paragraph">
-<p>To find a pin, select the element. The area on the right side of the window shows it with the names of its pins.</p>
+<p>To find a pin, select the element. The area at the bottom right of the window shows it with the names of its pins.</p>
 </div>
 </div>
 <div class="sect4">
 <h5 id="_why_the_groups"><a class="anchor" href="#_why_the_groups"></a><a class="link" href="#_why_the_groups">Why the Groups?</a></h5>
 <div class="paragraph">
-<p>The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what <code>Gruppierer</code> (German for "grouper") is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.</p>
+<p>The generator sends a group with two arrays: the times and the values. This is one curve. A graph can show several curves, so it expects a group of curves, even if there is only one. This is what <code>Group</code> is for. Its second input stays free. If you connect the generator directly to the graph, the VM starts but the graph stays empty.</p>
 </div>
 <div class="paragraph">
 <p>The same is true for <code>Rendertype</code>: a group with one number for each curve. <code>0</code> draws points, <code>1</code> to <code>4</code> lines and <code>8</code> to <code>10</code> bars, each from thin to thick.</p>
@@ -2243,9 +2429,9 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </div>
 </div>
 <div class="sect3">
-<h4 id="TankTutorial"><a class="anchor" href="#TankTutorial"></a><a class="link" href="#TankTutorial">Tank Level Control: Simulation with a PID Regulator</a></h4>
+<h4 id="TankTutorial"><a class="anchor" href="#TankTutorial"></a><a class="link" href="#TankTutorial">Tank Level Control: Simulation with a PID Controller</a></h4>
 <div class="paragraph">
-<p>A pump fills a tank, and water leaves it through a drain. A regulator controls the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID regulator behaves.</p>
+<p>A pump fills a tank, and water leaves it through a drain. A controller drives the pump so that the level reaches the setpoint. Tank and pump are simulated, so you need no hardware. You learn how to build a feedback loop and how a PID controller behaves.</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
@@ -2274,7 +2460,7 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Create a project and open its main VM. Set the <code>Width</code> of the Front Panel to <code>860</code>, the <code>Height</code> to <code>430</code> and the <code>Title</code> to <code>Tank level control</code>.</p>
+<p>Create a project. Its main VM opens itself. Set the <code>Width</code> of the Front Panel to <code>860</code>, the <code>Height</code> to <code>430</code> and the <code>Title</code> to <code>Tank level control</code>.</p>
 </li>
 <li>
 <p>Place these elements:</p>
@@ -2294,22 +2480,22 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Setpoint</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>50</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Drain</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>30</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Automation JV, Tanks JV</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tank_JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automation, Tanks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tank</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Level</code>, <code>Show Caption</code>: on, <code>Height</code>: <code>320</code>, <code>Init Value</code>: <code>0</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Graphs</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Time Graph X JV</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Time Graph X</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>440</code>, <code>Height</code>: <code>370</code>, <code>X-Axis Text</code>: <code>Samples</code>, <code>Y-Axis Autozoom</code>: off, <code>Y-Axis Min</code>: <code>0</code>, <code>Y-Axis Max</code>: <code>100</code>, <code>Y-Axis Text</code>: <code>Level [%]</code></p></td>
 </tr>
 </tbody>
@@ -2345,12 +2531,12 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>subtract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Subtract</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Setpoint − level: the error</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Automation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Controller</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Calculates the pump from the error</p></td>
 </tr>
 <tr>
@@ -2360,11 +2546,11 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numerics</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>subtract</code>, <code>multiply</code>, <code>Constant (dbl)</code> with the value <code>0.01</code>, <code>Addition</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Subtract</code>, <code>Multiply</code>, <code>Constant (dbl)</code> with the value <code>0.01</code>, <code>Addition</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The model of the tank</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Counter and Time Fuctions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Counter and Time Functions</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delay</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Holds the level until the next step. Set <code>Delay [Ticks]</code> to <code>50</code>.</p></td>
 </tr>
@@ -2400,30 +2586,30 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Setpoint knob</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code>, upper input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Subtract</code>, upper input</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code>, <code>e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Subtract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Controller</code>, <code>e</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.1</code>, <code>2</code>, <code>0</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code>, <code>Ta</code>, <code>Kp</code>, <code>Ki</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Controller</code>, <code>Ta</code>, <code>Kp</code>, <code>Ki</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Regulator</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code>, upper input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PID Controller</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>Subtract</code>, upper input</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Drain knob</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code>, lower input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>Subtract</code>, lower input</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>subtract</code> and <code>0.01</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Second <code>Subtract</code> and <code>0.01</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Multiply</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>multiply</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Multiply</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Addition</code>, upper input</p></td>
 </tr>
 <tr>
@@ -2444,7 +2630,7 @@ Without a color on its pin <code>Colors</code>, <code>Oscilloscope 3.0</code> dr
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, third output</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>subtract</code>, lower input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First <code>Subtract</code>, lower input</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Splitter</code>, fourth output</p></td>
@@ -2504,7 +2690,7 @@ A tick is one pass of the program through its internal loop, not a fixed time. O
 </div>
 </div>
 <div class="paragraph">
-<p>This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional regulator only delivers something if there is an error: pump = <code>Kp</code> · error. With <code>Kp</code> = 2 the error has to be 15 %. In general the error which remains is drain / <code>Kp</code>.</p>
+<p>This is no mistake. The pump has to deliver 30 % all the time to replace the water which leaves through the drain. A proportional controller only delivers something if there is an error: pump = <code>Kp</code> · error. With <code>Kp</code> = 2 the error has to be 15 %. In general the error which remains is drain / <code>Kp</code>.</p>
 </div>
 <div class="paragraph">
 <p>Turn the <code>Drain</code> knob to 0. The error disappears.</p>
@@ -2518,7 +2704,7 @@ A tick is one pass of the program through its internal loop, not a fixed time. O
 <p>Stop the VM. Set the constant at <code>Ki</code> to <code>0.2</code>.</p>
 </li>
 <li>
-<p>Set the property <code>Buffer</code> of the graph to <code>1000</code>, so it shows about 50 s.</p>
+<p>Select the block of the graph on the Circuit Panel and set its property <code>Buffer</code> to <code>1000</code>, so it shows about 50 s.</p>
 </li>
 <li>
 <p>Start the VM again.</p>
@@ -2534,7 +2720,7 @@ A tick is one pass of the program through its internal loop, not a fixed time. O
 <div class="ulist">
 <ul>
 <li>
-<p>Turn <code>Drain</code> while the VM is running, and see how the regulator reacts.</p>
+<p>Turn <code>Drain</code> while the VM is running, and see how the controller reacts.</p>
 </li>
 <li>
 <p>Set <code>Ki</code> to <code>1</code>. The level swings several times before it settles.</p>
@@ -2551,7 +2737,7 @@ A tick is one pass of the program through its internal loop, not a fixed time. O
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Real pumps and valves have limits. The element <code>PID Regulator</code> does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
+Real pumps and valves have limits. The element <code>PID Controller</code> does not know them: its output is not limited, and its integral part keeps growing while a real actuator is already at its limit. A VM for a real process has to take care of this. MyLibreLab is also no real-time system. Do not use it where a late or missing value can hurt somebody or damage something.
 :imagesdir:
 </td>
 </tr>
@@ -2575,7 +2761,7 @@ Real pumps and valves have limits. The element <code>PID Regulator</code> does n
 <div class="sect4">
 <h5 id="_define_the_variables"><a class="anchor" href="#_define_the_variables"></a><a class="link" href="#_define_the_variables">Define the Variables</a></h5>
 <div class="paragraph">
-<p>Create a project and open its main VM. Then choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Define variables</b></span> and add three variables:</p>
+<p>Create a project. Its main VM opens itself. Then choose <span class="menuseq"><b class="menu">VM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Define variables</b></span> and add three variables:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -2618,17 +2804,17 @@ Real pumps and valves have limits. The element <code>PID Regulator</code> does n
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code>, the first with this name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Numeric Control</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>n</code>, <code>Show Caption</code>: on, <code>Init-Value</code>: <code>10</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Boolean</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Button</code>, the first with this name</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>120</code>, <code>Height</code>: <code>40</code>. The button has two properties with the name <code>Caption</code>. Set the second one, below <code>Font</code>, to <code>Calculate</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Button</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Width</code>: <code>120</code>, <code>Height</code>: <code>40</code>. The button has two properties with the name <code>Caption</code>. Set the second one, in the group <strong>Settings</strong>, to <code>Calculate</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Numeric</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display JV (INT-DBL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Display (INT-DBL)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Caption</code>: <code>Sum</code>, <code>Show Caption</code>: on</p></td>
 </tr>
 </tbody>
@@ -2721,7 +2907,7 @@ Real pumps and valves have limits. The element <code>PID Regulator</code> does n
 <div class="ulist">
 <ul>
 <li>
-<p>A dashed light green wire carries no value. It says which element is next.</p>
+<p>A dashed green wire carries no value. It says which element is next.</p>
 </li>
 <li>
 <p>The conditions and calculations are written in JavaScript. <code>&lt;=</code>, <code>==</code>, <code>&amp;&amp;</code> and <code>Math.sqrt(i)</code> work as usual, and a semicolon separates several statements.</p>
@@ -2744,7 +2930,7 @@ Real pumps and valves have limits. The element <code>PID Regulator</code> does n
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-There is also an element <code>SetterJV</code>, which writes a variable without a flow chart. Do not use it in version 3.12.2.3: after the first value it sends this value to itself without end, which slows down the VM and makes it miss mouse clicks. This is fixed in newer versions.
+There is also an element <code>SetterJV</code>, which writes a variable without a flow chart. Do not use it in version 3.12.2.3 or earlier (it kept sending its value to itself); this is fixed in version 3.12.3.0.
 :imagesdir:
 </td>
 </tr>
@@ -2825,7 +3011,7 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 <div class="sect4">
 <h5 id="_creating_the_mylibrelab_project"><a class="anchor" href="#_creating_the_mylibrelab_project"></a><a class="link" href="#_creating_the_mylibrelab_project">Creating the MyLibreLab Project</a></h5>
 <div class="paragraph">
-<p>Launch MyLibreLab and create a new project from the toolbar or menu bar (<span class="keyseq"><kbd>Alt⌥</kbd>+<kbd>a</kbd></span>):</p>
+<p>Launch MyLibreLab and create a new project from the start page, the toolbar or the menu bar (<span class="keyseq"><kbd>Alt⌥</kbd>+<kbd>a</kbd></span>):</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
@@ -2833,7 +3019,7 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </div>
 </div>
 <div class="paragraph">
-<p>Specify the <code>Project Name</code>, <code>Project Location</code>, and name of the <code>Main VM</code>, then click <code>OK</code>:</p>
+<p>Specify the <code>Project Name</code>, <code>Project Location</code>, and name of the <code>Main VM</code>, then click <code>OK</code>. The main VM opens itself:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
@@ -2841,19 +3027,19 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </div>
 </div>
 <div class="paragraph">
-<p>In the Circuit Panel palette, select <code>Interfaces</code>:</p>
+<p>In the palette on the left, on the tab <code>Elements</code>, select the group <code>Interfaces</code>:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
-<img src="Tutorials/ex001/pics/ex001_pic009.png" alt="ex001 pic009" width="70%">
+<img src="Tutorials/ex001/pics/ex001_pic009.png" alt="ex001 pic009" width="30%">
 </div>
 </div>
 <div class="paragraph">
-<p>Select <code>Arduino Standard Firmata Interface &#8230;&#8203;</code>:</p>
+<p>Select <code>Arduino Standard Firmata IO Interface v1.2</code>:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
-<img src="Tutorials/ex001/pics/ex001_pic010.png" alt="ex001 pic010" width="70%">
+<img src="Tutorials/ex001/pics/ex001_pic010.png" alt="ex001 pic010" width="30%">
 </div>
 </div>
 <div class="paragraph">
@@ -2865,11 +3051,11 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </div>
 </div>
 <div class="paragraph">
-<p>With the Firmata block selected, open the <code>Property-Editor</code> panel and choose the right serial / <code>COM Port</code>:</p>
+<p>With the Firmata block selected, choose the right serial / <code>COM Port</code> in the properties on the right:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
-<img src="Tutorials/ex001/pics/ex001_pic012.png" alt="ex001 pic012" width="70%">
+<img src="Tutorials/ex001/pics/ex001_pic012.png" alt="ex001 pic012" width="30%">
 </div>
 </div>
 <div class="paragraph">
@@ -2885,7 +3071,7 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </div>
 <div class="imageblock text-center">
 <div class="content">
-<img src="Tutorials/ex001/pics/ex001_pic014.png" alt="ex001 pic014" width="70%">
+<img src="Tutorials/ex001/pics/ex001_pic014.png" alt="ex001 pic014" width="30%">
 </div>
 </div>
 <div class="admonitionblock note">
@@ -2896,14 +3082,14 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </td>
 <td class="content">
 <div class="paragraph">
-<p><code>Tilt button</code> and <code>LED Red</code> do not work in MyLibreLab 3.12.2.3. They need a newer version, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>. In 3.12.2.3 use the elements <code>Button</code> and <code>Led_JV</code> from the same group instead. Their first pin has the same data type. Activate the property <code>Switch</code> of the button if it has to stay pressed.</p>
+<p>In version 3.12.2.3 and earlier, <code>Tilt button</code> and <code>LED Red</code> did not work (see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>); use <code>Button</code> (with property <code>Switch</code> enabled) and <code>Led_JV</code> there. Starting with version 3.12.3.0, both work directly.</p>
 </div>
 </td>
 </tr>
 </table>
 </div>
 <div class="paragraph">
-<p>Place a <code>Tilt button</code> and <code>LED red</code> on the <code>Front Panel</code>:</p>
+<p>Place a <code>Tilt button</code> and <code>LED Red</code> on the <code>Front Panel</code>:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
@@ -2915,11 +3101,11 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </div>
 <div class="imageblock text-center">
 <div class="content">
-<img src="Tutorials/ex001/pics/ex001_pic016.png" alt="ex001 pic016" width="70%">
+<img src="Tutorials/ex001/pics/ex001_pic016.png" alt="ex001 pic016" width="45%">
 </div>
 </div>
 <div class="paragraph">
-<p>Then run the VM:</p>
+<p>Then run the VM. The recording was made with an older version, so its window looks different:</p>
 </div>
 <div class="imageblock text-center">
 <div class="content">
@@ -3028,7 +3214,7 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 <div class="sect4">
 <h5 id="_step_2_open_the_chc_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
-<p>Download and launch MyLibreLab v3.12.2.3 (or later), then open the ready-to-run project included in this repository:</p>
+<p>Download and launch MyLibreLab v3.12.3.0 (or later), then open the ready-to-run project included in this repository:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -3206,7 +3392,7 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 <div class="sect4">
 <h5 id="_step_2_open_the_cha_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
-<p>Download and launch MyLibreLab v3.12.2.3 (or later) and open:</p>
+<p>Download and launch MyLibreLab v3.12.3.0 (or later) and open:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -3368,15 +3554,15 @@ cd MyLibreLab
 </dd>
 <dt class="hdlist1">An element is missing or a VM does not open completely. What can I do?</dt>
 <dd>
-<p>See <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>. Some elements do not work in version 3.12.2.3 and need a newer one.</p>
+<p>Update to version 3.12.3.0 or later. Some elements did not work in version 3.12.2.3 and earlier; see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>.</p>
 </dd>
 <dt class="hdlist1">Why is MyLibreLab English-only?</dt>
 <dd>
-<p>Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Some element captions and menu entries are still German or Spanish.</p>
+<p>Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Starting with version 3.12.3.0, the names in the palette are English as well. Some pin names, icons and names of folders are still German or Spanish.</p>
 </dd>
 <dt class="hdlist1">Are legacy MyOpenLab projects and hardware boards still supported?</dt>
 <dd>
-<p>Existing <code>.vlogic</code> / <code>.myopenlab</code> projects can be opened. The drivers <code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, <code>modusbus.CompuLab</code>, <code>MyOpenLab.RS232</code> and <code>MyOpenLab.RS232_JSSC</code> are included. The elements for the K8047, K8055 and CompuLAB-USB boards are missing in 3.12.2.3 and need a newer version, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3</a>.</p>
+<p>Existing <code>.vlogic</code> / <code>.myopenlab</code> projects can be opened. The drivers <code>Velleman.K8047</code>, <code>Velleman.K8055_v1.1</code>, <code>modusbus.CompuLab</code>, <code>MyOpenLab.RS232</code> and <code>MyOpenLab.RS232_JSSC</code> are included, together with the elements for the K8047, K8055 and CompuLAB-USB boards (which were missing in 3.12.2.3, see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>).</p>
 </dd>
 </dl>
 </div>
@@ -3406,7 +3592,7 @@ cd MyLibreLab
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-22 19:27:28 UTC
+Last updated 2026-12-26 23:42:09 UTC
 </div>
 </div>
 </body>
