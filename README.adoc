@@ -6,7 +6,7 @@ Foad Sojoodi Farimani <f.s.farimani@gmail.com>
 :sectlinks:
 :icons: font
 :experimental:
-:mylibrelab-version: 4.0.0.0
+:mylibrelab-version: 5.0.0.0
 :releases-url: https://github.com/MyLibreLab/MyLibreLab/releases
 
 == Overview
@@ -33,10 +33,10 @@ MyLibreLab is licensed under the GPL, runs on Windows, Linux and macOS, needs no
 | Front panels for Arduino boards (Firmata) and other devices with a serial port
 
 | Control
-| PID controller, timers, comparisons and logic for simulated processes and for slow processes without real-time requirements
+| PID controllers with Ziegler-Nichols and Cohen-Coon auto-tuning, continuous transfer-function Bode and step response, RK4/RK45 ODE solvers, and fuzzy control
 
 | Simulation
-| Signal generators, IIR/FIR digital filters, Welch PSD, FFT, curve fitting, a math parser, Javascript, physics elements, digital circuits
+| Signal generators, IIR/FIR digital filters, Welch PSD, FFT, curve fitting, dense linear algebra, numerical optimization, native Python 3 co-execution (`Python Node`), Javascript, physics elements, and digital circuits
 
 | HMI
 | Operator panels with tanks, valves, industrial buttons and gauges
@@ -163,6 +163,8 @@ Built-in CLI flags:
 * `--verify` -- Verify the embedded payload SHA-256 and required runtime/JAR/element/driver entries without starting the GUI.
 * `--extract-only` -- Extract the embedded bundle to the cache directory and print its path.
 * `--convert <input> <output>` -- Losslessly convert between binary `.vlogic` files and Git-diffable `.vlogic.json` files.
+* `--analyze <file> [--json]` -- Run the static Diagram Analyzer (broken wires, undelayed feedback cycles, disconnected nodes, deprecated elements, fan-out) as a headless CI gate.
+* `--test <suite.json> [--junit <report.xml>]` -- Execute automated headless VM structural and lossless round-trip test suites with JUnit XML output.
 
 include::chapters/coming-from-labview.adoc[]
 
