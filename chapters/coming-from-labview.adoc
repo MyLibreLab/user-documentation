@@ -158,7 +158,11 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 
 | Graphs, gauges, tables, LEDs
 | Supported
-| Includes the dual-cursor Scientific Plotter (`C1`/`C2` with `dX`, `dY`, `1/dX` readout and CSV/TDMS/PNG export) plus the full <<ElementLibrary,element library>>.
+| Drag-and-drop Front-Panel `Scientific Waveform Graph` and `Scientific Spectrum Analyzer` (`FrontElements/2Graph/`) embedding the dual-cursor Scientific Plotter (`C1`/`C2` with `dX`, `dY`, `1/dX`, numeric ticks, trace legend, Log-Y toggle, CSV/TDMS/PNG export) plus the full <<ElementLibrary,element library>>.
+
+| Visual control-flow structures
+| Supported
+| Drag-and-drop `For Loop` (auto-indexing + shift register), `While Loop` (stop terminal + shift register), and `Case Structure` (Boolean/Integer/`VSError` routing) under `CircuitElements/Structures/`.
 
 | Custom functions and Python
 | Supported
@@ -174,7 +178,11 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 
 | Debugging, profiling and static analysis
 | Supported
-| Live wire breakpoints (kbd:[F9]) with conditional triggers, live inline wire probes, live Performance Profiler (per-element latency, CPU share %, wire throughput, CSV export), static Diagram Analyzer (Tarjan cycle detection, broken wires, CLI `--analyze`), and automated CI test runner (`--test` with JUnit XML).
+| Live wire breakpoints (kbd:[F9]) with conditional triggers, `Live Wire Probe Watch` with 10 Hz values, min/max stats, ASCII sparklines, and red `VSError` highlighting, live Performance Profiler (per-element latency, CPU share %, wire throughput, CSV export), static Diagram Analyzer (Tarjan cycle detection, broken wires, CLI `--analyze`), automated CI test runner (`--test` with JUnit XML), and reproducible DSP/runtime benchmarks (`--benchmark --json`).
+
+| Web front panels & automation (MCP)
+| Supported
+| Built-in zero-license `Live Web Front-Panel Server` (`Window > Serve Front Panel on Web...`, CLI `--web-panel <diagram> --port N`) serving a browser dashboard, live REST telemetry API, control updates, and scientific PNG plots, plus a first-party JSON-RPC 2.0 / MCP stdio scripting bridge (`--mcp`).
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control and simulation]
 | Supported
@@ -190,15 +198,15 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 
 | Files and databases
 | Supported
-| NI TDMS v2.0 read, write, and multi-segment append (interoperable with LabVIEW, DIAdem, and Python `npTDMS`), standard JDBC/SQLite time-series measurement logging, plus CSV and text files.
+| Drag-and-drop `Storage & Logging` blocks (`NI TDMS v2.0 Writer`, `NI TDMS v2.0 Reader`, `SQL Data Logger`) interoperable with LabVIEW, DIAdem, and Python `npTDMS`, plus JDBC/SQLite, CSV, and text files.
 
-| Network
+| Network and industrial protocols
 | Supported
-| HTTP/HTTPS REST client (`GET`, `POST`, `PUT`, `DELETE`), MQTT v3.1.1 publish/subscribe, Modbus TCP, raw UDP channels, and inter-VM sockets.
+| HTTP/HTTPS REST client (`GET`, `POST`, `PUT`, `DELETE`), RFC 6455 WebSocket, MQTT v3.1.1 publish/subscribe, Modbus TCP, CAN 2.0A/B (SocketCAN/SLCAN), OPC-UA NodeId/HEL framing, USBTMC bulk framing, raw UDP channels, and inter-VM sockets.
 
 | Projects and templates
 | Supported
-| Multi-VM projects, standalone distribution builder, and 1-click project templates (State Machine, Producer-Consumer DAQ Logger, SCPI Test Bench, and PID Control Loop) generating paired `.vlogic` and `.vlogic.json` files.
+| Multi-VM projects, 1-click GUI wizards (`File > New Project from Template...`, `File > Build Standalone Executable...`), and production templates (State Machine, Producer-Consumer DAQ Logger, SCPI Test Bench, and PID Control Loop) generating paired `.vlogic` and `.vlogic.json` files.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html[Stand-alone applications]
 | Supported
@@ -218,7 +226,7 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 
 | Comparing and merging program files
 | Supported
-| `File > Export as JSON`, `File > Import JSON Diagram`, and the CLI `--convert` flag provide lossless, Git-diffable `.vlogic.json` text serialization alongside legacy `.vlogic` files.
+| `File > Export as JSON`, `File > Import JSON Diagram`, CLI `--convert`, plus the interactive `Visual Block-Diagram Diff` viewer (`VM > Compare Diagrams (Diff)...`) and CLI `--diff <base> <target> [--json]` for semantic Git diffs across `.vlogic` and `.vlogic.json`.
 
 | Opening VIs
 | Missing
