@@ -10,11 +10,22 @@ from urllib.parse import unquote
 
 MIN_IMAGES = 40
 
+
+def read_declared_version() -> str:
+    readme = (Path(__file__).resolve().parent.parent / "README.adoc").read_text(encoding="utf-8")
+    match = re.search(r"^:mylibrelab-version:\s*(\S+)", readme, re.MULTILINE)
+    if not match:
+        raise RuntimeError("Missing :mylibrelab-version: attribute in README.adoc")
+    return match.group(1)
+
+
+VERSION = read_declared_version()
+
 REQUIRED = [
     "MyLibreLab User Documentation and Tutorials",
-    "MyLibreLab-3.12.3.0-windows-x64.exe",
-    "MyLibreLab-3.12.3.0-linux-x86_64",
-    "MyLibreLab-3.12.3.0-macos-arm64",
+    f"MyLibreLab-{VERSION}-windows-x64.exe",
+    f"MyLibreLab-{VERSION}-linux-x86_64",
+    f"MyLibreLab-{VERSION}-macos-arm64",
     "alternative to LabVIEW",
     "not affiliated",
     "CHC-102WR",
