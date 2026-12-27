@@ -152,41 +152,41 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 | Supported
 | The basic way of working in both programs
 
-| Numbers, strings, booleans, arrays, waveforms, errors, images
+| Numbers, strings, booleans, arrays, waveforms, errors, complex, clusters, enums, images
 | Supported
-| One- and two-dimensional arrays plus first-class `Waveform` (`t0`, `dt`, `Y[]`, attributes) and `Error` (`status`, `code`, `source`) wire types.
+| One- and two-dimensional arrays plus first-class `Waveform` (`t0`, `dt`, `Y[]`, attributes), `Error` (`status`, `code`, `source`), `Complex double` (`re + j*im`), named `Cluster` (`Bundle/Unbundle by Name`), and typed `Enum` wire types.
 
 | Graphs, gauges, tables, LEDs
 | Supported
-| See the <<ElementLibrary,element library>>
+| Includes the dual-cursor Scientific Plotter (`C1`/`C2` with `dX`, `dY`, `1/dX` readout and CSV/TDMS/PNG export) plus the full <<ElementLibrary,element library>>.
 
-| Custom functions
+| Custom functions and Python
 | Supported
-| Javascript inside a VM, or an element written in Java, for which the program creates a template and has a code editor
+| Persistent warm Python 3 co-execution (`Python Node` / `PythonBridge` for NumPy, SciPy, PyTorch), Javascript inside a VM, or custom Java elements compiled in-app.
 
-| Modern editor canvas
+| Modern editor canvas and UX
 | Supported
-| Smooth 25% to 400% zoom (kbd:[Ctrl+Wheel], kbd:[Ctrl+=]/kbd:[Ctrl+-]/kbd:[Ctrl+0]/kbd:[Ctrl+1]), middle-mouse pan, 6-way align and distribute, orthogonal wire cleanup (kbd:[Ctrl+Shift+U]), and O(1) incremental undo/redo.
+| Smooth 25% to 400% zoom (kbd:[Ctrl+Wheel], kbd:[Ctrl+=]/kbd:[Ctrl+-]/kbd:[Ctrl+0]/kbd:[Ctrl+1]), middle-mouse pan, 6-way align and distribute, orthogonal wire cleanup (kbd:[Ctrl+Shift+U]), O(1) incremental undo/redo, Command Palette (kbd:[Ctrl+Shift+P]), Navigation Minimap (kbd:[Ctrl+Shift+N]), live Context Help (kbd:[Ctrl+H]), and atomic auto-save recovery.
 
 | Sub-VMs
 | Partly
 | `Extras > Create SubVM` turns a part of a circuit into a sub-VM, or place a `Sub-VM Element` from the group Extras.
 
-| Debugging
+| Debugging, profiling and static analysis
 | Supported
-| Live wire breakpoints (kbd:[F9]) with optional conditional expressions, live inline wire value probes, debug execution highlighting, single-step (kbd:[F7]), test points, and variable watcher.
+| Live wire breakpoints (kbd:[F9]) with conditional triggers, live inline wire probes, live Performance Profiler (per-element latency, CPU share %, wire throughput, CSV export), static Diagram Analyzer (Tarjan cycle detection, broken wires, CLI `--analyze`), and automated CI test runner (`--test` with JUnit XML).
 
-| https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control]
-| Partly
-| PID controllers (including one with output limits, anti-windup and an external clock), taught multi-axis positions, and a fuzzy controller
+| https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control and simulation]
+| Supported
+| PID controllers with Ziegler-Nichols and Cohen-Coon PID auto-tuning, continuous transfer functions (Bode magnitude/phase and step response metrics), RK4 and adaptive Dormand-Prince RK45 ODE solvers, dense linear algebra (LU, QR, Cholesky, Jacobi eigenvalues), Brent/Nelder-Mead optimization, and fuzzy control.
 
 | Signal processing
 | Supported
 | Butterworth, Chebyshev, and Bessel IIR filters, windowed-sinc FIR filters, 6 window functions (Hann, Hamming, Blackman, Blackman-Harris, Flat-Top, Kaiser), FFT, Welch PSD, polynomial/exponential/Gaussian curve fitting, and descriptive statistics.
 
-| Serial and LAN instruments
+| Serial, LAN and Audio instruments
 | Supported
-| SCPI client over TCP/IP sockets (`tcpip://`) and serial ports (`serial://`), Arduino/Firmata, Modbus TCP and Modbus RTU, and generic serial UART.
+| Built-in `Instrument Explorer` (open-source equivalent to NI MAX with serial discovery, interactive SCPI console, Modbus TCP inspector, REST tester, and live waveform scope), SCPI over TCP/IP and serial, Arduino/Firmata, Modbus TCP/RTU, and zero-hardware `AudioDaq` sound-card capture/playback.
 
 | Files and databases
 | Supported
@@ -196,9 +196,9 @@ MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`)
 | Supported
 | HTTP/HTTPS REST client (`GET`, `POST`, `PUT`, `DELETE`), MQTT v3.1.1 publish/subscribe, Modbus TCP, raw UDP channels, and inter-VM sockets.
 
-| Projects
-| Partly
-| A folder with several VMs and one main VM, plus standalone build packaging.
+| Projects and templates
+| Supported
+| Multi-VM projects, standalone distribution builder, and 1-click project templates (State Machine, Producer-Consumer DAQ Logger, SCPI Test Bench, and PID Control Loop) generating paired `.vlogic` and `.vlogic.json` files.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html[Stand-alone applications]
 | Supported

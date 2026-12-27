@@ -27,6 +27,9 @@ Three things to know before you search the palette:
 | DSP
 | `Butterworth Filter` (IIR low/high/band-pass/band-stop), `Welch PSD` (windowed power spectral density), `Curve Fit` (polynomial, exponential, and Gaussian regression), backed by the full `com.github.mylibrelab.dsp` library
 
+| Control & Math
+| `Transfer Function Bode` (magnitude dB and phase deg), `PID Auto-Tuner` (Ziegler-Nichols), and `Linear System Solver (Ax=b)`, backed by `com.github.mylibrelab.math` (LU/QR/Cholesky/eigenvalues, RK4/RK45 ODE solvers, step response, Brent and Nelder-Mead optimization)
+
 | Queries
 | `Compare`, `isBigger`, `isSmaller` and their "or equal" variants. `Query` selects one of two inputs depending on a boolean.
 
@@ -49,7 +52,7 @@ Three things to know before you search the palette:
 | Start, decision, evaluator, setter and getter for variables, for and while loop, increase, decrease, delay, procedure, return, print, beep, and commands for the 2D robot. See <<FlowCharts>>.
 
 | Extras
-| Sub-VM, Javascript, splitter, universal multiplexer, property setter, mouse events, font constant
+| Sub-VM, `Python Node` (persistent warm Python 3 bridge), Javascript, splitter, universal multiplexer, property setter, mouse events, font constant
 
 | Process Management
 | `Process` and `STOP`

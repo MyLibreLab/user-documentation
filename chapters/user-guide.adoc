@@ -134,6 +134,9 @@ Without leaving the panel: kbd:[Ctrl+Space] opens the same search at the mouse p
 | Clean up wires
 | kbd:[Ctrl+Shift+U] (orthogonal wire cleanup), plus 6-way align and distribute tools for selected elements
 
+| Command Palette, Minimap, Context Help
+| kbd:[Ctrl+Shift+P] opens the fuzzy Command Palette; kbd:[Ctrl+Shift+N] opens the Navigation Minimap; kbd:[Ctrl+H] opens live Context Help for the selected element
+
 | Change a property
 | Select the element and edit the value in the property editor. It is taken over with kbd:[Enter] or when you leave the field. An invalid number is marked, and the old value stays.
 
@@ -170,6 +173,9 @@ The color shows the type. menu:Window[Datatype-Legend] shows the list in the pro
 | Group | Teal, dashed | Several values in one wire
 | Waveform | Steel blue | Time-series waveform (`t0`, `dt`, `Y[]`, metadata attributes)
 | Error | Olive/ochre | Structured error cluster (`status`, `code`, `source`)
+| Complex double | Amber-brown | Complex number (`re + j*im`) for RF, FFT, and Bode analysis
+| Named cluster | Plum, dashed | Named heterogeneous fields (`Bundle/Unbundle by Name`)
+| Enum | Deep blue | Typed named enumeration for state machines
 | Image | Pink-red | A picture
 | Color | Dark teal | A color
 | Canvas | Green, dashed | A drawing surface
@@ -212,8 +218,8 @@ The `Console` elements in the group String write text into the console window.
 Errors and warnings::
 If an element fails, the VM stops and menu:Window[Show Errors and Warnings] shows the message. If an element can not be loaded, the log file in `VisualLogic/logs` names it.
 
-Breakpoints and live wire probes::
-Press kbd:[F9] or right-click any wire (while editing or running) to set an unconditional or conditional breakpoint, or attach a live inline wire probe that displays values directly on the diagram. Manage breakpoints and probes from the menu:VM[] menu.
+Breakpoints, live probes, profiling and analysis::
+Press kbd:[F9] or right-click any wire (while editing or running) to set an unconditional or conditional breakpoint, or attach a live inline wire probe that displays values directly on the diagram. Use menu:VM[Performance Profiler...] to measure per-element latency and wire throughput, menu:VM[Analyze Diagram...] to detect undelayed feedback loops and broken wires, and menu:Window[Instrument Explorer...] to discover serial ports and test SCPI/Modbus/REST instruments interactively.
 
 [#SubVMs]
 === Sub-VMs
