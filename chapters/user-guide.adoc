@@ -80,7 +80,7 @@ A project is a folder. It contains
 
 menu:File[New Project] asks for a name and a location, and can create the main VM. It suggests your documents folder. The main VM of a project opens itself after you created or opened the project; you open the other VMs with a double-click in the project tree. menu:File[Open Project] opens an existing project folder, menu:File[open Single-VM] a single `.vlogic` file.
 
-A `.vlogic` file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.
+A `.vlogic` file is binary for compatibility with legacy MyOpenLab projects. For Git diffing, code review, and text-based version control, use menu:File[Export as JSON] and menu:File[Import JSON Diagram] (or `--convert <in> <out>` on the command line) to convert losslessly to and from `.vlogic.json`.
 
 === Front Panel and Circuit Panel
 
@@ -128,6 +128,12 @@ Without leaving the panel: kbd:[Ctrl+Space] opens the same search at the mouse p
 | Undo, redo
 | kbd:[Ctrl+Z], kbd:[Ctrl+Y]
 
+| Zoom and pan
+| kbd:[Ctrl+Wheel] (cursor-anchored), kbd:[Ctrl+=] / kbd:[Ctrl+-] (25% to 400%), kbd:[Ctrl+0] (fit to window), kbd:[Ctrl+1] (100%), middle-mouse drag to pan
+
+| Clean up wires
+| kbd:[Ctrl+Shift+U] (orthogonal wire cleanup), plus 6-way align and distribute tools for selected elements
+
 | Change a property
 | Select the element and edit the value in the property editor. It is taken over with kbd:[Enter] or when you leave the field. An invalid number is marked, and the old value stays.
 
@@ -162,6 +168,8 @@ The color shows the type. menu:Window[Datatype-Legend] shows the list in the pro
 | String | Magenta | Text
 | Byte | Dark yellow | 0 to 255
 | Group | Teal, dashed | Several values in one wire
+| Waveform | Steel blue | Time-series waveform (`t0`, `dt`, `Y[]`, metadata attributes)
+| Error | Olive/ochre | Structured error cluster (`status`, `code`, `source`)
 | Image | Pink-red | A picture
 | Color | Dark teal | A color
 | Canvas | Green, dashed | A drawing surface
@@ -204,7 +212,8 @@ The `Console` elements in the group String write text into the console window.
 Errors and warnings::
 If an element fails, the VM stops and menu:Window[Show Errors and Warnings] shows the message. If an element can not be loaded, the log file in `VisualLogic/logs` names it.
 
-There are no breakpoints.
+Breakpoints and live wire probes::
+Press kbd:[F9] or right-click any wire (while editing or running) to set an unconditional or conditional breakpoint, or attach a live inline wire probe that displays values directly on the diagram. Manage breakpoints and probes from the menu:VM[] menu.
 
 [#SubVMs]
 === Sub-VMs
