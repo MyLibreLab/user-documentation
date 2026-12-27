@@ -570,7 +570,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Laboratory, test and measurement</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Reading values over a serial port, calculating, displaying them in graphs and tables, writing CSV files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Controlling instruments via SCPI (TCP/IP and serial), Modbus TCP/RTU, MQTT, and REST APIs; filtering and spectral analysis; displaying in graphs and tables; logging to NI TDMS v2.0, SQLite/JDBC, and CSV files</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Makers</p></td>
@@ -582,7 +582,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Simulation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Signal generators, FFT, a math parser, Javascript, physics elements, digital circuits</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signal generators, IIR/FIR digital filters, Welch PSD, FFT, curve fitting, a math parser, Javascript, physics elements, digital circuits</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">HMI</p></td>
@@ -646,7 +646,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </table>
 </div>
 <div class="paragraph">
-<p>The current release is version 3.12.3.0, which introduces the redesigned window described in this documentation. If you still use version 3.12.2.3 or earlier, the section <a href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a> shows where to find things there.</p>
+<p>The current release is version 4.0.0.0, which introduces the redesigned window described in this documentation. If you still use version 3.12.2.3 or earlier, the section <a href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a> shows where to find things there.</p>
 </div>
 </div>
 </div>
@@ -686,58 +686,58 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <th class="tableblock halign-left valign-top">Operating System</th>
 <th class="tableblock halign-left valign-top">Architecture</th>
-<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v3.12.3.0)</th>
+<th class="tableblock halign-left valign-top">Single-File Monolithic Executable (v4.0.0.0)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (<code>amd64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-windows-x64.exe"><code>MyLibreLab-3.12.3.0-windows-x64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-windows-x64.exe"><code>MyLibreLab-4.0.0.0-windows-x64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Windows</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-windows-arm64.exe"><code>MyLibreLab-3.12.3.0-windows-arm64.exe</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-windows-arm64.exe"><code>MyLibreLab-4.0.0.0-windows-arm64.exe</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x86_64</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-linux-x86_64"><code>MyLibreLab-3.12.3.0-linux-x86_64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-linux-x86_64"><code>MyLibreLab-4.0.0.0-linux-x86_64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linux</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>aarch64</code> (<code>arm64</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-linux-aarch64"><code>MyLibreLab-3.12.3.0-linux-aarch64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-linux-aarch64"><code>MyLibreLab-4.0.0.0-linux-aarch64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>arm64</code> (Apple Silicon)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-macos-arm64"><code>MyLibreLab-3.12.3.0-macos-arm64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-macos-arm64"><code>MyLibreLab-4.0.0.0-macos-arm64</code></a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>macOS</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>x64</code> (Intel)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/MyLibreLab-3.12.3.0-macos-x64"><code>MyLibreLab-3.12.3.0-macos-x64</code></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/MyLibreLab-4.0.0.0-macos-x64"><code>MyLibreLab-4.0.0.0-macos-x64</code></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v3.12.3.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+<p>All release binaries are accompanied by <a href="https://github.com/MyLibreLab/MyLibreLab/releases/download/v4.0.0.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
 </div>
 <div class="sect2">
 <h3 id="_running_on_windows"><a class="anchor" href="#_running_on_windows"></a><a class="link" href="#_running_on_windows">Running on Windows</a></h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Download <code>MyLibreLab-3.12.3.0-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
+<p>Download <code>MyLibreLab-4.0.0.0-windows-x64.exe</code> (or <code>windows-arm64.exe</code> on Windows ARM64).</p>
 </li>
 <li>
 <p>Optionally verify the checksum and embedded bundle integrity in PowerShell:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-3.12.3.0-windows-x64.exe -Algorithm SHA256
-.\MyLibreLab-3.12.3.0-windows-x64.exe --verify</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">Get-FileHash .\MyLibreLab-4.0.0.0-windows-x64.exe -Algorithm SHA256
+.\MyLibreLab-4.0.0.0-windows-x64.exe --verify</code></pre>
 </div>
 </div>
 </li>
@@ -751,30 +751,30 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h3 id="_running_on_linux"><a class="anchor" href="#_running_on_linux"></a><a class="link" href="#_running_on_linux">Running on Linux</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.3.0-linux-x86_64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-4.0.0.0-linux-x86_64
 sha256sum -c SHA256SUMS.txt --ignore-missing
-./MyLibreLab-3.12.3.0-linux-x86_64 --verify
-./MyLibreLab-3.12.3.0-linux-x86_64</code></pre>
+./MyLibreLab-4.0.0.0-linux-x86_64 --verify
+./MyLibreLab-4.0.0.0-linux-x86_64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-3.12.3.0-linux-aarch64</code>.</p>
+<p>On ARM64 Linux (such as Raspberry Pi OS 64-bit or ARM64 laptops/servers), use <code>MyLibreLab-4.0.0.0-linux-aarch64</code>.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_running_on_macos"><a class="anchor" href="#_running_on_macos"></a><a class="link" href="#_running_on_macos">Running on macOS</a></h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-3.12.3.0-macos-arm64
-shasum -a 256 MyLibreLab-3.12.3.0-macos-arm64
+<pre class="highlight"><code class="language-bash" data-lang="bash">chmod +x MyLibreLab-4.0.0.0-macos-arm64
+shasum -a 256 MyLibreLab-4.0.0.0-macos-arm64
 # If downloaded via a web browser, clear the macOS Gatekeeper quarantine flag:
-xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
-./MyLibreLab-3.12.3.0-macos-arm64 --verify
-./MyLibreLab-3.12.3.0-macos-arm64</code></pre>
+xattr -d com.apple.quarantine MyLibreLab-4.0.0.0-macos-arm64
+./MyLibreLab-4.0.0.0-macos-arm64 --verify
+./MyLibreLab-4.0.0.0-macos-arm64</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>On Intel Macs, use <code>MyLibreLab-3.12.3.0-macos-x64</code>.</p>
+<p>On Intel Macs, use <code>MyLibreLab-4.0.0.0-macos-x64</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -811,6 +811,9 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </li>
 <li>
 <p><code>--extract-only</code>&#8201;&#8212;&#8201;Extract the embedded bundle to the cache directory and print its path.</p>
+</li>
+<li>
+<p><code>--convert &lt;input&gt; &lt;output&gt;</code>&#8201;&#8212;&#8201;Losslessly convert between binary <code>.vlogic</code> files and Git-diffable <code>.vlogic.json</code> files.</p>
 </li>
 </ul>
 </div>
@@ -894,13 +897,13 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Cluster</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Combines 2 to 50 values into one wire. The values have a position, but no name.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code>, <code>Waveform</code>, <code>Error</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group</code> combines 2 to 50 values into one wire; first-class <code>Waveform</code> (<code>t0</code>, <code>dt</code>, <code>Y[]</code>, attributes) and <code>Error</code> (<code>status</code>, <code>code</code>, <code>source</code>) wire types are also built in.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html">Probe</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Test point</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Shows its value in the Testpoint window, or as a graph.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html">Probe and Breakpoints</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wire probe, breakpoint (<kbd>F9</kbd>), Test point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Live inline wire probes, unconditional/conditional breakpoints on wires, and the Testpoint window.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html">Execution highlighting</a></p></td>
@@ -992,7 +995,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tbody>
 </table>
 <div class="paragraph">
-<p>The result is the closest element, not an exact copy. A <code>While Loop</code> for example is a part of a flow chart, not a frame. The search is available starting with version 3.12.3.0.</p>
+<p>The result is the closest element, not an exact copy. A <code>While Loop</code> for example is a part of a flow chart, not a frame. The search is available starting with version 4.0.0.0.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1022,9 +1025,9 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <dd>
 <p>To use a value twice, add a node to the wire or use a splitter. See <a href="#Wires">Wires and Data Types</a>.</p>
 </dd>
-<dt class="hdlist1">Errors stop the VM</dt>
+<dt class="hdlist1">Errors and <code>Error</code> wires</dt>
 <dd>
-<p>There is no error cluster. If an element fails, the VM stops and the message is shown in the window "Errors and Warnings". A few elements have an error output of their own.</p>
+<p>MyLibreLab includes a first-class <code>Error</code> wire type (<code>status</code>, <code>code</code>, <code>source</code>) for error-chain propagation, alongside global error reporting in the "Errors and Warnings" window for legacy elements.</p>
 </dd>
 </dl>
 </div>
@@ -1051,9 +1054,9 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <td class="tableblock halign-left valign-top"><p class="tableblock">The basic way of working in both programs</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Numbers, strings, booleans, arrays, images</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numbers, strings, booleans, arrays, waveforms, errors, images</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">One- and two-dimensional arrays. There are no waveform, fixed-point, complex or enumeration types.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One- and two-dimensional arrays plus first-class <code>Waveform</code> (<code>t0</code>, <code>dt</code>, <code>Y[]</code>, attributes) and <code>Error</code> (<code>status</code>, <code>code</code>, <code>source</code>) wire types.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Graphs, gauges, tables, LEDs</p></td>
@@ -1066,14 +1069,19 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <td class="tableblock halign-left valign-top"><p class="tableblock">Javascript inside a VM, or an element written in Java, for which the program creates a template and has a code editor</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Modern editor canvas</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smooth 25% to 400% zoom (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Wheel</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>=</kbd></span>/<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>-</kbd></span>/<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>0</kbd></span>/<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>1</kbd></span>), middle-mouse pan, 6-way align and distribute, orthogonal wire cleanup (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span>), and O(1) incremental undo/redo.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sub-VMs</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Extras &gt; Create SubVM</code> turns a part of a circuit into a sub-VM, or place a <code>Sub-VM Element</code> from the group Extras.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Debugging</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Debug mode, single steps, test points, a variable watcher. No breakpoints. The highlighting covers the main circuit only, not the inside of a sub-VM.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Live wire breakpoints (<kbd>F9</kbd>) with optional conditional expressions, live inline wire value probes, debug execution highlighting, single-step (<kbd>F7</kbd>), test points, and variable watcher.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html">Control</a></p></td>
@@ -1082,48 +1090,43 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Signal processing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FFT, discrete cosine transform, signal generators. No filter design, window functions or curve fitting.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Butterworth, Chebyshev, and Bessel IIR filters, windowed-sinc FIR filters, 6 window functions (Hann, Hamming, Blackman, Blackman-Harris, Flat-Top, Kaiser), FFT, Welch PSD, polynomial/exponential/Gaussian curve fitting, and descriptive statistics.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Serial devices</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Reading and writing a serial port, Arduino, Modbus RTU commands. The protocol of a device has to be built from string elements.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Serial and LAN instruments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SCPI client over TCP/IP sockets (<code>tcpip://</code>) and serial ports (<code>serial://</code>), Arduino/Firmata, Modbus TCP and Modbus RTU, and generic serial UART.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Files</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Text and CSV files. No TDMS files, no spreadsheet files, no database.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Files and databases</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NI TDMS v2.0 read, write, and multi-segment append (interoperable with LabVIEW, DIAdem, and Python <code>npTDMS</code>), standard JDBC/SQLite time-series measurement logging, plus CSV and text files.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The socket elements only exchange data with other MyLibreLab VMs. One element sends an HTTP GET request.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP/HTTPS REST client (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), MQTT v3.1.1 publish/subscribe, Modbus TCP, raw UDP channels, and inter-VM sockets.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Projects</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Partly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">A folder with several VMs and one main VM. No libraries, classes or build specifications.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A folder with several VMs and one main VM, plus standalone build packaging.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html">Stand-alone applications</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">You can start a project without the editor from the <a href="#CommandLine">command line</a>, but MyLibreLab has to be present. The entry "Create Distribution" in the project tree does not work.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Create Distribution" packages the full project tree (including Sub-VMs), embeds the portable Java runtime when available, generates Windows (<code>start.bat</code>) and Unix/macOS (<code>start.sh</code>) Front Panel runtime launchers, and exports to ZIP with zero runtime fees.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/general-purpose-daq.html">NI data acquisition</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">No support for NI-DAQmx devices</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No support for proprietary NI-DAQmx devices</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html">VISA</a>, GPIB, USB instruments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html">GPIB and proprietary NI-VISA drivers</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Instruments can only be used if they have a serial port or appear as one</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.ni.com/docs/en-US/bundle/labview/page/finding-and-installing-instrument-drivers.html">Instrument drivers</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">There is no driver library</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open TCP/IP and serial SCPI instruments are supported directly; proprietary GPIB/PXI/USB-TMC VISA drivers are not.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Real-time and FPGA targets</p></td>
@@ -1132,8 +1135,8 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Comparing and merging program files</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vlogic</code> files are binary. They can be stored in Git, but not merged.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>File &gt; Export as JSON</code>, <code>File &gt; Import JSON Diagram</code>, and the CLI <code>--convert</code> flag provide lossless, Git-diffable <code>.vlogic.json</code> text serialization alongside legacy <code>.vlogic</code> files.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Opening VIs</p></td>
@@ -1244,7 +1247,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <div class="sect3">
 <h4 id="OldInterface"><a class="anchor" href="#OldInterface"></a><a class="link" href="#OldInterface">If You Use Version 3.12.2.3 or Earlier</a></h4>
 <div class="paragraph">
-<p>Version 3.12.3.0 introduced the redesigned window described in this guide. The projects are the same in both. In version 3.12.2.3 and earlier you find things in these places:</p>
+<p>Version 4.0.0.0 introduced the redesigned window described in this guide. The projects are the same in both. In version 3.12.2.3 and earlier you find things in these places:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1253,7 +1256,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">In this guide (3.12.3.0)</th>
+<th class="tableblock halign-left valign-top">In this guide (4.0.0.0)</th>
 <th class="tableblock halign-left valign-top">In version 3.12.2.3 and earlier</th>
 </tr>
 </thead>
@@ -1328,7 +1331,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <p><span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Project</b></span> asks for a name and a location, and can create the main VM. It suggests your documents folder. The main VM of a project opens itself after you created or opened the project; you open the other VMs with a double-click in the project tree. <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Open Project</b></span> opens an existing project folder, <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">open Single-VM</b></span> a single <code>.vlogic</code> file.</p>
 </div>
 <div class="paragraph">
-<p>A <code>.vlogic</code> file is binary. You can keep it in a version control system such as Git, but you can not compare or merge two versions of it.</p>
+<p>A <code>.vlogic</code> file is binary for compatibility with legacy MyOpenLab projects. For Git diffing, code review, and text-based version control, use <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Export as JSON</b></span> and <span class="menuseq"><b class="menu">File</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Import JSON Diagram</b></span> (or <code>--convert &lt;in&gt; &lt;out&gt;</code> on the command line) to convert losslessly to and from <code>.vlogic.json</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1400,6 +1403,14 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Undo, redo</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Y</kbd></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zoom and pan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Wheel</kbd></span> (cursor-anchored), <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>=</kbd></span> / <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>-</kbd></span> (25% to 400%), <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> (fit to window), <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>1</kbd></span> (100%), middle-mouse drag to pan</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clean up wires</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></span> (orthogonal wire cleanup), plus 6-way align and distribute tools for selected elements</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Change a property</p></td>
@@ -1479,6 +1490,16 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <td class="tableblock halign-left valign-top"><p class="tableblock">Group</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Teal, dashed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Several values in one wire</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waveform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steel blue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time-series waveform (<code>t0</code>, <code>dt</code>, <code>Y[]</code>, metadata attributes)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Olive/ochre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Structured error cluster (<code>status</code>, <code>code</code>, <code>source</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Image</p></td>
@@ -1576,10 +1597,11 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <dd>
 <p>If an element fails, the VM stops and <span class="menuseq"><b class="menu">Window</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Show Errors and Warnings</b></span> shows the message. If an element can not be loaded, the log file in <code>VisualLogic/logs</code> names it.</p>
 </dd>
+<dt class="hdlist1">Breakpoints and live wire probes</dt>
+<dd>
+<p>Press <kbd>F9</kbd> or right-click any wire (while editing or running) to set an unconditional or conditional breakpoint, or attach a live inline wire probe that displays values directly on the diagram. Manage breakpoints and probes from the <b class="menuref">VM</b> menu.</p>
+</dd>
 </dl>
-</div>
-<div class="paragraph">
-<p>There are no breakpoints.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1669,7 +1691,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-powershell" data-lang="powershell">.\MyLibreLab-3.12.3.0-windows-x64.exe elements "C:\path\to\project"</code></pre>
+<pre class="highlight"><code class="language-powershell" data-lang="powershell">.\MyLibreLab-4.0.0.0-windows-x64.exe elements "C:\path\to\project"</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1730,6 +1752,10 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <td class="tableblock halign-left valign-top"><p class="tableblock">Add, subtract, multiply, divide, +1, -1, modulus, square root, absolute value, logarithm, trigonometry, degree/radian conversion, constants, conversion between byte, integer and double, random numbers, memory cell, date and time, math parser</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DSP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Butterworth Filter</code> (IIR low/high/band-pass/band-stop), <code>Welch PSD</code> (windowed power spectral density), <code>Curve Fit</code> (polynomial, exponential, and Gaussian regression), backed by the full <code>com.github.mylibrelab.dsp</code> library</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Queries</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Compare</code>, <code>isBigger</code>, <code>isSmaller</code> and their "or equal" variants. <code>Query</code> selects one of two inputs depending on a boolean.</p></td>
 </tr>
@@ -1767,7 +1793,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">File-IO</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">File open and save dialog, list of files, CSV reader</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File open and save dialog, list of files, CSV reader, <code>TDMS v2.0 Writer</code> (NI TDMS v2.0 streaming binary format)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Image</p></td>
@@ -1795,7 +1821,11 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sockets</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Client and server which exchange values between two MyLibreLab VMs. They do not talk to other programs.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Client and server which exchange values between two MyLibreLab VMs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instrumentation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SCPI Query</code> (<code>tcpip://</code> and <code>serial://</code>), <code>REST Request</code> (HTTP/HTTPS GET/POST/PUT/DELETE), <code>Modbus TCP</code>, and <code>MQTT Publish</code> (v3.1.1)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Interfaces</p></td>
@@ -1879,7 +1909,7 @@ xattr -d com.apple.quarantine MyLibreLab-3.12.3.0-macos-arm64
 <div class="sect2">
 <h3 id="ElementsRelease"><a class="anchor" href="#ElementsRelease"></a><a class="link" href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a></h3>
 <div class="paragraph">
-<p>The elements below did not work in version 3.12.2.3 because they were not compiled or loaded properly. They are fixed in version 3.12.3.0. The table uses the names shown in 3.12.2.3.</p>
+<p>The elements below did not work in version 3.12.2.3 because they were not compiled or loaded properly. They are fixed in version 4.0.0.0. The table uses the names shown in 3.12.2.3.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -2930,7 +2960,7 @@ Real pumps and valves have limits. The element <code>PID Controller</code> does 
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-There is also an element <code>SetterJV</code>, which writes a variable without a flow chart. Do not use it in version 3.12.2.3 or earlier (it kept sending its value to itself); this is fixed in version 3.12.3.0.
+There is also an element <code>SetterJV</code>, which writes a variable without a flow chart. Do not use it in version 3.12.2.3 or earlier (it kept sending its value to itself); this is fixed in version 4.0.0.0.
 :imagesdir:
 </td>
 </tr>
@@ -3082,7 +3112,7 @@ There is also an element <code>SetterJV</code>, which writes a variable without 
 </td>
 <td class="content">
 <div class="paragraph">
-<p>In version 3.12.2.3 and earlier, <code>Tilt button</code> and <code>LED Red</code> did not work (see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>); use <code>Button</code> (with property <code>Switch</code> enabled) and <code>Led_JV</code> there. Starting with version 3.12.3.0, both work directly.</p>
+<p>In version 3.12.2.3 and earlier, <code>Tilt button</code> and <code>LED Red</code> did not work (see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>); use <code>Button</code> (with property <code>Switch</code> enabled) and <code>Led_JV</code> there. Starting with version 4.0.0.0, both work directly.</p>
 </div>
 </td>
 </tr>
@@ -3214,7 +3244,7 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/chc102_hmi/chc102_hmi_plan
 <div class="sect4">
 <h5 id="_step_2_open_the_chc_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_chc_102wr_project_in_mylibrelab">Step 2: Open the CHC-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
-<p>Download and launch MyLibreLab v3.12.3.0 (or later), then open the ready-to-run project included in this repository:</p>
+<p>Download and launch MyLibreLab v4.0.0.0 (or later), then open the ready-to-run project included in this repository:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -3392,7 +3422,7 @@ python main.py ../pyvsm/pyvsm/mcu/examples/ATMEGA328P/cha102_hmi/cha102_hmi_plan
 <div class="sect4">
 <h5 id="_step_2_open_the_cha_102wr_project_in_mylibrelab"><a class="anchor" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab"></a><a class="link" href="#_step_2_open_the_cha_102wr_project_in_mylibrelab">Step 2: Open the CHA-102WR Project in MyLibreLab</a></h5>
 <div class="paragraph">
-<p>Download and launch MyLibreLab v3.12.3.0 (or later) and open:</p>
+<p>Download and launch MyLibreLab v4.0.0.0 (or later) and open:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -3538,7 +3568,7 @@ cd MyLibreLab
 </dd>
 <dt class="hdlist1">When is LabVIEW the better choice?</dt>
 <dd>
-<p>If you need NI data acquisition hardware, GPIB or VISA instruments, real-time or FPGA targets, or existing LabVIEW code. MyLibreLab supports none of these.</p>
+<p>If you need proprietary NI-DAQmx hardware, GPIB/PXI instruments requiring NI-VISA drivers, deterministic real-time or FPGA targets, or existing LabVIEW <code>.vi</code> code. MyLibreLab focuses on open protocols (SCPI over TCP/IP and serial, Modbus TCP/RTU, MQTT, HTTP/REST, UDP, Arduino/Firmata), NI TDMS v2.0 interoperability, DSP, and zero-license standalone deployment on desktop operating systems.</p>
 </dd>
 <dt class="hdlist1">Is it only for HMIs?</dt>
 <dd>
@@ -3554,11 +3584,11 @@ cd MyLibreLab
 </dd>
 <dt class="hdlist1">An element is missing or a VM does not open completely. What can I do?</dt>
 <dd>
-<p>Update to version 3.12.3.0 or later. Some elements did not work in version 3.12.2.3 and earlier; see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>.</p>
+<p>Update to version 4.0.0.0 or later. Some elements did not work in version 3.12.2.3 and earlier; see <a href="#ElementsRelease">Elements Missing in 3.12.2.3 and Earlier</a>.</p>
 </dd>
 <dt class="hdlist1">Why is MyLibreLab English-only?</dt>
 <dd>
-<p>Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Starting with version 3.12.3.0, the names in the palette are English as well. Some pin names, icons and names of folders are still German or Spanish.</p>
+<p>Starting with v3.12.2.0, MyLibreLab standardized on English across the user interface, resource bundles, and documentation, because the older translations were incomplete and partly broken. Starting with version 4.0.0.0, the names in the palette are English as well. Some pin names, icons and names of folders are still German or Spanish.</p>
 </dd>
 <dt class="hdlist1">Are legacy MyOpenLab projects and hardware boards still supported?</dt>
 <dd>
@@ -3592,7 +3622,7 @@ cd MyLibreLab
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 23:42:09 UTC
+Last updated 2026-12-27 03:28:12 UTC
 </div>
 </div>
 </body>
