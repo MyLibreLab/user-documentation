@@ -24,6 +24,9 @@ Three things to know before you search the palette:
 | Numerics
 | Add, subtract, multiply, divide, +1, -1, modulus, square root, absolute value, logarithm, trigonometry, degree/radian conversion, constants, conversion between byte, integer and double, random numbers, memory cell, date and time, math parser
 
+| DSP
+| `Butterworth Filter` (IIR low/high/band-pass/band-stop), `Welch PSD` (windowed power spectral density), `Curve Fit` (polynomial, exponential, and Gaussian regression), backed by the full `com.github.mylibrelab.dsp` library
+
 | Queries
 | `Compare`, `isBigger`, `isSmaller` and their "or equal" variants. `Query` selects one of two inputs depending on a boolean.
 
@@ -52,7 +55,7 @@ Three things to know before you search the palette:
 | `Process` and `STOP`
 
 | File-IO
-| File open and save dialog, list of files, CSV reader
+| File open and save dialog, list of files, CSV reader, `TDMS v2.0 Writer` (NI TDMS v2.0 streaming binary format)
 
 | Image
 | Webcam, load image, brightness, grayscale, threshold, median filter, smoothing, convolution, Canny edge detection, JPEG encoder and decoder
@@ -73,7 +76,10 @@ Three things to know before you search the palette:
 | `Input-pin` and `Output-Pin`, the connectors of a sub-VM
 
 | Sockets
-| Client and server which exchange values between two MyLibreLab VMs. They do not talk to other programs.
+| Client and server which exchange values between two MyLibreLab VMs.
+
+| Instrumentation
+| `SCPI Query` (`tcpip://` and `serial://`), `REST Request` (HTTP/HTTPS GET/POST/PUT/DELETE), `Modbus TCP`, and `MQTT Publish` (v3.1.1)
 
 | Interfaces
 | Arduino (Firmata and a serial interface), serial port, Modbus RTU commands, Raspberry Pi, the interface boards K8047, K8055, CompuLAB-USB and MSE-PCIO, byte and CRC conversion, bridges to the PyVSM simulator

@@ -52,12 +52,12 @@ The statements about LabVIEW are taken from the documentation of National Instru
 | Eight inputs and eight outputs.
 
 | Cluster
-| `Group`
-| Combines 2 to 50 values into one wire. The values have a position, but no name.
+| `Group`, `Waveform`, `Error`
+| `Group` combines 2 to 50 values into one wire; first-class `Waveform` (`t0`, `dt`, `Y[]`, attributes) and `Error` (`status`, `code`, `source`) wire types are also built in.
 
-| https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Probe]
-| Test point
-| Shows its value in the Testpoint window, or as a graph.
+| https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Probe and Breakpoints]
+| Wire probe, breakpoint (kbd:[F9]), Test point
+| Live inline wire probes, unconditional/conditional breakpoints on wires, and the Testpoint window.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/debugging-techniques.html[Execution highlighting]
 | Debug mode
@@ -139,8 +139,8 @@ LabVIEW https://www.ni.com/docs/en-US/bundle/labview/page/coercion-dots.html[con
 A wire connects two pins::
 To use a value twice, add a node to the wire or use a splitter. See <<Wires>>.
 
-Errors stop the VM::
-There is no error cluster. If an element fails, the VM stops and the message is shown in the window "Errors and Warnings". A few elements have an error output of their own.
+Errors and `Error` wires::
+MyLibreLab includes a first-class `Error` wire type (`status`, `code`, `source`) for error-chain propagation, alongside global error reporting in the "Errors and Warnings" window for legacy elements.
 
 === What Is Supported
 
@@ -152,9 +152,9 @@ There is no error cluster. If an element fails, the VM stops and the message is 
 | Supported
 | The basic way of working in both programs
 
-| Numbers, strings, booleans, arrays, images
+| Numbers, strings, booleans, arrays, waveforms, errors, images
 | Supported
-| One- and two-dimensional arrays. There are no waveform, fixed-point, complex or enumeration types.
+| One- and two-dimensional arrays plus first-class `Waveform` (`t0`, `dt`, `Y[]`, attributes) and `Error` (`status`, `code`, `source`) wire types.
 
 | Graphs, gauges, tables, LEDs
 | Supported
@@ -164,61 +164,61 @@ There is no error cluster. If an element fails, the VM stops and the message is 
 | Supported
 | Javascript inside a VM, or an element written in Java, for which the program creates a template and has a code editor
 
+| Modern editor canvas
+| Supported
+| Smooth 25% to 400% zoom (kbd:[Ctrl+Wheel], kbd:[Ctrl+=]/kbd:[Ctrl+-]/kbd:[Ctrl+0]/kbd:[Ctrl+1]), middle-mouse pan, 6-way align and distribute, orthogonal wire cleanup (kbd:[Ctrl+Shift+U]), and O(1) incremental undo/redo.
+
 | Sub-VMs
 | Partly
 | `Extras > Create SubVM` turns a part of a circuit into a sub-VM, or place a `Sub-VM Element` from the group Extras.
 
 | Debugging
-| Partly
-| Debug mode, single steps, test points, a variable watcher. No breakpoints. The highlighting covers the main circuit only, not the inside of a sub-VM.
+| Supported
+| Live wire breakpoints (kbd:[F9]) with optional conditional expressions, live inline wire value probes, debug execution highlighting, single-step (kbd:[F7]), test points, and variable watcher.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/pid-control.html[Control]
 | Partly
 | PID controllers (including one with output limits, anti-windup and an external clock), taught multi-axis positions, and a fuzzy controller
 
 | Signal processing
-| Partly
-| FFT, discrete cosine transform, signal generators. No filter design, window functions or curve fitting.
+| Supported
+| Butterworth, Chebyshev, and Bessel IIR filters, windowed-sinc FIR filters, 6 window functions (Hann, Hamming, Blackman, Blackman-Harris, Flat-Top, Kaiser), FFT, Welch PSD, polynomial/exponential/Gaussian curve fitting, and descriptive statistics.
 
-| Serial devices
-| Partly
-| Reading and writing a serial port, Arduino, Modbus RTU commands. The protocol of a device has to be built from string elements.
+| Serial and LAN instruments
+| Supported
+| SCPI client over TCP/IP sockets (`tcpip://`) and serial ports (`serial://`), Arduino/Firmata, Modbus TCP and Modbus RTU, and generic serial UART.
 
-| Files
-| Partly
-| Text and CSV files. No TDMS files, no spreadsheet files, no database.
+| Files and databases
+| Supported
+| NI TDMS v2.0 read, write, and multi-segment append (interoperable with LabVIEW, DIAdem, and Python `npTDMS`), standard JDBC/SQLite time-series measurement logging, plus CSV and text files.
 
 | Network
-| Partly
-| The socket elements only exchange data with other MyLibreLab VMs. One element sends an HTTP GET request.
+| Supported
+| HTTP/HTTPS REST client (`GET`, `POST`, `PUT`, `DELETE`), MQTT v3.1.1 publish/subscribe, Modbus TCP, raw UDP channels, and inter-VM sockets.
 
 | Projects
 | Partly
-| A folder with several VMs and one main VM. No libraries, classes or build specifications.
+| A folder with several VMs and one main VM, plus standalone build packaging.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/creating-stand-alone-applications.html[Stand-alone applications]
-| Missing
-| You can start a project without the editor from the <<CommandLine,command line>>, but MyLibreLab has to be present. The entry "Create Distribution" in the project tree does not work.
+| Supported
+| "Create Distribution" packages the full project tree (including Sub-VMs), embeds the portable Java runtime when available, generates Windows (`start.bat`) and Unix/macOS (`start.sh`) Front Panel runtime launchers, and exports to ZIP with zero runtime fees.
 
 | https://www.ni.com/docs/en-US/bundle/labview/page/general-purpose-daq.html[NI data acquisition]
 | Missing
-| No support for NI-DAQmx devices
+| No support for proprietary NI-DAQmx devices
 
-| https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html[VISA], GPIB, USB instruments
+| https://www.ni.com/docs/en-US/bundle/labview/page/using-visa-in-labview.html[GPIB and proprietary NI-VISA drivers]
 | Missing
-| Instruments can only be used if they have a serial port or appear as one
-
-| https://www.ni.com/docs/en-US/bundle/labview/page/finding-and-installing-instrument-drivers.html[Instrument drivers]
-| Missing
-| There is no driver library
+| Open TCP/IP and serial SCPI instruments are supported directly; proprietary GPIB/PXI/USB-TMC VISA drivers are not.
 
 | Real-time and FPGA targets
 | Missing
 | VMs run on a desktop computer. Timing depends on the operating system.
 
 | Comparing and merging program files
-| Missing
-| `.vlogic` files are binary. They can be stored in Git, but not merged.
+| Supported
+| `File > Export as JSON`, `File > Import JSON Diagram`, and the CLI `--convert` flag provide lossless, Git-diffable `.vlogic.json` text serialization alongside legacy `.vlogic` files.
 
 | Opening VIs
 | Missing
